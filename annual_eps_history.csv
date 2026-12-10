@@ -69,6 +69,10 @@ ACAD,2022-12-31,2025-02-27,-1.34,USD,SEC annual filing
 ACAD,2023-12-31,2026-02-26,-0.37,USD,SEC annual filing
 ACAD,2024-12-31,2026-02-26,1.36,USD,SEC annual filing
 ACAD,2025-12-31,2026-02-26,2.3,USD,SEC annual filing
+ACCL,2023-06-30,,0.05,USD,https://finance.yahoo.com/quote/ACCL/financials/
+ACCL,2024-06-30,,0.07,USD,https://finance.yahoo.com/quote/ACCL/financials/
+ACCL,2025-06-30,,0.07,USD,https://finance.yahoo.com/quote/ACCL/financials/
+ACCL,2026-06-30,,0.02,USD,https://finance.yahoo.com/quote/ACCL/financials/
 ACCV,2024-12-31,,0.08,USD,https://finance.yahoo.com/quote/ACCV/financials/
 ACCV,2025-12-31,,-0.23,USD,https://finance.yahoo.com/quote/ACCV/financials/
 ACFN,2021-12-31,2022-03-31,0.0,USD,SEC annual filing
@@ -116,6 +120,7 @@ ACNT,2022-12-31,2024-04-01,2.12,USD,SEC annual filing
 ACNT,2023-12-31,2025-03-04,-2.63,USD,SEC annual filing
 ACNT,2024-12-31,2026-03-03,-1.35,USD,SEC annual filing
 ACNT,2025-12-31,2026-03-03,0.09,USD,SEC annual filing
+ACOG,2022-12-31,,-4.5,USD,https://finance.yahoo.com/quote/ACOG/financials/
 ACOG,2023-12-31,2025-03-31,-3.84,USD,SEC annual filing
 ACOG,2024-12-31,2026-03-31,-2.04,USD,SEC annual filing
 ACOG,2025-12-31,2026-03-31,-1.18,USD,SEC annual filing
@@ -190,6 +195,7 @@ ADSE,2021-12-31,2024-04-30,-3.46,EUR,SEC annual filing
 ADSE,2022-12-31,2025-05-12,-0.39,EUR,SEC annual filing
 ADSE,2023-12-31,2025-05-12,-1.13,EUR,SEC annual filing
 ADSE,2024-12-31,2025-05-12,-1.91,EUR,SEC annual filing
+ADSE,2025-12-31,,-0.98,EUR,https://finance.yahoo.com/quote/ADSE/financials/
 ADSK,2022-01-31,2024-06-10,2.24,USD,SEC annual filing
 ADSK,2023-01-31,2025-03-06,3.78,USD,SEC annual filing
 ADSK,2024-01-31,2026-03-03,4.19,USD,SEC annual filing
@@ -254,6 +260,7 @@ AER,2022-12-31,2025-02-26,-3.02,USD,SEC annual filing
 AER,2023-12-31,2026-02-12,13.78,USD,SEC annual filing
 AER,2024-12-31,2026-02-12,10.79,USD,SEC annual filing
 AER,2025-12-31,2026-02-12,21.3,USD,SEC annual filing
+AERT,2023-03-31,,1.02,USD,https://finance.yahoo.com/quote/AERT/financials/
 AERT,2024-03-31,2025-07-02,0.91,USD,SEC annual filing
 AERT,2025-03-31,2026-06-08,-0.46,USD,SEC annual filing
 AERT,2026-03-31,2026-06-08,0.05,USD,SEC annual filing
@@ -283,11 +290,16 @@ AFN.TO,2025-12-31,,-1.41,CAD,https://finance.yahoo.com/quote/AFN.TO/financials/
 AFRI,2021-12-31,2024-04-30,-0.38,USD,SEC annual filing
 AFRI,2022-12-31,2024-04-30,-0.72,USD,SEC annual filing
 AFRI,2023-12-31,2024-04-30,-0.47,USD,SEC annual filing
+AFRI,2024-12-31,,-0.9,USD,https://finance.yahoo.com/quote/AFRI/financials/
+AFRI,2025-12-31,,-0.55,USD,https://finance.yahoo.com/quote/AFRI/financials/
 AG,2021-12-31,2023-03-31,-0.02,USD,SEC annual filing
 AG,2022-12-31,2024-04-02,-0.43,USD,SEC annual filing
 AG,2023-12-31,2025-04-01,-0.48,USD,SEC annual filing
 AG,2024-12-31,2026-03-31,-0.34,USD,SEC annual filing
 AG,2025-12-31,2026-03-31,0.34,USD,SEC annual filing
+AGCC,2023-12-31,,0.02,USD,https://finance.yahoo.com/quote/AGCC/financials/
+AGCC,2024-12-31,,0.06,USD,https://finance.yahoo.com/quote/AGCC/financials/
+AGCC,2025-12-31,,0.04,USD,https://finance.yahoo.com/quote/AGCC/financials/
 AGCO,2021-12-31,2024-02-27,11.85,USD,SEC annual filing
 AGCO,2022-12-31,2025-02-24,11.87,USD,SEC annual filing
 AGCO,2023-12-31,2026-02-13,15.63,USD,SEC annual filing
@@ -308,6 +320,14 @@ AGNC,2022-12-31,2025-02-21,-2.41,USD,SEC annual filing
 AGNC,2023-12-31,2026-02-23,0.05,USD,SEC annual filing
 AGNC,2024-12-31,2026-02-23,0.93,USD,SEC annual filing
 AGNC,2025-12-31,2026-02-23,1.47,USD,SEC annual filing
+AGNT,2022-12-31,,0.1,USD,https://finance.yahoo.com/quote/AGNT/financials/
+AGNT,2023-12-31,,-0.06,USD,https://finance.yahoo.com/quote/AGNT/financials/
+AGNT,2024-12-31,,-0.14,USD,https://finance.yahoo.com/quote/AGNT/financials/
+AGNT,2025-12-31,,-0.14,USD,https://finance.yahoo.com/quote/AGNT/financials/
+AGPU,2022-12-31,,-104.7,USD,https://finance.yahoo.com/quote/AGPU/financials/
+AGPU,2023-12-31,,-52.2,USD,https://finance.yahoo.com/quote/AGPU/financials/
+AGPU,2024-12-31,,-34.83,USD,https://finance.yahoo.com/quote/AGPU/financials/
+AGPU,2025-12-31,,-13.37,USD,https://finance.yahoo.com/quote/AGPU/financials/
 AGTF.TO,2024-12-31,,-0.21,CAD,https://finance.yahoo.com/quote/AGTF.TO/financials/
 AGTF.TO,2025-12-31,,-1.71,CAD,https://finance.yahoo.com/quote/AGTF.TO/financials/
 AGYS,2022-03-31,2024-05-22,0.18,USD,SEC annual filing
@@ -333,6 +353,15 @@ AIF.TO,2022-12-31,,-0.02,CAD,https://finance.yahoo.com/quote/AIF.TO/financials/
 AIF.TO,2023-12-31,,0.22,CAD,https://finance.yahoo.com/quote/AIF.TO/financials/
 AIF.TO,2024-12-31,,0.29,CAD,https://finance.yahoo.com/quote/AIF.TO/financials/
 AIF.TO,2025-12-31,,8.46,CAD,https://finance.yahoo.com/quote/AIF.TO/financials/
+AIFA,2022-12-31,,-1.66,USD,https://finance.yahoo.com/quote/AIFA/financials/
+AIFA,2023-12-31,,-0.55,USD,https://finance.yahoo.com/quote/AIFA/financials/
+AIFA,2024-12-31,,-2.52,USD,https://finance.yahoo.com/quote/AIFA/financials/
+AIFA,2025-12-31,,-4.98,USD,https://finance.yahoo.com/quote/AIFA/financials/
+AIIO,2022-12-31,,-95.0,USD,https://finance.yahoo.com/quote/AIIO/financials/
+AIIO,2023-12-31,,-462.5,USD,https://finance.yahoo.com/quote/AIIO/financials/
+AIIO,2024-12-31,,-295.25,USD,https://finance.yahoo.com/quote/AIIO/financials/
+AIIO,2025-12-31,,-264.86,USD,https://finance.yahoo.com/quote/AIIO/financials/
+AIIR,2025-12-31,,0.29,USD,https://finance.yahoo.com/quote/AIIR/financials/
 AIOT,2021-12-31,2024-05-09,-0.64,USD,SEC annual filing
 AIOT,2022-12-31,2026-06-15,-0.49,USD,SEC annual filing
 AIOT,2023-12-31,2026-06-15,-0.49,USD,SEC annual filing
@@ -418,6 +447,10 @@ ALLT,2022-12-31,2025-03-27,-0.87,USD,SEC annual filing
 ALLT,2023-12-31,2026-03-31,-1.66,USD,SEC annual filing
 ALLT,2024-12-31,2026-03-31,-0.15,USD,SEC annual filing
 ALLT,2025-12-31,2026-03-31,0.08,USD,SEC annual filing
+ALM,2022-12-31,,-0.1,CAD,https://finance.yahoo.com/quote/ALM/financials/
+ALM,2023-12-31,,-0.06,CAD,https://finance.yahoo.com/quote/ALM/financials/
+ALM,2024-12-31,,-0.1,CAD,https://finance.yahoo.com/quote/ALM/financials/
+ALM,2025-12-31,,-0.78,CAD,https://finance.yahoo.com/quote/ALM/financials/
 ALMU,2022-06-30,2023-09-25,-0.32,USD,SEC annual filing
 ALMU,2023-06-30,2024-09-27,-0.47,USD,SEC annual filing
 ALMU,2024-06-30,2025-09-09,-0.37,USD,SEC annual filing
@@ -583,6 +616,7 @@ ANGH,2021-12-31,2024-04-29,-1.03,USD,SEC annual filing
 ANGH,2022-12-31,2025-04-30,-2.35,USD,SEC annual filing
 ANGH,2023-12-31,2025-04-30,-0.6,USD,SEC annual filing
 ANGH,2024-12-31,2025-04-30,-1.1,USD,SEC annual filing
+ANGH,2025-12-31,,-13.16,USD,https://finance.yahoo.com/quote/ANGH/financials/
 ANGI,2021-12-31,2024-02-29,-0.14,USD,SEC annual filing
 ANGI,2022-12-31,2025-02-28,-0.26,USD,SEC annual filing
 ANGI,2023-12-31,2026-02-20,-0.81,USD,SEC annual filing
@@ -603,6 +637,7 @@ ANIP,2022-12-31,2025-02-28,-3.05,USD,SEC annual filing
 ANIP,2023-12-31,2026-02-27,0.85,USD,SEC annual filing
 ANIP,2024-12-31,2026-02-27,-1.04,USD,SEC annual filing
 ANIP,2025-12-31,2026-02-27,3.32,USD,SEC annual filing
+ANNA,2022-12-31,,-0.87,USD,https://finance.yahoo.com/quote/ANNA/financials/
 ANNA,2023-12-31,2025-03-31,-1.84,USD,SEC annual filing
 ANNA,2024-12-31,2025-03-31,-4.38,USD,SEC annual filing
 ANNA,2025-12-31,2026-03-31,0.04,USD,SEC annual filing
@@ -702,6 +737,7 @@ APWC,2021-12-31,2024-04-29,-0.19,USD,SEC annual filing
 APWC,2022-12-31,2025-03-31,0.19,USD,SEC annual filing
 APWC,2023-12-31,2025-03-31,0.19,USD,SEC annual filing
 APWC,2024-12-31,2025-03-31,0.17,USD,SEC annual filing
+APWC,2025-12-31,,0.18,USD,https://finance.yahoo.com/quote/APWC/financials/
 APYX,2019-12-31,2021-03-31,-0.58,USD,SEC annual filing
 APYX,2020-12-31,2022-03-17,-0.35,USD,SEC annual filing
 APYX,2021-12-31,2023-03-16,-0.44,USD,SEC annual filing
@@ -724,6 +760,7 @@ ARAY,2022-06-30,2024-09-19,-0.06,USD,SEC annual filing
 ARAY,2023-06-30,2024-09-19,-0.1,USD,SEC annual filing
 ARAY,2024-06-30,2025-08-28,-0.16,USD,SEC annual filing
 ARAY,2025-06-30,2025-08-28,-0.02,USD,SEC annual filing
+ARAY,2026-06-30,,-16.0,USD,https://finance.yahoo.com/quote/ARAY/financials/
 ARCB,2021-12-31,2024-02-23,7.98,USD,SEC annual filing
 ARCB,2022-12-31,2025-03-03,11.69,USD,SEC annual filing
 ARCB,2023-12-31,2026-02-25,7.93,USD,SEC annual filing
@@ -818,6 +855,7 @@ ASND,2022-12-31,2025-02-12,-10.4,EUR,SEC annual filing
 ASND,2023-12-31,2026-02-11,-8.55,EUR,SEC annual filing
 ASND,2024-12-31,2026-02-11,-6.53,EUR,SEC annual filing
 ASND,2025-12-31,2026-02-11,-3.76,EUR,SEC annual filing
+ASPI,2022-12-31,,-0.18,USD,https://finance.yahoo.com/quote/ASPI/financials/
 ASPI,2023-12-31,2025-03-31,-0.49,USD,SEC annual filing
 ASPI,2024-12-31,2026-04-10,-0.63,USD,SEC annual filing
 ASPI,2025-12-31,2026-04-10,-2.11,USD,SEC annual filing
@@ -830,6 +868,10 @@ ASTC,2018-06-30,2019-09-30,-3.26,USD,SEC annual filing
 ASTC,2019-06-30,2020-09-08,-1.53,USD,SEC annual filing
 ASTC,2020-06-30,2021-09-21,-1.31,USD,SEC annual filing
 ASTC,2021-06-30,2021-09-21,-0.35,USD,SEC annual filing
+ASTC,2023-06-30,,-5.95,USD,https://finance.yahoo.com/quote/ASTC/financials/
+ASTC,2024-06-30,,-7.12,USD,https://finance.yahoo.com/quote/ASTC/financials/
+ASTC,2025-06-30,,-8.32,USD,https://finance.yahoo.com/quote/ASTC/financials/
+ASTC,2026-06-30,,-8.49,USD,https://finance.yahoo.com/quote/ASTC/financials/
 ASTE,2021-12-31,2024-02-28,0.69,USD,SEC annual filing
 ASTE,2022-12-31,2025-02-26,0.0,USD,SEC annual filing
 ASTE,2023-12-31,2026-02-25,1.47,USD,SEC annual filing
@@ -871,7 +913,12 @@ ATER,2019-12-31,2022-03-16,-4.35,USD,SEC annual filing
 ATER,2020-12-31,2022-03-16,-3.68,USD,SEC annual filing
 ATER,2021-12-31,2023-03-16,-6.67,USD,SEC annual filing
 ATER,2022-12-31,2023-03-16,-2.95,USD,SEC annual filing
+ATER,2023-12-31,,-11.43,USD,https://finance.yahoo.com/quote/ATER/financials/
+ATER,2024-12-31,,-1.68,USD,https://finance.yahoo.com/quote/ATER/financials/
+ATER,2025-12-31,,-2.39,USD,https://finance.yahoo.com/quote/ATER/financials/
+ATGL,2022-09-30,,-0.18,HKD,https://finance.yahoo.com/quote/ATGL/financials/
 ATGL,2023-09-30,2025-01-27,-6.0,HKD,SEC annual filing
+ATGL,2024-09-30,,0.0,HKD,https://finance.yahoo.com/quote/ATGL/financials/
 ATGL,2025-09-30,2026-01-30,-4.0,HKD,SEC annual filing
 ATH.TO,2022-12-31,,0.98,CAD,https://finance.yahoo.com/quote/ATH.TO/financials/
 ATH.TO,2023-12-31,,-0.09,CAD,https://finance.yahoo.com/quote/ATH.TO/financials/
@@ -920,6 +967,10 @@ ATRO,2022-12-31,2025-03-05,-1.11,USD,SEC annual filing
 ATRO,2023-12-31,2026-02-26,-0.8,USD,SEC annual filing
 ATRO,2024-12-31,2026-02-26,-0.46,USD,SEC annual filing
 ATRO,2025-12-31,2026-02-26,0.81,USD,SEC annual filing
+ATTT,2023-03-31,,5.75,HKD,https://finance.yahoo.com/quote/ATTT/financials/
+ATTT,2024-03-31,,9.09,HKD,https://finance.yahoo.com/quote/ATTT/financials/
+ATTT,2025-03-31,,7.6,HKD,https://finance.yahoo.com/quote/ATTT/financials/
+ATTT,2026-03-31,,7.19,HKD,https://finance.yahoo.com/quote/ATTT/financials/
 ATXG,2022-03-31,2023-06-29,0.0,USD,SEC annual filing
 ATXG,2023-03-31,2024-07-15,0.04,USD,SEC annual filing
 ATXG,2024-03-31,2025-06-30,-0.71,USD,SEC annual filing
@@ -984,6 +1035,8 @@ AVPT,2022-12-31,,-0.23,USD,https://finance.yahoo.com/quote/AVPT/financials/
 AVPT,2023-12-31,2026-02-26,-0.12,USD,SEC annual filing
 AVPT,2024-12-31,2026-02-26,-0.16,USD,SEC annual filing
 AVPT,2025-12-31,2026-02-26,0.15,USD,SEC annual filing
+AVR,2022-12-31,,-2.3,USD,https://finance.yahoo.com/quote/AVR/financials/
+AVR,2023-12-31,,-2.95,USD,https://finance.yahoo.com/quote/AVR/financials/
 AVR,2024-12-31,2026-02-26,-3.68,USD,SEC annual filing
 AVR,2025-12-31,2026-02-26,-2.55,USD,SEC annual filing
 AVT,2022-07-02,2024-08-14,6.94,USD,SEC annual filing
@@ -1001,6 +1054,7 @@ AVTX,2022-12-31,2024-03-29,-1063.0,USD,SEC annual filing
 AVTX,2023-12-31,2025-03-20,-113.58,USD,SEC annual filing
 AVTX,2024-12-31,2026-03-23,-20.91,USD,SEC annual filing
 AVTX,2025-12-31,2026-03-23,-5.84,USD,SEC annual filing
+AVX,2025-12-31,,-25.8,USD,https://finance.yahoo.com/quote/AVX/financials/
 AVY,2022-01-01,2024-02-21,8.83,USD,SEC annual filing
 AVY,2022-12-31,2025-02-26,9.21,USD,SEC annual filing
 AVY,2023-12-30,2026-02-25,6.2,USD,SEC annual filing
@@ -1026,6 +1080,10 @@ AXGN,2022-12-31,2025-02-26,-0.69,USD,SEC annual filing
 AXGN,2023-12-31,2026-02-24,-0.51,USD,SEC annual filing
 AXGN,2024-12-31,2026-02-24,-0.23,USD,SEC annual filing
 AXGN,2025-12-31,2026-02-24,-0.34,USD,SEC annual filing
+AXNX,2023-03-31,,0.9,USD,https://finance.yahoo.com/quote/AXNX/financials/
+AXNX,2024-03-31,,0.86,USD,https://finance.yahoo.com/quote/AXNX/financials/
+AXNX,2025-03-31,,-1.7,USD,https://finance.yahoo.com/quote/AXNX/financials/
+AXNX,2026-03-31,,-10.38,USD,https://finance.yahoo.com/quote/AXNX/financials/
 AXON,2021-12-31,2024-02-27,-0.91,USD,SEC annual filing
 AXON,2022-12-31,2025-05-07,2.03,USD,SEC annual filing
 AXON,2023-12-31,2026-02-25,2.33,USD,SEC annual filing
@@ -1056,10 +1114,18 @@ AYTU,2020-06-30,2021-09-28,-3.01,USD,SEC annual filing
 AYTU,2021-06-30,2022-09-27,-3.48,USD,SEC annual filing
 AYTU,2022-06-30,2023-10-12,-74.01,USD,SEC annual filing
 AYTU,2023-06-30,2023-10-12,-5.11,USD,SEC annual filing
+AYTU,2024-06-30,,-2.86,USD,https://finance.yahoo.com/quote/AYTU/financials/
+AYTU,2025-06-30,,-2.16,USD,https://finance.yahoo.com/quote/AYTU/financials/
+AYTU,2026-06-30,,-1.16,USD,https://finance.yahoo.com/quote/AYTU/financials/
 AZ,2021-12-31,2024-04-03,-1.68,USD,SEC annual filing
 AZ,2022-12-31,2025-03-31,-1.5,USD,SEC annual filing
 AZ,2023-12-31,2025-03-31,-1.15,USD,SEC annual filing
 AZ,2024-12-31,2025-03-31,-0.8,USD,SEC annual filing
+AZ,2025-12-31,,-1.02,USD,https://finance.yahoo.com/quote/AZ/financials/
+AZIO,2022-12-31,,-29.2,USD,https://finance.yahoo.com/quote/AZIO/financials/
+AZIO,2023-12-31,,-8.4,USD,https://finance.yahoo.com/quote/AZIO/financials/
+AZIO,2024-12-31,,-5.46,USD,https://finance.yahoo.com/quote/AZIO/financials/
+AZIO,2025-12-31,,-11.54,USD,https://finance.yahoo.com/quote/AZIO/financials/
 AZN,2021-12-31,2024-02-20,0.08,USD,SEC annual filing
 AZN,2022-12-31,2025-02-18,2.11,USD,SEC annual filing
 AZN,2023-12-31,2026-02-24,3.81,USD,SEC annual filing
@@ -1131,6 +1197,7 @@ BBIO,2022-12-31,2025-02-20,-3.26,USD,SEC annual filing
 BBIO,2023-12-31,2026-02-24,-3.95,USD,SEC annual filing
 BBIO,2024-12-31,2026-02-24,-2.88,USD,SEC annual filing
 BBIO,2025-12-31,2026-02-24,-3.78,USD,SEC annual filing
+BBNX,2022-12-31,,-2.12,USD,https://finance.yahoo.com/quote/BBNX/financials/
 BBNX,2023-12-31,2025-03-28,-8.31,USD,SEC annual filing
 BBNX,2024-12-31,2026-02-24,-8.6,USD,SEC annual filing
 BBNX,2025-12-31,2026-02-24,-1.81,USD,SEC annual filing
@@ -1159,6 +1226,10 @@ BCRX,2022-12-31,2025-02-25,-1.33,USD,SEC annual filing
 BCRX,2023-12-31,2026-02-26,-1.18,USD,SEC annual filing
 BCRX,2024-12-31,2026-02-26,-0.43,USD,SEC annual filing
 BCRX,2025-12-31,2026-02-26,1.21,USD,SEC annual filing
+BDAI,2022-12-31,,374.24,USD,https://finance.yahoo.com/quote/BDAI/financials/
+BDAI,2023-12-31,,9.75,USD,https://finance.yahoo.com/quote/BDAI/financials/
+BDAI,2024-12-31,,-8.25,USD,https://finance.yahoo.com/quote/BDAI/financials/
+BDAI,2025-12-31,,1.5,USD,https://finance.yahoo.com/quote/BDAI/financials/
 BDI.TO,2022-12-31,,0.44,CAD,https://finance.yahoo.com/quote/BDI.TO/financials/
 BDI.TO,2023-12-31,,0.49,CAD,https://finance.yahoo.com/quote/BDI.TO/financials/
 BDI.TO,2024-12-31,,0.41,CAD,https://finance.yahoo.com/quote/BDI.TO/financials/
@@ -1182,6 +1253,10 @@ BE,2022-12-31,2025-02-27,-1.62,USD,SEC annual filing
 BE,2023-12-31,2026-02-09,-1.42,USD,SEC annual filing
 BE,2024-12-31,2026-02-09,-0.13,USD,SEC annual filing
 BE,2025-12-31,2026-02-09,-0.37,USD,SEC annual filing
+BEEP,2022-12-31,,-0.85,USD,https://finance.yahoo.com/quote/BEEP/financials/
+BEEP,2023-12-31,,-2.45,USD,https://finance.yahoo.com/quote/BEEP/financials/
+BEEP,2024-12-31,,-0.24,USD,https://finance.yahoo.com/quote/BEEP/financials/
+BEEP,2025-12-31,,-0.55,USD,https://finance.yahoo.com/quote/BEEP/financials/
 BEKE,2021-12-31,2024-04-26,-0.15,CNY,SEC annual filing
 BEKE,2022-12-31,2025-04-17,-0.39,CNY,SEC annual filing
 BEKE,2023-12-31,2026-04-24,1.63,CNY,SEC annual filing
@@ -1206,14 +1281,17 @@ BG,2022-12-31,2025-02-20,10.51,USD,SEC annual filing
 BG,2023-12-31,2026-02-19,14.87,USD,SEC annual filing
 BG,2024-12-31,2026-02-19,7.99,USD,SEC annual filing
 BG,2025-12-31,2026-02-19,4.91,USD,SEC annual filing
+BGIN,2022-12-31,,-0.0,USD,https://finance.yahoo.com/quote/BGIN/financials/
 BGIN,2023-12-31,2026-04-28,1.3,USD,SEC annual filing
 BGIN,2024-12-31,2026-04-28,0.61,USD,SEC annual filing
 BGIN,2025-12-31,2026-04-28,-1.62,USD,SEC annual filing
 BGLC,2018-12-31,2020-03-31,0.0,USD,SEC annual filing
 BGLC,2019-12-31,2021-03-30,0.0,USD,SEC annual filing
 BGLC,2020-12-31,2021-03-30,0.012,USD,SEC annual filing
+BGLC,2022-12-31,,-0.46,USD,https://finance.yahoo.com/quote/BGLC/financials/
 BGLC,2023-12-31,2025-04-15,-0.166,USD,SEC annual filing
 BGLC,2024-12-31,2025-04-15,-0.09,USD,SEC annual filing
+BGLC,2025-12-31,,-1.61,USD,https://finance.yahoo.com/quote/BGLC/financials/
 BGM,2021-09-30,2024-02-15,0.09,USD,SEC annual filing
 BGM,2022-09-30,2025-04-03,0.15,USD,SEC annual filing
 BGM,2023-09-30,2026-07-21,-1.08,USD,SEC annual filing
@@ -1225,6 +1303,10 @@ BHP,2023-06-30,2025-08-22,2.547,USD,SEC annual filing
 BHP,2024-06-30,2025-08-22,1.555,USD,SEC annual filing
 BHP,2025-06-30,2025-08-22,1.774,USD,SEC annual filing
 BHP,2026-06-30,,3.86,USD,https://finance.yahoo.com/quote/BHP/financials/
+BHST,2022-12-31,,-0.7,USD,https://finance.yahoo.com/quote/BHST/financials/
+BHST,2023-12-31,,-0.93,USD,https://finance.yahoo.com/quote/BHST/financials/
+BHST,2024-12-31,,-0.8,USD,https://finance.yahoo.com/quote/BHST/financials/
+BHST,2025-12-31,,-0.6,USD,https://finance.yahoo.com/quote/BHST/financials/
 BIAF,2022-12-31,2024-04-01,-1.81,USD,SEC annual filing
 BIAF,2023-12-31,2025-03-31,-0.91,USD,SEC annual filing
 BIAF,2024-12-31,2026-03-16,-22.5,USD,SEC annual filing
@@ -1292,6 +1374,10 @@ BKYI,2018-12-31,2020-05-14,-0.73,USD,SEC annual filing
 BKYI,2019-12-31,2021-03-29,-8.21,USD,SEC annual filing
 BKYI,2020-12-31,2022-04-01,-2.08,USD,SEC annual filing
 BKYI,2021-12-31,2022-04-01,-0.65,USD,SEC annual filing
+BKYI,2022-12-31,,-272.6,USD,https://finance.yahoo.com/quote/BKYI/financials/
+BKYI,2023-12-31,,-152.1,USD,https://finance.yahoo.com/quote/BKYI/financials/
+BKYI,2024-12-31,,-20.88,USD,https://finance.yahoo.com/quote/BKYI/financials/
+BKYI,2025-12-31,,-10.77,USD,https://finance.yahoo.com/quote/BKYI/financials/
 BL,2021-12-31,2024-02-23,-1.97,USD,SEC annual filing
 BL,2022-12-31,2025-02-21,-0.49,USD,SEC annual filing
 BL,2023-12-31,2026-02-26,0.81,USD,SEC annual filing
@@ -1315,6 +1401,7 @@ BLDP,2025-12-31,2026-03-12,-0.3,USD,SEC annual filing
 BLIV,2022-12-31,2025-05-15,0.25,SGD,SEC annual filing
 BLIV,2023-12-31,2025-05-15,-0.31,SGD,SEC annual filing
 BLIV,2024-12-31,2025-05-15,-0.69,SGD,SEC annual filing
+BLIV,2025-12-31,,-0.66,SGD,https://finance.yahoo.com/quote/BLIV/financials/
 BLKB,2021-12-31,2024-02-21,0.12,USD,SEC annual filing
 BLKB,2022-12-31,2025-02-21,-0.88,USD,SEC annual filing
 BLKB,2023-12-31,2026-02-18,0.06,USD,SEC annual filing
@@ -1335,8 +1422,14 @@ BMBL,2022-12-31,2025-02-28,-0.62,USD,SEC annual filing
 BMBL,2023-12-31,2026-03-16,-0.03,USD,SEC annual filing
 BMBL,2024-12-31,2026-03-16,-4.61,USD,SEC annual filing
 BMBL,2025-12-31,2026-03-16,-5.95,USD,SEC annual filing
+BMGL,2023-06-30,,1.16,SGD,https://finance.yahoo.com/quote/BMGL/financials/
 BMGL,2024-06-30,2026-03-13,0.13,SGD,SEC annual filing
 BMGL,2025-06-30,2026-03-13,-0.57,SGD,SEC annual filing
+BMGL,2026-06-30,,-0.78,SGD,https://finance.yahoo.com/quote/BMGL/financials/
+BMHL,2023-03-31,,0.04,HKD,https://finance.yahoo.com/quote/BMHL/financials/
+BMHL,2024-03-31,,0.38,HKD,https://finance.yahoo.com/quote/BMHL/financials/
+BMHL,2025-03-31,,0.42,HKD,https://finance.yahoo.com/quote/BMHL/financials/
+BMHL,2026-03-31,,0.4,HKD,https://finance.yahoo.com/quote/BMHL/financials/
 BMR,2021-12-31,2024-03-04,-0.37,USD,SEC annual filing
 BMR,2022-12-31,2025-03-04,-0.48,USD,SEC annual filing
 BMR,2023-12-31,2026-02-26,-0.09,USD,SEC annual filing
@@ -1366,6 +1459,10 @@ BNGO,2022-12-31,2024-03-05,-4.58,USD,SEC annual filing
 BNGO,2023-12-31,2025-03-31,-408.6,USD,SEC annual filing
 BNGO,2024-12-31,2026-03-23,-88.13,USD,SEC annual filing
 BNGO,2025-12-31,2026-03-23,-4.85,USD,SEC annual filing
+BNKK,2022-12-31,,-24.15,USD,https://finance.yahoo.com/quote/BNKK/financials/
+BNKK,2023-12-31,,-17.15,USD,https://finance.yahoo.com/quote/BNKK/financials/
+BNKK,2024-12-31,,-33.24,USD,https://finance.yahoo.com/quote/BNKK/financials/
+BNKK,2025-12-31,,-17.23,USD,https://finance.yahoo.com/quote/BNKK/financials/
 BNTX,2021-12-31,2024-03-20,39.63,EUR,SEC annual filing
 BNTX,2022-12-31,2025-03-10,37.77,EUR,SEC annual filing
 BNTX,2023-12-31,2026-03-10,3.83,EUR,SEC annual filing
@@ -1414,6 +1511,10 @@ BRAG,2022-12-31,2024-03-26,-0.16,EUR,SEC annual filing
 BRAG,2023-12-31,2025-03-31,-0.17,EUR,SEC annual filing
 BRAG,2024-12-31,2026-03-31,-0.21,EUR,SEC annual filing
 BRAG,2025-12-31,2026-03-31,-0.32,EUR,SEC annual filing
+BRID,2022-10-31,,4.96,USD,https://finance.yahoo.com/quote/BRID/financials/
+BRID,2023-10-31,,0.38,USD,https://finance.yahoo.com/quote/BRID/financials/
+BRID,2024-10-31,,-0.37,USD,https://finance.yahoo.com/quote/BRID/financials/
+BRID,2025-10-31,,-1.47,USD,https://finance.yahoo.com/quote/BRID/financials/
 BRKR,2021-12-31,2024-02-29,1.81,USD,SEC annual filing
 BRKR,2022-12-31,2025-03-03,1.99,USD,SEC annual filing
 BRKR,2023-12-31,2026-02-27,2.9,USD,SEC annual filing
@@ -1428,6 +1529,7 @@ BROS,2022-12-31,2025-02-13,-0.09,USD,SEC annual filing
 BROS,2023-12-31,2026-02-13,0.03,USD,SEC annual filing
 BROS,2024-12-31,2026-02-13,0.34,USD,SEC annual filing
 BROS,2025-12-31,2026-02-13,0.64,USD,SEC annual filing
+BRUN,2025-12-31,,-0.26,USD,https://finance.yahoo.com/quote/BRUN/financials/
 BRX,2021-12-31,2024-02-12,0.9,USD,SEC annual filing
 BRX,2022-12-31,2025-02-10,1.17,USD,SEC annual filing
 BRX,2023-12-31,2026-02-09,1.01,USD,SEC annual filing
@@ -1438,6 +1540,9 @@ BRZE,2023-01-31,2025-03-31,-1.47,USD,SEC annual filing
 BRZE,2024-01-31,2026-03-25,-1.32,USD,SEC annual filing
 BRZE,2025-01-31,2026-03-25,-1.02,USD,SEC annual filing
 BRZE,2026-01-31,2026-03-25,-1.22,USD,SEC annual filing
+BSEM,2021-12-31,,-0.12,USD,https://finance.yahoo.com/quote/BSEM/financials/
+BSEM,2022-12-31,,-0.63,USD,https://finance.yahoo.com/quote/BSEM/financials/
+BSEM,2023-12-31,,-0.62,USD,https://finance.yahoo.com/quote/BSEM/financials/
 BSEM,2024-12-31,2026-10-02,1.43,USD,SEC S-1 0001213900-26-106555
 BSEM,2025-12-31,2026-10-02,-0.39,USD,SEC S-1 0001213900-26-106555
 BSET,2021-11-27,2024-01-25,1.83,USD,SEC annual filing
@@ -1445,6 +1550,10 @@ BSET,2022-11-26,2025-02-10,6.95,USD,SEC annual filing
 BSET,2023-11-25,2026-02-05,-0.36,USD,SEC annual filing
 BSET,2024-11-30,2026-02-05,-1.11,USD,SEC annual filing
 BSET,2025-11-29,2026-02-05,0.7,USD,SEC annual filing
+BSIN,2022-12-31,,-0.04,USD,https://finance.yahoo.com/quote/BSIN/financials/
+BSIN,2023-12-31,,-1.28,USD,https://finance.yahoo.com/quote/BSIN/financials/
+BSIN,2024-12-31,,-0.96,USD,https://finance.yahoo.com/quote/BSIN/financials/
+BSIN,2025-12-31,,-0.43,USD,https://finance.yahoo.com/quote/BSIN/financials/
 BSP,2023-12-31,,0.27,USD,https://finance.yahoo.com/quote/BSP/financials/
 BSP,2024-12-31,,0.15,USD,https://finance.yahoo.com/quote/BSP/financials/
 BSP,2025-12-31,,0.04,USD,https://finance.yahoo.com/quote/BSP/financials/
@@ -1462,11 +1571,16 @@ BTBD,2018-12-30,2020-11-25,0.0,USD,SEC annual filing
 BTBD,2019-12-29,2021-03-11,-0.12,USD,SEC annual filing
 BTBD,2021-01-03,2022-03-17,0.2,USD,SEC annual filing
 BTBD,2022-01-02,2022-03-17,0.14,USD,SEC annual filing
+BTBD,2022-12-31,,-0.09,USD,https://finance.yahoo.com/quote/BTBD/financials/
+BTBD,2023-12-31,,-0.14,USD,https://finance.yahoo.com/quote/BTBD/financials/
+BTBD,2024-12-31,,-0.37,USD,https://finance.yahoo.com/quote/BTBD/financials/
+BTBD,2025-12-31,,-0.11,USD,https://finance.yahoo.com/quote/BTBD/financials/
 BTDR,2020-12-31,2023-04-28,0.0,USD,SEC annual filing
 BTDR,2021-12-31,2024-03-28,0.75,USD,SEC annual filing
 BTDR,2022-12-31,2025-04-21,-0.56,USD,SEC annual filing
 BTDR,2023-12-31,2025-04-21,-0.51,USD,SEC annual filing
 BTDR,2024-12-31,2025-04-21,-4.36,USD,SEC annual filing
+BTDR,2025-12-31,,-1.43,USD,https://finance.yahoo.com/quote/BTDR/financials/
 BTI,2021-12-31,2024-02-09,2.956,GBP,SEC annual filing
 BTI,2022-12-31,2025-02-14,2.919,GBP,SEC annual filing
 BTI,2023-12-31,2026-02-13,-6.466,GBP,SEC annual filing
@@ -1480,6 +1594,10 @@ BTOC,2023-06-30,2024-09-26,0.35,USD,SEC annual filing
 BTOC,2024-06-30,2025-09-25,0.19,USD,SEC annual filing
 BTOC,2025-06-30,2026-09-28,-0.37,USD,SEC annual filing
 BTOC,2026-06-30,2026-09-28,-0.47,USD,SEC annual filing
+BTQ,2023-01-31,,-0.01,CAD,https://finance.yahoo.com/quote/BTQ/financials/
+BTQ,2023-12-31,,-0.13,CAD,https://finance.yahoo.com/quote/BTQ/financials/
+BTQ,2024-12-31,,-0.05,CAD,https://finance.yahoo.com/quote/BTQ/financials/
+BTQ,2025-12-31,,-0.18,CAD,https://finance.yahoo.com/quote/BTQ/financials/
 BTSG,2022-12-31,2025-03-06,-0.46,USD,SEC annual filing
 BTSG,2023-12-31,2026-02-27,-1.31,USD,SEC annual filing
 BTSG,2024-12-31,2026-02-27,-0.09,USD,SEC annual filing
@@ -1520,11 +1638,19 @@ BWXT,2022-12-31,2025-02-24,2.6,USD,SEC annual filing
 BWXT,2023-12-31,2026-02-23,2.68,USD,SEC annual filing
 BWXT,2024-12-31,2026-02-23,3.07,USD,SEC annual filing
 BWXT,2025-12-31,2026-02-23,3.58,USD,SEC annual filing
+BXBL,2022-12-31,,-0.2,USD,https://finance.yahoo.com/quote/BXBL/financials/
+BXBL,2023-12-31,,-0.01,USD,https://finance.yahoo.com/quote/BXBL/financials/
+BXBL,2024-12-31,,-0.02,USD,https://finance.yahoo.com/quote/BXBL/financials/
+BXBL,2025-12-31,,-0.24,USD,https://finance.yahoo.com/quote/BXBL/financials/
 BXP,2021-12-31,2024-02-27,3.17,USD,SEC annual filing
 BXP,2022-12-31,2025-02-27,5.4,USD,SEC annual filing
 BXP,2023-12-31,2026-02-27,1.21,USD,SEC annual filing
 BXP,2024-12-31,2026-02-27,0.09,USD,SEC annual filing
 BXP,2025-12-31,2026-02-27,1.74,USD,SEC annual filing
+BYAH,2022-10-31,,2.92,USD,https://finance.yahoo.com/quote/BYAH/financials/
+BYAH,2023-10-31,,13.01,USD,https://finance.yahoo.com/quote/BYAH/financials/
+BYAH,2024-10-31,,7.31,USD,https://finance.yahoo.com/quote/BYAH/financials/
+BYAH,2025-10-31,,-331.04,USD,https://finance.yahoo.com/quote/BYAH/financials/
 BYND,2021-12-31,2024-03-01,-2.88,USD,SEC annual filing
 BYND,2022-12-31,2025-03-05,-5.75,USD,SEC annual filing
 BYND,2023-12-31,2026-04-09,-5.26,USD,SEC annual filing
@@ -1532,6 +1658,7 @@ BYND,2024-12-31,2026-04-09,-2.43,USD,SEC annual filing
 BYND,2025-12-31,2026-04-09,-1.83,USD,SEC annual filing
 BYRN,2020-11-30,2022-02-11,-0.98,USD,SEC annual filing
 BYRN,2021-11-30,2022-02-11,-0.22,USD,SEC annual filing
+BYRN,2022-11-30,,-0.35,USD,https://finance.yahoo.com/quote/BYRN/financials/
 BYRN,2023-11-30,2025-02-07,-0.37,USD,SEC annual filing
 BYRN,2024-11-30,2026-02-05,0.55,USD,SEC annual filing
 BYRN,2025-11-30,2026-02-05,0.4,USD,SEC annual filing
@@ -1550,6 +1677,10 @@ CAAS,2021-12-31,2023-03-30,0.36,USD,SEC annual filing
 CAAS,2022-12-31,2024-03-28,0.69,USD,SEC annual filing
 CAAS,2023-12-31,2025-03-28,1.25,USD,SEC annual filing
 CAAS,2024-12-31,2025-03-28,0.99,USD,SEC annual filing
+CAAS,2025-12-31,,1.42,USD,https://finance.yahoo.com/quote/CAAS/financials/
+CABR,2023-12-31,,-0.02,USD,https://finance.yahoo.com/quote/CABR/financials/
+CABR,2024-12-31,,-0.15,USD,https://finance.yahoo.com/quote/CABR/financials/
+CABR,2025-12-31,,-0.46,USD,https://finance.yahoo.com/quote/CABR/financials/
 CACI,2022-06-30,2024-08-08,15.49,USD,SEC annual filing
 CACI,2023-06-30,2025-08-07,16.43,USD,SEC annual filing
 CACI,2024-06-30,2026-08-06,18.6,USD,SEC annual filing
@@ -1754,6 +1885,10 @@ CDZI,2018-12-31,2020-03-13,-1.09,USD,SEC annual filing
 CDZI,2019-12-31,2021-03-26,-1.11,USD,SEC annual filing
 CDZI,2020-12-31,2022-03-29,-1.11,USD,SEC annual filing
 CDZI,2021-12-31,2022-03-29,-0.84,USD,SEC annual filing
+CDZI,2022-12-31,,-0.6,USD,https://finance.yahoo.com/quote/CDZI/financials/
+CDZI,2023-12-31,,-0.56,USD,https://finance.yahoo.com/quote/CDZI/financials/
+CDZI,2024-12-31,,-0.53,USD,https://finance.yahoo.com/quote/CDZI/financials/
+CDZI,2025-12-31,,-0.48,USD,https://finance.yahoo.com/quote/CDZI/financials/
 CEG,2021-12-31,2024-02-27,0.0,USD,SEC annual filing
 CEG,2022-12-31,2025-02-18,-0.49,USD,SEC annual filing
 CEG,2023-12-31,2026-02-24,5.01,USD,SEC annual filing
@@ -1778,6 +1913,10 @@ CENX,2022-12-31,2025-03-03,-0.15,USD,SEC annual filing
 CENX,2023-12-31,2026-03-03,-0.47,USD,SEC annual filing
 CENX,2024-12-31,2026-03-03,3.27,USD,SEC annual filing
 CENX,2025-12-31,2026-03-03,0.42,USD,SEC annual filing
+CEPL,2022-03-31,,-1.37,USD,https://finance.yahoo.com/quote/CEPL/financials/
+CEPL,2024-03-31,,0.39,USD,https://finance.yahoo.com/quote/CEPL/financials/
+CEPL,2025-03-31,,-0.38,USD,https://finance.yahoo.com/quote/CEPL/financials/
+CEPL,2026-03-31,,-3.21,USD,https://finance.yahoo.com/quote/CEPL/financials/
 CERS,2021-12-31,2024-03-05,-0.32,USD,SEC annual filing
 CERS,2022-12-31,2025-02-26,-0.24,USD,SEC annual filing
 CERS,2023-12-31,2026-03-02,-0.21,USD,SEC annual filing
@@ -1848,6 +1987,8 @@ CHCI,2020-12-31,2022-03-31,0.24,USD,SEC annual filing
 CHCI,2021-12-31,2024-02-07,1.5,USD,SEC annual filing
 CHCI,2022-12-31,2024-03-21,0.98,USD,SEC annual filing
 CHCI,2023-12-31,2024-03-21,0.77,USD,SEC annual filing
+CHCI,2024-12-31,,1.41,USD,https://finance.yahoo.com/quote/CHCI/financials/
+CHCI,2025-12-31,,1.63,USD,https://finance.yahoo.com/quote/CHCI/financials/
 CHD,2021-12-31,2024-02-15,3.32,USD,SEC annual filing
 CHD,2022-12-31,2025-02-13,1.68,USD,SEC annual filing
 CHD,2023-12-31,2026-02-12,3.05,USD,SEC annual filing
@@ -1889,6 +2030,8 @@ CHRD,2022-12-31,2025-02-27,57.55,USD,SEC annual filing
 CHRD,2023-12-31,2026-02-26,23.51,USD,SEC annual filing
 CHRD,2024-12-31,2026-02-26,16.02,USD,SEC annual filing
 CHRD,2025-12-31,2026-02-26,0.74,USD,SEC annual filing
+CHRN,2025-05-31,,-0.51,USD,https://finance.yahoo.com/quote/CHRN/financials/
+CHRN,2026-05-31,,-0.36,USD,https://finance.yahoo.com/quote/CHRN/financials/
 CHRS,2021-12-31,2024-03-15,-3.81,USD,SEC annual filing
 CHRS,2022-12-31,2025-03-17,-3.76,USD,SEC annual filing
 CHRS,2023-12-31,2025-03-17,-2.53,USD,SEC annual filing
@@ -1969,6 +2112,7 @@ CLH,2022-12-31,2025-02-19,7.56,USD,SEC annual filing
 CLH,2023-12-31,2026-02-18,6.95,USD,SEC annual filing
 CLH,2024-12-31,2026-02-18,7.42,USD,SEC annual filing
 CLH,2025-12-31,2026-02-18,7.28,USD,SEC annual filing
+CLIK,2022-12-31,,2.88,HKD,https://finance.yahoo.com/quote/CLIK/financials/
 CLIK,2023-12-31,2025-10-24,14.34,HKD,SEC annual filing
 CLIK,2025-06-30,2026-10-22,-12.55,HKD,SEC annual filing
 CLIK,2026-06-30,2026-10-22,1.88,HKD,SEC annual filing
@@ -1994,6 +2138,10 @@ CLNE,2025-12-31,2026-02-24,-1.01,USD,SEC annual filing
 CLNN,2019-12-31,2021-03-29,-0.93,USD,SEC annual filing
 CLNN,2020-12-31,2022-03-11,-1.1,USD,SEC annual filing
 CLNN,2021-12-31,2022-03-11,-0.16,USD,SEC annual filing
+CLNN,2022-12-31,,-9.2,USD,https://finance.yahoo.com/quote/CLNN/financials/
+CLNN,2023-12-31,,-9.43,USD,https://finance.yahoo.com/quote/CLNN/financials/
+CLNN,2024-12-31,,-5.67,USD,https://finance.yahoo.com/quote/CLNN/financials/
+CLNN,2025-12-31,,-2.65,USD,https://finance.yahoo.com/quote/CLNN/financials/
 CLPT,2021-12-31,2023-03-01,-0.69,USD,SEC annual filing
 CLPT,2022-12-31,2024-03-12,-0.68,USD,SEC annual filing
 CLPT,2023-12-31,2025-02-26,-0.9,USD,SEC annual filing
@@ -2054,6 +2202,10 @@ CMPR,2023-06-30,2025-08-08,-7.08,USD,SEC annual filing
 CMPR,2024-06-30,2026-08-07,6.43,USD,SEC annual filing
 CMPR,2025-06-30,2026-08-07,0.58,USD,SEC annual filing
 CMPR,2026-06-30,2026-08-07,3.79,USD,SEC annual filing
+CMRC,2022-12-31,,-1.91,USD,https://finance.yahoo.com/quote/CMRC/financials/
+CMRC,2023-12-31,,-0.86,USD,https://finance.yahoo.com/quote/CMRC/financials/
+CMRC,2024-12-31,,-0.35,USD,https://finance.yahoo.com/quote/CMRC/financials/
+CMRC,2025-12-31,,-0.24,USD,https://finance.yahoo.com/quote/CMRC/financials/
 CMS,2021-12-31,2024-02-08,4.66,USD,SEC annual filing
 CMS,2022-12-31,2025-02-11,2.85,USD,SEC annual filing
 CMS,2023-12-31,2026-02-10,3.01,USD,SEC annual filing
@@ -2079,6 +2231,10 @@ CNET,2018-12-31,2020-05-27,-0.88,USD,SEC annual filing
 CNET,2019-12-31,2021-04-13,-0.07,USD,SEC annual filing
 CNET,2020-12-31,2022-04-15,-0.24,USD,SEC annual filing
 CNET,2021-12-31,2022-04-15,-0.08,USD,SEC annual filing
+CNET,2022-12-31,,-5.48,USD,https://finance.yahoo.com/quote/CNET/financials/
+CNET,2023-12-31,,-3.11,USD,https://finance.yahoo.com/quote/CNET/financials/
+CNET,2024-12-31,,-1.86,USD,https://finance.yahoo.com/quote/CNET/financials/
+CNET,2025-12-31,,-0.67,USD,https://finance.yahoo.com/quote/CNET/financials/
 CNH,2021-12-31,2024-02-29,1.27,USD,SEC annual filing
 CNH,2022-12-31,2025-02-28,1.49,USD,SEC annual filing
 CNH,2023-12-31,2026-02-26,1.69,USD,SEC annual filing
@@ -2277,6 +2433,7 @@ CREX,2021-12-31,2023-03-30,0.06,USD,SEC annual filing
 CREX,2022-12-31,2024-03-21,0.28,USD,SEC annual filing
 CREX,2023-12-31,2025-03-14,-0.35,USD,SEC annual filing
 CREX,2024-12-31,2025-03-14,-0.34,USD,SEC annual filing
+CREX,2025-12-31,,-0.81,USD,https://finance.yahoo.com/quote/CREX/financials/
 CRH,2021-12-31,2024-02-29,3.32,USD,SEC annual filing
 CRH,2022-12-31,2025-02-26,5.11,USD,SEC annual filing
 CRH,2023-12-31,2026-02-18,4.33,USD,SEC annual filing
@@ -2297,6 +2454,9 @@ CRMD,2022-12-31,2024-03-12,-0.74,USD,SEC annual filing
 CRMD,2023-12-31,2025-03-25,-0.91,USD,SEC annual filing
 CRMD,2024-12-31,2026-03-05,-0.3,USD,SEC annual filing
 CRMD,2025-12-31,2026-03-05,2.04,USD,SEC annual filing
+CRMN,2024-03-31,,0.03,USD,https://finance.yahoo.com/quote/CRMN/financials/
+CRMN,2025-03-31,,0.03,USD,https://finance.yahoo.com/quote/CRMN/financials/
+CRMN,2026-03-31,,-0.18,USD,https://finance.yahoo.com/quote/CRMN/financials/
 CRNC,2022-09-30,2024-11-25,-7.93,USD,SEC annual filing
 CRNC,2023-09-30,2025-11-20,-1.4,USD,SEC annual filing
 CRNC,2024-09-30,2026-12-01,-14.12,USD,SEC annual filing
@@ -2443,6 +2603,10 @@ CTVA,2022-12-31,2025-02-14,1.58,USD,SEC annual filing
 CTVA,2023-12-31,2026-02-12,1.03,USD,SEC annual filing
 CTVA,2024-12-31,2026-02-12,1.3,USD,SEC annual filing
 CTVA,2025-12-31,2026-02-12,1.6,USD,SEC annual filing
+CTW,2023-07-31,,0.05,USD,https://finance.yahoo.com/quote/CTW/financials/
+CTW,2024-07-31,,0.1,USD,https://finance.yahoo.com/quote/CTW/financials/
+CTW,2025-07-31,,0.06,USD,https://finance.yahoo.com/quote/CTW/financials/
+CTW,2026-07-31,,-0.07,USD,https://finance.yahoo.com/quote/CTW/financials/
 CUBE,2021-12-31,2024-02-29,1.09,USD,SEC annual filing
 CUBE,2022-12-31,2025-02-28,1.29,USD,SEC annual filing
 CUBE,2023-12-31,2026-02-27,1.82,USD,SEC annual filing
@@ -2469,6 +2633,9 @@ CURI,2025-12-31,2026-03-12,-0.11,USD,SEC annual filing
 CURR,2023-12-31,2025-04-14,-0.45,USD,SEC annual filing
 CURR,2024-12-31,2026-04-30,-1.03,USD,SEC annual filing
 CURR,2025-12-31,2026-04-30,-0.3,USD,SEC annual filing
+CV,2023-12-31,,-0.29,USD,https://finance.yahoo.com/quote/CV/financials/
+CV,2024-12-31,,-0.52,USD,https://finance.yahoo.com/quote/CV/financials/
+CV,2025-12-31,,-1.03,USD,https://finance.yahoo.com/quote/CV/financials/
 CVCO,2022-04-02,2024-05-24,21.34,USD,SEC annual filing
 CVCO,2023-04-01,2025-05-23,26.95,USD,SEC annual filing
 CVCO,2024-03-30,2026-05-22,18.37,USD,SEC annual filing
@@ -2556,6 +2723,10 @@ CX,2022-12-31,2025-04-28,0.0193,USD,SEC annual filing
 CX,2023-12-31,2025-04-28,0.0041,USD,SEC annual filing
 CX,2024-12-31,2025-04-28,0.0213,USD,SEC annual filing
 CX,2025-12-31,,0.22,USD,https://finance.yahoo.com/quote/CX/financials/
+CXAI,2021-12-31,,13.5,USD,https://finance.yahoo.com/quote/CXAI/financials/
+CXAI,2022-12-31,,45.5,USD,https://finance.yahoo.com/quote/CXAI/financials/
+CXAI,2024-12-31,,-60.0,USD,https://finance.yahoo.com/quote/CXAI/financials/
+CXAI,2025-12-31,,-29.0,USD,https://finance.yahoo.com/quote/CXAI/financials/
 CXDO,2021-12-31,2023-03-14,-0.12,USD,SEC annual filing
 CXDO,2022-12-31,2024-03-05,-1.54,USD,SEC annual filing
 CXDO,2023-12-31,2025-03-04,-0.01,USD,SEC annual filing
@@ -2679,6 +2850,11 @@ DEO,2023-06-30,2025-08-14,1.957,USD,SEC annual filing
 DEO,2024-06-30,2025-08-14,1.728,USD,SEC annual filing
 DEO,2025-06-30,2025-08-14,1.057,USD,SEC annual filing
 DEO,2026-06-30,,3.12,USD,https://finance.yahoo.com/quote/DEO/financials/
+DETX,2022-12-31,,-58.5,USD,https://finance.yahoo.com/quote/DETX/financials/
+DETX,2023-12-31,,-32.85,USD,https://finance.yahoo.com/quote/DETX/financials/
+DETX,2024-12-31,,-23.19,USD,https://finance.yahoo.com/quote/DETX/financials/
+DETX,2025-12-31,,-10.49,USD,https://finance.yahoo.com/quote/DETX/financials/
+DFSC,2025-09-30,,-142.02,CAD,https://finance.yahoo.com/quote/DFSC/financials/
 DG,2022-01-28,2024-03-25,10.17,USD,SEC annual filing
 DG,2023-02-03,2025-03-21,10.68,USD,SEC annual filing
 DG,2024-02-02,2026-03-20,7.55,USD,SEC annual filing
@@ -2694,6 +2870,10 @@ DGX,2022-12-31,2025-02-20,7.97,USD,SEC annual filing
 DGX,2023-12-31,2026-02-26,7.49,USD,SEC annual filing
 DGX,2024-12-31,2026-02-26,7.69,USD,SEC annual filing
 DGX,2025-12-31,2026-02-26,8.75,USD,SEC annual filing
+DGXX,2022-12-31,,0.16,USD,https://finance.yahoo.com/quote/DGXX/financials/
+DGXX,2023-12-31,,-0.77,USD,https://finance.yahoo.com/quote/DGXX/financials/
+DGXX,2024-12-31,,-0.4,USD,https://finance.yahoo.com/quote/DGXX/financials/
+DGXX,2025-12-31,,-0.64,USD,https://finance.yahoo.com/quote/DGXX/financials/
 DH,2021-12-31,2024-02-28,-0.19,USD,SEC annual filing
 DH,2022-12-31,2025-02-27,-0.07,USD,SEC annual filing
 DH,2023-12-31,2026-02-26,-1.79,USD,SEC annual filing
@@ -2738,6 +2918,9 @@ DJT,2022-12-31,2025-02-14,0.58,USD,SEC annual filing
 DJT,2023-12-31,2026-02-27,-0.67,USD,SEC annual filing
 DJT,2024-12-31,2026-02-27,-2.36,USD,SEC annual filing
 DJT,2025-12-31,2026-02-27,-2.8,USD,SEC annual filing
+DKI,2023-09-30,,-57.5,USD,https://finance.yahoo.com/quote/DKI/financials/
+DKI,2024-09-30,,50.14,USD,https://finance.yahoo.com/quote/DKI/financials/
+DKI,2025-09-30,,-416.0,USD,https://finance.yahoo.com/quote/DKI/financials/
 DKNG,2021-12-31,2024-02-16,-3.78,USD,SEC annual filing
 DKNG,2022-12-31,2025-02-14,-3.16,USD,SEC annual filing
 DKNG,2023-12-31,2026-02-13,-1.73,USD,SEC annual filing
@@ -2867,6 +3050,10 @@ DRIO,2022-12-31,2024-03-28,2.54,USD,SEC annual filing
 DRIO,2023-12-31,2025-03-10,1.93,USD,SEC annual filing
 DRIO,2024-12-31,2026-03-19,12.27,USD,SEC annual filing
 DRIO,2025-12-31,2026-03-19,10.12,USD,SEC annual filing
+DRK,2022-12-31,,-203.6,USD,https://finance.yahoo.com/quote/DRK/financials/
+DRK,2023-12-31,,-19.3,USD,https://finance.yahoo.com/quote/DRK/financials/
+DRK,2024-12-31,,-4.78,USD,https://finance.yahoo.com/quote/DRK/financials/
+DRK,2025-12-31,,-7.37,USD,https://finance.yahoo.com/quote/DRK/financials/
 DRS,2021-12-31,2024-02-28,0.73,USD,SEC annual filing
 DRS,2022-12-31,2025-03-03,1.88,USD,SEC annual filing
 DRS,2023-12-31,2026-02-27,0.64,USD,SEC annual filing
@@ -3083,8 +3270,13 @@ EFN.TO,2025-12-31,,0.69,USD,https://finance.yahoo.com/quote/EFN.TO/financials/
 EFOI,2018-12-31,2020-03-24,-0.76,USD,SEC annual filing
 EFOI,2019-12-31,2021-03-25,-2.99,USD,SEC annual filing
 EFOI,2020-12-31,2021-03-25,-1.83,USD,SEC annual filing
+EFOI,2022-12-31,,-8.88,USD,https://finance.yahoo.com/quote/EFOI/financials/
+EFOI,2023-12-31,,-1.32,USD,https://finance.yahoo.com/quote/EFOI/financials/
 EFOI,2024-12-31,2026-03-24,-0.32,USD,SEC annual filing
 EFOI,2025-12-31,2026-03-24,-0.18,USD,SEC annual filing
+EFTY,2023-12-31,,0.0,USD,https://finance.yahoo.com/quote/EFTY/financials/
+EFTY,2024-12-31,,0.04,USD,https://finance.yahoo.com/quote/EFTY/financials/
+EFTY,2025-12-31,,-0.01,USD,https://finance.yahoo.com/quote/EFTY/financials/
 EFX,2021-12-31,2024-02-22,6.02,USD,SEC annual filing
 EFX,2022-12-31,2025-02-20,5.65,USD,SEC annual filing
 EFX,2023-12-31,2026-02-19,4.4,USD,SEC annual filing
@@ -3137,6 +3329,9 @@ ELF,2023-03-31,2025-05-29,1.11,USD,SEC annual filing
 ELF,2024-03-31,2026-05-21,2.21,USD,SEC annual filing
 ELF,2025-03-31,2026-05-21,1.92,USD,SEC annual filing
 ELF,2026-03-31,2026-05-21,0.44,USD,SEC annual filing
+ELMT,2024-12-31,,0.4,USD,https://finance.yahoo.com/quote/ELMT/financials/
+ELMT,2025-12-31,,-0.06,USD,https://finance.yahoo.com/quote/ELMT/financials/
+ELOG,2023-03-31,,0.1,USD,https://finance.yahoo.com/quote/ELOG/financials/
 ELOG,2024-03-31,2026-07-30,0.1,USD,SEC annual filing
 ELOG,2025-03-31,2026-07-30,0.16,USD,SEC annual filing
 ELOG,2026-03-31,2026-07-30,-0.1,USD,SEC annual filing
@@ -3159,6 +3354,13 @@ ELV,2022-12-31,2025-02-20,24.28,USD,SEC annual filing
 ELV,2023-12-31,2026-02-06,25.22,USD,SEC annual filing
 ELV,2024-12-31,2026-02-06,25.68,USD,SEC annual filing
 ELV,2025-12-31,2026-02-06,25.21,USD,SEC annual filing
+ELVA,2022-09-30,,-0.31,USD,https://finance.yahoo.com/quote/ELVA/financials/
+ELVA,2023-09-30,,-0.04,USD,https://finance.yahoo.com/quote/ELVA/financials/
+ELVA,2024-09-30,,-0.04,USD,https://finance.yahoo.com/quote/ELVA/financials/
+ELVA,2025-09-30,,0.08,USD,https://finance.yahoo.com/quote/ELVA/financials/
+ELWT,2023-12-31,,-0.4,USD,https://finance.yahoo.com/quote/ELWT/financials/
+ELWT,2024-12-31,,-0.52,USD,https://finance.yahoo.com/quote/ELWT/financials/
+ELWT,2025-12-31,,-0.8,USD,https://finance.yahoo.com/quote/ELWT/financials/
 EMA,2022-12-31,,3.55,CAD,https://finance.yahoo.com/quote/EMA/financials/
 EMA,2023-12-31,,3.57,CAD,https://finance.yahoo.com/quote/EMA/financials/
 EMA,2024-12-31,,1.71,CAD,https://finance.yahoo.com/quote/EMA/financials/
@@ -3274,6 +3476,7 @@ EPOW,2025-12-31,2026-05-15,-0.57,USD,SEC annual filing
 EPSM,2022-12-31,2025-04-30,0.09,USD,SEC annual filing
 EPSM,2023-12-31,2025-04-30,0.31,USD,SEC annual filing
 EPSM,2024-12-31,2025-04-30,0.02,USD,SEC annual filing
+EPSM,2025-12-31,,-0.11,USD,https://finance.yahoo.com/quote/EPSM/financials/
 EPSN,2021-12-31,2023-03-24,0.49,USD,SEC annual filing
 EPSN,2022-12-31,2024-03-21,1.51,USD,SEC annual filing
 EPSN,2023-12-31,2025-03-19,0.31,USD,SEC annual filing
@@ -3348,6 +3551,10 @@ ESTC,2023-04-30,2025-06-10,-2.47,USD,SEC annual filing
 ESTC,2024-04-30,2026-06-08,0.59,USD,SEC annual filing
 ESTC,2025-04-30,2026-06-08,-1.04,USD,SEC annual filing
 ESTC,2026-04-30,2026-06-08,3.43,USD,SEC annual filing
+ESYN,2023-11-30,,0.17,USD,https://finance.yahoo.com/quote/ESYN/financials/
+ESYN,2023-12-31,,-0.33,USD,https://finance.yahoo.com/quote/ESYN/financials/
+ESYN,2024-12-31,,-0.76,USD,https://finance.yahoo.com/quote/ESYN/financials/
+ESYN,2025-12-31,,-0.4,USD,https://finance.yahoo.com/quote/ESYN/financials/
 ET.TO,2023-04-30,,0.84,CAD,https://finance.yahoo.com/quote/ET.TO/financials/
 ET.TO,2024-04-30,,0.91,CAD,https://finance.yahoo.com/quote/ET.TO/financials/
 ET.TO,2025-04-30,,0.77,CAD,https://finance.yahoo.com/quote/ET.TO/financials/
@@ -3361,11 +3568,17 @@ ETON,2018-12-31,2021-03-16,-5.8,USD,SEC annual filing
 ETON,2019-12-31,2022-03-16,-1.03,USD,SEC annual filing
 ETON,2020-12-31,2022-03-16,-1.33,USD,SEC annual filing
 ETON,2021-12-31,2022-03-16,-0.08,USD,SEC annual filing
+ETON,2022-12-31,,-0.36,USD,https://finance.yahoo.com/quote/ETON/financials/
+ETON,2023-12-31,,-0.04,USD,https://finance.yahoo.com/quote/ETON/financials/
+ETON,2024-12-31,,-0.15,USD,https://finance.yahoo.com/quote/ETON/financials/
+ETON,2025-12-31,,-0.17,USD,https://finance.yahoo.com/quote/ETON/financials/
 ETR,2021-12-31,2024-02-23,5.54,USD,SEC annual filing
 ETR,2022-12-31,2025-02-18,2.68,USD,SEC annual filing
 ETR,2023-12-31,2026-02-19,5.55,USD,SEC annual filing
 ETR,2024-12-31,2026-02-19,2.45,USD,SEC annual filing
 ETR,2025-12-31,2026-02-19,3.91,USD,SEC annual filing
+ETS,2023-11-30,,-0.01,USD,https://finance.yahoo.com/quote/ETS/financials/
+ETS,2025-11-30,,-0.16,USD,https://finance.yahoo.com/quote/ETS/financials/
 ETSY,2021-12-31,2024-02-22,3.4,USD,SEC annual filing
 ETSY,2022-12-31,2025-02-19,-5.48,USD,SEC annual filing
 ETSY,2023-12-31,2026-02-19,2.24,USD,SEC annual filing
@@ -3450,6 +3663,9 @@ EXTR,2023-06-30,2025-08-18,0.58,USD,SEC annual filing
 EXTR,2024-06-30,2026-08-17,-0.66,USD,SEC annual filing
 EXTR,2025-06-30,2026-08-17,-0.06,USD,SEC annual filing
 EXTR,2026-06-30,2026-08-17,0.31,USD,SEC annual filing
+EXYN,2023-12-31,,-2.48,USD,https://finance.yahoo.com/quote/EXYN/financials/
+EXYN,2024-12-31,,-2.46,USD,https://finance.yahoo.com/quote/EXYN/financials/
+EXYN,2025-12-31,,-2.34,USD,https://finance.yahoo.com/quote/EXYN/financials/
 EYE,2022-01-01,2024-02-27,1.43,USD,SEC annual filing
 EYE,2022-12-31,2025-02-26,0.52,USD,SEC annual filing
 EYE,2023-12-30,2026-03-04,-0.84,USD,SEC annual filing
@@ -3475,11 +3691,16 @@ FANG,2022-12-31,2025-02-26,24.61,USD,SEC annual filing
 FANG,2023-12-31,2026-02-25,17.34,USD,SEC annual filing
 FANG,2024-12-31,2026-02-25,15.53,USD,SEC annual filing
 FANG,2025-12-31,2026-02-25,5.73,USD,SEC annual filing
+FAR.TO,2022-12-31,,0.2,USD,https://finance.yahoo.com/quote/FAR.TO/financials/
+FAR.TO,2023-12-31,,0.29,USD,https://finance.yahoo.com/quote/FAR.TO/financials/
+FAR.TO,2024-12-31,,0.28,USD,https://finance.yahoo.com/quote/FAR.TO/financials/
+FAR.TO,2025-12-31,,0.16,USD,https://finance.yahoo.com/quote/FAR.TO/financials/
 FAST,2021-12-31,2024-02-06,1.6,USD,SEC annual filing
 FAST,2022-12-31,2025-02-06,1.89,USD,SEC annual filing
 FAST,2023-12-31,2026-02-05,1.01,USD,SEC annual filing
 FAST,2024-12-31,2026-02-05,1.0,USD,SEC annual filing
 FAST,2025-12-31,2026-02-05,1.09,USD,SEC annual filing
+FATN,2023-03-31,,0.21,USD,https://finance.yahoo.com/quote/FATN/financials/
 FATN,2024-03-31,2025-06-30,0.35,USD,SEC annual filing
 FATN,2025-03-31,2026-05-18,0.15,USD,SEC annual filing
 FATN,2026-03-31,2026-05-18,0.35,USD,SEC annual filing
@@ -3487,9 +3708,14 @@ FBGL,2022-12-31,2025-05-15,0.01,SGD,SEC annual filing
 FBGL,2023-12-31,2026-04-30,0.0,SGD,SEC annual filing
 FBGL,2024-12-31,2026-04-30,-0.07,SGD,SEC annual filing
 FBGL,2025-12-31,2026-04-30,-0.15,SGD,SEC annual filing
+FBYD,2022-12-31,,-1.82,USD,https://finance.yahoo.com/quote/FBYD/financials/
 FBYD,2023-12-31,2025-04-03,-5.59,USD,SEC annual filing
 FBYD,2024-12-31,2026-03-30,1.41,USD,SEC annual filing
 FBYD,2025-12-31,2026-03-30,0.03,USD,SEC annual filing
+FCDH,2022-12-31,,107.29,USD,https://finance.yahoo.com/quote/FCDH/financials/
+FCDH,2023-12-31,,-230.8,USD,https://finance.yahoo.com/quote/FCDH/financials/
+FCDH,2024-12-31,,-230.4,USD,https://finance.yahoo.com/quote/FCDH/financials/
+FCDH,2025-12-31,,-26.0,USD,https://finance.yahoo.com/quote/FCDH/financials/
 FCEL,2021-10-31,2023-12-19,-0.31,USD,SEC annual filing
 FCEL,2022-10-31,2024-12-27,-11.43,USD,SEC annual filing
 FCEL,2023-10-31,2025-12-18,-7.92,USD,SEC annual filing
@@ -3531,6 +3757,7 @@ FEC.TO,2024-12-31,,-0.29,USD,https://finance.yahoo.com/quote/FEC.TO/financials/
 FEC.TO,2025-12-31,,-14.34,USD,https://finance.yahoo.com/quote/FEC.TO/financials/
 FEIM,2020-04-30,2021-06-30,-1.1,USD,SEC annual filing
 FEIM,2021-04-30,2021-06-30,0.07,USD,SEC annual filing
+FEIM,2023-04-30,,-0.59,USD,https://finance.yahoo.com/quote/FEIM/financials/
 FEIM,2024-04-30,2025-07-18,0.59,USD,SEC annual filing
 FEIM,2025-04-30,2026-07-17,2.46,USD,SEC annual filing
 FEIM,2026-04-30,2026-07-17,-0.09,USD,SEC annual filing
@@ -3557,6 +3784,10 @@ FFIV,2023-09-30,2025-11-25,6.55,USD,SEC annual filing
 FFIV,2024-09-30,2026-11-17,9.55,USD,SEC annual filing
 FFIV,2025-09-30,2026-11-17,11.8,USD,SEC annual filing
 FFIV,2026-09-30,2026-11-17,12.52,USD,SEC annual filing
+FFTT,2023-03-31,,0.19,USD,https://finance.yahoo.com/quote/FFTT/financials/
+FFTT,2024-03-31,,0.74,USD,https://finance.yahoo.com/quote/FFTT/financials/
+FFTT,2025-03-31,,0.73,USD,https://finance.yahoo.com/quote/FFTT/financials/
+FFTT,2026-03-31,,-4.48,USD,https://finance.yahoo.com/quote/FFTT/financials/
 FGL,2022-12-31,2025-04-25,0.25,MYR,SEC annual filing
 FGL,2023-12-31,2025-04-25,0.46,MYR,SEC annual filing
 FGL,2024-12-31,2025-04-25,-0.28,MYR,SEC annual filing
@@ -3565,6 +3796,10 @@ FICO,2023-09-30,2025-11-07,16.93,USD,SEC annual filing
 FICO,2024-09-30,2026-11-06,20.45,USD,SEC annual filing
 FICO,2025-09-30,2026-11-06,26.54,USD,SEC annual filing
 FICO,2026-09-30,2026-11-06,36.32,USD,SEC annual filing
+FIEE,2022-12-31,,-8.38,USD,https://finance.yahoo.com/quote/FIEE/financials/
+FIEE,2023-12-31,,-8.65,USD,https://finance.yahoo.com/quote/FIEE/financials/
+FIEE,2024-12-31,,-1.34,USD,https://finance.yahoo.com/quote/FIEE/financials/
+FIEE,2025-12-31,,0.1,USD,https://finance.yahoo.com/quote/FIEE/financials/
 FIG,2023-12-31,,0.6,USD,https://finance.yahoo.com/quote/FIG/financials/
 FIG,2024-12-31,,-3.11,USD,https://finance.yahoo.com/quote/FIG/financials/
 FIG,2025-12-31,,-3.71,USD,https://finance.yahoo.com/quote/FIG/financials/
@@ -3603,6 +3838,10 @@ FLEX,2023-03-31,2025-05-21,1.72,USD,SEC annual filing
 FLEX,2024-03-31,2026-05-20,2.28,USD,SEC annual filing
 FLEX,2025-03-31,2026-05-20,2.11,USD,SEC annual filing
 FLEX,2026-03-31,2026-05-20,2.33,USD,SEC annual filing
+FLGT,2022-12-31,,4.63,USD,https://finance.yahoo.com/quote/FLGT/financials/
+FLGT,2023-12-31,,-5.63,USD,https://finance.yahoo.com/quote/FLGT/financials/
+FLGT,2024-12-31,,-1.41,USD,https://finance.yahoo.com/quote/FLGT/financials/
+FLGT,2025-12-31,,-1.97,USD,https://finance.yahoo.com/quote/FLGT/financials/
 FLNC,2022-09-30,2024-11-29,-1.5,USD,SEC annual filing
 FLNC,2023-09-30,2025-11-25,-0.6,USD,SEC annual filing
 FLNC,2024-09-30,2026-11-23,0.13,USD,SEC annual filing
@@ -3646,6 +3885,10 @@ FLXS,2023-06-30,2025-08-22,2.74,USD,SEC annual filing
 FLXS,2024-06-30,2026-08-19,1.91,USD,SEC annual filing
 FLXS,2025-06-30,2026-08-19,3.55,USD,SEC annual filing
 FLXS,2026-06-30,2026-08-19,6.07,USD,SEC annual filing
+FLY,2024-12-31,,-1.77,USD,https://finance.yahoo.com/quote/FLY/financials/
+FLY,2025-12-31,,-4.83,USD,https://finance.yahoo.com/quote/FLY/financials/
+FLYE,2023-03-31,,5.68,USD,https://finance.yahoo.com/quote/FLYE/financials/
+FLYE,2024-03-31,,7.82,USD,https://finance.yahoo.com/quote/FLYE/financials/
 FLYE,2025-03-31,2026-07-23,-21.95,USD,SEC annual filing
 FLYE,2026-03-31,2026-07-23,-8.38,USD,SEC annual filing
 FLYW,2021-12-31,2024-02-28,-0.39,USD,SEC annual filing
@@ -3677,6 +3920,9 @@ FNV,2022-12-31,2024-03-15,3.65,USD,SEC annual filing
 FNV,2023-12-31,2025-03-20,-2.43,USD,SEC annual filing
 FNV,2024-12-31,2026-03-19,2.87,USD,SEC annual filing
 FNV,2025-12-31,2026-03-19,5.76,USD,SEC annual filing
+FOFO,2023-12-31,,-0.24,USD,https://finance.yahoo.com/quote/FOFO/financials/
+FOFO,2024-12-31,,0.15,USD,https://finance.yahoo.com/quote/FOFO/financials/
+FOFO,2025-12-31,,-1.65,USD,https://finance.yahoo.com/quote/FOFO/financials/
 FORM,2021-12-25,2024-02-23,1.06,USD,SEC annual filing
 FORM,2022-12-31,2025-02-21,0.65,USD,SEC annual filing
 FORM,2023-12-30,2026-02-20,1.05,USD,SEC annual filing
@@ -3721,6 +3967,7 @@ FRGT,2022-12-31,2024-05-09,-20.96,USD,SEC annual filing
 FRGT,2023-12-31,2026-05-14,-3897.87,USD,SEC annual filing
 FRGT,2024-12-31,2026-05-14,-122.72,USD,SEC annual filing
 FRGT,2025-12-31,2026-05-14,-13.95,USD,SEC annual filing
+FRNM,2025-12-31,,-2.04,USD,https://finance.yahoo.com/quote/FRNM/financials/
 FRO,2021-12-31,2024-04-26,-0.08,USD,SEC annual filing
 FRO,2022-12-31,2025-04-07,2.22,USD,SEC annual filing
 FRO,2023-12-31,2026-03-27,2.95,USD,SEC annual filing
@@ -3927,6 +4174,7 @@ GEN,2023-03-31,2025-05-15,2.14,USD,SEC annual filing
 GEN,2024-03-29,2026-05-21,0.95,USD,SEC annual filing
 GEN,2025-03-28,2026-05-21,1.03,USD,SEC annual filing
 GEN,2026-04-03,2026-05-21,1.57,USD,SEC annual filing
+GENK,2022-12-31,,0.36,USD,https://finance.yahoo.com/quote/GENK/financials/
 GENK,2023-12-31,2025-03-10,0.08,USD,SEC annual filing
 GENK,2024-12-31,2026-03-31,0.13,USD,SEC annual filing
 GENK,2025-12-31,2026-03-31,-0.59,USD,SEC annual filing
@@ -4094,6 +4342,7 @@ GOOGL,2022-12-31,2025-02-05,4.56,USD,SEC annual filing
 GOOGL,2023-12-31,2026-02-05,5.8,USD,SEC annual filing
 GOOGL,2024-12-31,2026-02-05,8.04,USD,SEC annual filing
 GOOGL,2025-12-31,2026-02-05,10.81,USD,SEC annual filing
+GOW,2025-12-31,,0.03,USD,https://finance.yahoo.com/quote/GOW/financials/
 GPC,2021-12-31,2024-02-22,6.23,USD,SEC annual filing
 GPC,2022-12-31,2025-02-21,8.31,USD,SEC annual filing
 GPC,2023-12-31,2026-02-20,9.33,USD,SEC annual filing
@@ -4144,6 +4393,10 @@ GRPN,2022-12-31,2025-03-11,-7.88,USD,SEC annual filing
 GRPN,2023-12-31,2026-03-10,-1.77,USD,SEC annual filing
 GRPN,2024-12-31,2026-03-10,-1.51,USD,SEC annual filing
 GRPN,2025-12-31,2026-03-10,-2.08,USD,SEC annual filing
+GRSD,2022-12-31,,0.06,USD,https://finance.yahoo.com/quote/GRSD/financials/
+GRSD,2023-12-31,,0.47,USD,https://finance.yahoo.com/quote/GRSD/financials/
+GRSD,2024-12-31,,0.84,USD,https://finance.yahoo.com/quote/GRSD/financials/
+GRSD,2025-12-31,,-0.93,USD,https://finance.yahoo.com/quote/GRSD/financials/
 GSAT,2021-12-31,2024-02-29,-0.06,USD,SEC annual filing
 GSAT,2022-12-31,2025-02-28,-2.15,USD,SEC annual filing
 GSAT,2023-12-31,2026-02-27,-0.29,USD,SEC annual filing
@@ -4447,6 +4700,10 @@ HUBS,2022-12-31,2025-02-12,-2.23,USD,SEC annual filing
 HUBS,2023-12-31,2026-02-11,-3.3,USD,SEC annual filing
 HUBS,2024-12-31,2026-02-11,0.09,USD,SEC annual filing
 HUBS,2025-12-31,2026-02-11,0.86,USD,SEC annual filing
+HUCK,2023-01-31,,-3.1,USD,https://finance.yahoo.com/quote/HUCK/financials/
+HUCK,2024-01-31,,-2.1,USD,https://finance.yahoo.com/quote/HUCK/financials/
+HUCK,2025-01-31,,-2.13,USD,https://finance.yahoo.com/quote/HUCK/financials/
+HUCK,2026-01-31,,-1.45,USD,https://finance.yahoo.com/quote/HUCK/financials/
 HUM,2021-12-31,2024-02-15,22.67,USD,SEC annual filing
 HUM,2022-12-31,2025-02-20,22.08,USD,SEC annual filing
 HUM,2023-12-31,2026-02-19,20.0,USD,SEC annual filing
@@ -4619,6 +4876,7 @@ INCR,2021-12-31,2024-05-01,0.11,ILS,SEC annual filing
 INCR,2022-12-31,2025-05-01,0.99,ILS,SEC annual filing
 INCR,2023-12-31,2025-05-01,-1.36,ILS,SEC annual filing
 INCR,2024-12-31,2025-05-01,-1.48,ILS,SEC annual filing
+INCR,2025-12-31,,-3.3,ILS,https://finance.yahoo.com/quote/INCR/financials/
 INCY,2021-12-31,2024-02-13,4.27,USD,SEC annual filing
 INCY,2022-12-31,2025-02-10,1.52,USD,SEC annual filing
 INCY,2023-12-31,2026-02-10,2.65,USD,SEC annual filing
@@ -4904,6 +5162,10 @@ KE,2023-06-30,2025-08-22,2.22,USD,SEC annual filing
 KE,2024-06-30,2026-08-19,0.81,USD,SEC annual filing
 KE,2025-06-30,2026-08-19,0.68,USD,SEC annual filing
 KE,2026-06-30,2026-08-19,1.13,USD,SEC annual filing
+KEEL,2022-12-31,,-0.85,USD,https://finance.yahoo.com/quote/KEEL/financials/
+KEEL,2023-12-31,,-0.21,USD,https://finance.yahoo.com/quote/KEEL/financials/
+KEEL,2024-12-31,,-0.07,USD,https://finance.yahoo.com/quote/KEEL/financials/
+KEEL,2025-12-31,,-0.52,USD,https://finance.yahoo.com/quote/KEEL/financials/
 KEL.TO,2022-12-31,,0.81,CAD,https://finance.yahoo.com/quote/KEL.TO/financials/
 KEL.TO,2023-12-31,,0.44,CAD,https://finance.yahoo.com/quote/KEL.TO/financials/
 KEL.TO,2024-12-31,,0.23,CAD,https://finance.yahoo.com/quote/KEL.TO/financials/
@@ -5189,6 +5451,8 @@ LEVI,2025-11-30,2026-01-28,1.45,USD,SEC annual filing
 LFMD,2015-12-31,2017-05-24,0.0,USD,SEC annual filing
 LFMD,2016-12-31,2018-04-02,-0.03,USD,SEC annual filing
 LFMD,2017-12-31,2018-04-02,-0.03,USD,SEC annual filing
+LFMD,2022-12-31,,-1.57,USD,https://finance.yahoo.com/quote/LFMD/financials/
+LFMD,2023-12-31,,-0.7,USD,https://finance.yahoo.com/quote/LFMD/financials/
 LFMD,2024-12-31,2026-03-10,-0.6,USD,SEC annual filing
 LFMD,2025-12-31,2026-03-10,0.25,USD,SEC annual filing
 LFST,2022-12-31,,-0.61,USD,https://finance.yahoo.com/quote/LFST/financials/
@@ -5378,6 +5642,7 @@ LUNG,2022-12-31,2024-02-27,-1.59,USD,SEC annual filing
 LUNG,2023-12-31,2025-02-25,-1.6,USD,SEC annual filing
 LUNG,2024-12-31,2026-03-10,-1.44,USD,SEC annual filing
 LUNG,2025-12-31,2026-03-10,-1.33,USD,SEC annual filing
+LUNR,2022-12-31,,0.0,USD,https://finance.yahoo.com/quote/LUNR/financials/
 LUNR,2023-12-31,2025-03-25,2.42,USD,SEC annual filing
 LUNR,2024-12-31,2026-03-19,-4.63,USD,SEC annual filing
 LUNR,2025-12-31,2026-03-19,-0.73,USD,SEC annual filing
@@ -5782,6 +6047,8 @@ MRK,2022-12-31,2025-02-25,5.71,USD,SEC annual filing
 MRK,2023-12-31,2026-02-24,0.14,USD,SEC annual filing
 MRK,2024-12-31,2026-02-24,6.74,USD,SEC annual filing
 MRK,2025-12-31,2026-02-24,7.28,USD,SEC annual filing
+MRLN,2023-12-31,,-0.51,USD,https://finance.yahoo.com/quote/MRLN/financials/
+MRLN,2024-12-31,,-0.78,USD,https://finance.yahoo.com/quote/MRLN/financials/
 MRNA,2021-12-31,2024-02-23,28.29,USD,SEC annual filing
 MRNA,2022-12-31,2025-02-21,20.12,USD,SEC annual filing
 MRNA,2023-12-31,2026-02-20,-12.33,USD,SEC annual filing
@@ -5925,6 +6192,7 @@ NAII,2023-06-30,2024-09-27,0.43,USD,SEC annual filing
 NAII,2024-06-30,2025-09-23,-1.23,USD,SEC annual filing
 NAII,2025-06-30,2026-09-28,-2.28,USD,SEC annual filing
 NAII,2026-06-30,2026-09-28,-3.43,USD,SEC annual filing
+NANO,2025-12-31,,-0.34,USD,https://finance.yahoo.com/quote/NANO/financials/
 NAVN,2025-01-31,,-0.73,USD,https://finance.yahoo.com/quote/NAVN/financials/
 NAVN,2026-01-31,,-1.6,USD,https://finance.yahoo.com/quote/NAVN/financials/
 NBIS,2021-12-31,2022-04-20,-0.54,USD,SEC annual filing
@@ -6021,6 +6289,10 @@ NGG,2023-03-31,2025-05-29,1.962,GBP,SEC annual filing
 NGG,2024-03-31,2025-05-29,0.571,GBP,SEC annual filing
 NGG,2025-03-31,2025-05-29,0.614,GBP,SEC annual filing
 NGG,2026-03-31,,3.27,GBP,https://finance.yahoo.com/quote/NGG/financials/
+NHP,2022-12-31,,-3.3,USD,https://finance.yahoo.com/quote/NHP/financials/
+NHP,2023-12-31,,-3.04,USD,https://finance.yahoo.com/quote/NHP/financials/
+NHP,2024-12-31,,-7.19,USD,https://finance.yahoo.com/quote/NHP/financials/
+NHP,2025-12-31,,-2.51,USD,https://finance.yahoo.com/quote/NHP/financials/
 NI,2021-12-31,2024-02-21,1.27,USD,SEC annual filing
 NI,2022-12-31,2025-02-12,1.7,USD,SEC annual filing
 NI,2023-12-31,2026-02-11,1.48,USD,SEC annual filing
@@ -6301,6 +6573,10 @@ OCC,2018-10-31,2020-12-21,0.14,USD,SEC annual filing
 OCC,2019-10-31,2021-12-20,-0.77,USD,SEC annual filing
 OCC,2020-10-31,2021-12-20,-0.83,USD,SEC annual filing
 OCC,2021-10-31,2021-12-20,0.87,USD,SEC annual filing
+OCC,2022-10-31,,-0.05,USD,https://finance.yahoo.com/quote/OCC/financials/
+OCC,2023-10-31,,0.26,USD,https://finance.yahoo.com/quote/OCC/financials/
+OCC,2024-10-31,,-0.54,USD,https://finance.yahoo.com/quote/OCC/financials/
+OCC,2025-10-31,,-0.18,USD,https://finance.yahoo.com/quote/OCC/financials/
 OCUL,2021-12-31,2024-03-11,-0.98,USD,SEC annual filing
 OCUL,2022-12-31,2025-03-03,-0.97,USD,SEC annual filing
 OCUL,2023-12-31,2026-02-05,-1.02,USD,SEC annual filing
@@ -6386,6 +6662,10 @@ ONC,2023-12-31,2026-02-26,-0.65,USD,SEC annual filing
 ONC,2024-12-31,2026-02-26,-0.47,USD,SEC annual filing
 ONC,2025-12-31,2026-02-26,0.19,USD,SEC annual filing
 ONEW,2020-09-30,2020-12-03,2.77,USD,SEC annual filing
+ONEW,2022-09-30,,9.13,USD,https://finance.yahoo.com/quote/ONEW/financials/
+ONEW,2023-09-30,,-2.69,USD,https://finance.yahoo.com/quote/ONEW/financials/
+ONEW,2024-09-30,,-0.39,USD,https://finance.yahoo.com/quote/ONEW/financials/
+ONEW,2025-09-30,,-7.22,USD,https://finance.yahoo.com/quote/ONEW/financials/
 ONON,2022-12-31,,0.18,CHF,https://finance.yahoo.com/quote/ONON/financials/
 ONON,2023-12-31,,0.25,CHF,https://finance.yahoo.com/quote/ONON/financials/
 ONON,2024-12-31,,0.74,CHF,https://finance.yahoo.com/quote/ONON/financials/
@@ -6472,6 +6752,9 @@ OVV,2022-12-31,2025-02-26,14.08,USD,SEC annual filing
 OVV,2023-12-31,2026-02-23,7.9,USD,SEC annual filing
 OVV,2024-12-31,2026-02-23,4.21,USD,SEC annual filing
 OVV,2025-12-31,2026-02-23,4.78,USD,SEC annual filing
+OWLS,2023-12-31,,-0.09,USD,https://finance.yahoo.com/quote/OWLS/financials/
+OWLS,2024-12-31,,-0.12,USD,https://finance.yahoo.com/quote/OWLS/financials/
+OWLS,2025-12-31,,-0.39,USD,https://finance.yahoo.com/quote/OWLS/financials/
 OXY,2021-12-31,2024-02-14,1.58,USD,SEC annual filing
 OXY,2022-12-31,2025-02-18,12.4,USD,SEC annual filing
 OXY,2023-12-31,2026-02-18,3.9,USD,SEC annual filing
@@ -6852,6 +7135,10 @@ PPG,2022-12-31,2025-02-20,4.32,USD,SEC annual filing
 PPG,2023-12-31,2026-02-19,5.35,USD,SEC annual filing
 PPG,2024-12-31,2026-02-19,4.75,USD,SEC annual filing
 PPG,2025-12-31,2026-02-19,6.94,USD,SEC annual filing
+PPHC,2022-12-31,,-0.7,USD,https://finance.yahoo.com/quote/PPHC/financials/
+PPHC,2023-12-31,,-0.65,USD,https://finance.yahoo.com/quote/PPHC/financials/
+PPHC,2024-12-31,,-2.34,USD,https://finance.yahoo.com/quote/PPHC/financials/
+PPHC,2025-12-31,,-2.37,USD,https://finance.yahoo.com/quote/PPHC/financials/
 PPIH,2022-01-31,2023-04-27,0.72,USD,SEC annual filing
 PPIH,2023-01-31,2024-04-26,0.73,USD,SEC annual filing
 PPIH,2024-01-31,2025-05-01,1.3,USD,SEC annual filing
@@ -6886,6 +7173,7 @@ PRE,2021-12-31,2024-05-01,-178.81,USD,SEC annual filing
 PRE,2022-12-31,2025-04-30,-37.57,USD,SEC annual filing
 PRE,2023-12-31,2025-04-30,-5.58,USD,SEC annual filing
 PRE,2024-12-31,2025-04-30,-3.71,USD,SEC annual filing
+PRE,2025-12-31,,-2.68,USD,https://finance.yahoo.com/quote/PRE/financials/
 PRGS,2021-11-30,2024-01-26,1.76,USD,SEC annual filing
 PRGS,2022-11-30,2025-01-21,2.15,USD,SEC annual filing
 PRGS,2023-11-30,2026-01-20,1.57,USD,SEC annual filing
@@ -6988,11 +7276,15 @@ QMCO,2023-03-31,2024-06-28,-0.28,USD,SEC annual filing
 QMCO,2024-03-31,2025-08-26,-8.68,USD,SEC annual filing
 QMCO,2025-03-31,2026-06-25,-22.35,USD,SEC annual filing
 QMCO,2026-03-31,2026-06-25,-7.97,USD,SEC annual filing
+QMLS,2024-12-31,,-0.95,USD,https://finance.yahoo.com/quote/QMLS/financials/
+QMLS,2025-12-31,,-4.49,USD,https://finance.yahoo.com/quote/QMLS/financials/
 QNST,2022-06-30,2024-08-21,-0.1,USD,SEC annual filing
 QNST,2023-06-30,2024-08-21,-1.28,USD,SEC annual filing
 QNST,2024-06-30,2026-08-26,-0.57,USD,SEC annual filing
 QNST,2025-06-30,2026-08-26,0.08,USD,SEC annual filing
 QNST,2026-06-30,2026-08-26,1.4,USD,SEC annual filing
+QNT,2024-12-31,,-4.16,USD,https://finance.yahoo.com/quote/QNT/financials/
+QNT,2025-12-31,,-2.15,USD,https://finance.yahoo.com/quote/QNT/financials/
 QSI,2021-12-31,2024-02-29,-1.19,USD,SEC annual filing
 QSI,2022-12-31,2025-03-03,-0.95,USD,SEC annual filing
 QSI,2023-12-31,2026-03-03,-0.68,USD,SEC annual filing
@@ -7384,6 +7676,7 @@ RYTM,2022-12-31,2024-02-29,-3.47,USD,SEC annual filing
 RYTM,2023-12-31,2026-02-26,-3.2,USD,SEC annual filing
 RYTM,2024-12-31,2026-02-26,-4.34,USD,SEC annual filing
 RYTM,2025-12-31,2026-02-26,-3.11,USD,SEC annual filing
+RZLV,2022-12-31,,-0.61,USD,https://finance.yahoo.com/quote/RZLV/financials/
 RZLV,2023-12-31,2025-04-24,-0.2,USD,SEC annual filing
 RZLV,2024-12-31,2026-03-30,-1.06,USD,SEC annual filing
 RZLV,2025-12-31,2026-03-30,-0.38,USD,SEC annual filing
@@ -7708,6 +8001,7 @@ SLB,2022-12-31,2025-01-22,2.39,USD,SEC annual filing
 SLB,2023-12-31,2026-01-23,2.91,USD,SEC annual filing
 SLB,2024-12-31,2026-01-23,3.11,USD,SEC annual filing
 SLB,2025-12-31,2026-01-23,2.35,USD,SEC annual filing
+SLBT,2025-12-31,,-0.01,USD,https://finance.yahoo.com/quote/SLBT/financials/
 SLDP,2021-12-31,2023-03-01,0.11,USD,SEC annual filing
 SLDP,2022-12-31,2024-02-28,-0.05,USD,SEC annual filing
 SLDP,2023-12-31,2025-02-28,-0.37,USD,SEC annual filing
@@ -8706,6 +9000,10 @@ UG,2018-12-31,2020-03-26,0.95,USD,SEC annual filing
 UG,2019-12-31,2021-03-22,1.04,USD,SEC annual filing
 UG,2020-12-31,2022-03-23,0.72,USD,SEC annual filing
 UG,2021-12-31,2022-03-23,1.01,USD,SEC annual filing
+UG,2022-12-31,,0.56,USD,https://finance.yahoo.com/quote/UG/financials/
+UG,2023-12-31,,0.56,USD,https://finance.yahoo.com/quote/UG/financials/
+UG,2024-12-31,,0.71,USD,https://finance.yahoo.com/quote/UG/financials/
+UG,2025-12-31,,0.46,USD,https://finance.yahoo.com/quote/UG/financials/
 UGI,2022-09-30,2024-11-26,4.97,USD,SEC annual filing
 UGI,2023-09-30,2025-11-21,-7.16,USD,SEC annual filing
 UGI,2024-09-30,2026-11-19,1.25,USD,SEC annual filing
@@ -8801,11 +9099,19 @@ URGN,2018-12-31,2020-03-02,-4.8,USD,SEC annual filing
 URGN,2019-12-31,2021-03-18,-5.12,USD,SEC annual filing
 URGN,2020-12-31,2022-03-21,-5.9,USD,SEC annual filing
 URGN,2021-12-31,2022-03-21,-4.96,USD,SEC annual filing
+URGN,2022-12-31,,-4.81,USD,https://finance.yahoo.com/quote/URGN/financials/
+URGN,2023-12-31,,-3.55,USD,https://finance.yahoo.com/quote/URGN/financials/
+URGN,2024-12-31,,-2.96,USD,https://finance.yahoo.com/quote/URGN/financials/
+URGN,2025-12-31,,-3.19,USD,https://finance.yahoo.com/quote/URGN/financials/
 URI,2021-12-31,2024-01-24,19.04,USD,SEC annual filing
 URI,2022-12-31,2025-01-29,29.65,USD,SEC annual filing
 URI,2023-12-31,2026-01-28,35.28,USD,SEC annual filing
 URI,2024-12-31,2026-01-28,38.69,USD,SEC annual filing
 URI,2025-12-31,2026-01-28,38.61,USD,SEC annual filing
+USAR,2022-12-31,,-0.4,USD,https://finance.yahoo.com/quote/USAR/financials/
+USAR,2023-12-31,,-0.12,USD,https://finance.yahoo.com/quote/USAR/financials/
+USAR,2024-12-31,,-0.4,USD,https://finance.yahoo.com/quote/USAR/financials/
+USAR,2025-12-31,,-3.31,USD,https://finance.yahoo.com/quote/USAR/financials/
 USFD,2022-01-01,2024-02-15,0.54,USD,SEC annual filing
 USFD,2022-12-31,2025-02-13,1.01,USD,SEC annual filing
 USFD,2023-12-30,2026-02-12,2.02,USD,SEC annual filing
@@ -8873,6 +9179,10 @@ VEEV,2023-01-31,2025-03-24,3.0,USD,SEC annual filing
 VEEV,2024-01-31,2026-03-20,3.22,USD,SEC annual filing
 VEEV,2025-01-31,2026-03-20,4.32,USD,SEC annual filing
 VEEV,2026-01-31,2026-03-20,5.44,USD,SEC annual filing
+VERX,2022-12-31,,-0.08,USD,https://finance.yahoo.com/quote/VERX/financials/
+VERX,2023-12-31,,-0.09,USD,https://finance.yahoo.com/quote/VERX/financials/
+VERX,2024-12-31,,-0.34,USD,https://finance.yahoo.com/quote/VERX/financials/
+VERX,2025-12-31,,0.04,USD,https://finance.yahoo.com/quote/VERX/financials/
 VFC,2022-04-02,2024-05-23,3.53,USD,SEC annual filing
 VFC,2023-04-01,2025-05-22,0.31,USD,SEC annual filing
 VFC,2024-03-30,2026-05-20,-2.49,USD,SEC annual filing
@@ -9240,6 +9550,10 @@ WPM,2022-12-31,2024-03-28,1.479,USD,SEC annual filing
 WPM,2023-12-31,2025-03-31,1.186,USD,SEC annual filing
 WPM,2024-12-31,2026-03-31,1.165,USD,SEC annual filing
 WPM,2025-12-31,2026-03-31,3.237,USD,SEC annual filing
+WQEY,2022-12-31,,-1.22,USD,https://finance.yahoo.com/quote/WQEY/financials/
+WQEY,2023-12-31,,-5.06,USD,https://finance.yahoo.com/quote/WQEY/financials/
+WQEY,2024-12-31,,-3.86,USD,https://finance.yahoo.com/quote/WQEY/financials/
+WQEY,2025-12-31,,-1.45,USD,https://finance.yahoo.com/quote/WQEY/financials/
 WRG.TO,2022-12-31,,1.24,CAD,https://finance.yahoo.com/quote/WRG.TO/financials/
 WRG.TO,2023-12-31,,-0.2,CAD,https://finance.yahoo.com/quote/WRG.TO/financials/
 WRG.TO,2024-12-31,,-0.2,CAD,https://finance.yahoo.com/quote/WRG.TO/financials/
@@ -9292,7 +9606,10 @@ WYNN,2022-12-31,2025-02-13,-3.73,USD,SEC annual filing
 WYNN,2023-12-31,2026-03-02,6.32,USD,SEC annual filing
 WYNN,2024-12-31,2026-03-02,4.35,USD,SEC annual filing
 WYNN,2025-12-31,2026-03-02,3.14,USD,SEC annual filing
+XCH,2022-12-31,,0.01,USD,https://finance.yahoo.com/quote/XCH/financials/
 XCH,2023-12-31,2026-04-27,-0.01,USD,SEC annual filing
+XCH,2024-12-31,,-8.0,USD,https://finance.yahoo.com/quote/XCH/financials/
+XCH,2025-12-31,,-8.0,USD,https://finance.yahoo.com/quote/XCH/financials/
 XE,2021-12-31,,-0.23,USD,https://finance.yahoo.com/quote/XE/financials/
 XE,2022-12-31,,-0.45,USD,https://finance.yahoo.com/quote/XE/financials/
 XE,2024-12-31,,-0.46,USD,https://finance.yahoo.com/quote/XE/financials/
@@ -9312,12 +9629,14 @@ XGN,2022-12-31,2024-03-18,-2.77,USD,SEC annual filing
 XGN,2023-12-31,2025-03-11,-1.34,USD,SEC annual filing
 XGN,2024-12-31,2026-03-10,-0.83,USD,SEC annual filing
 XGN,2025-12-31,2026-03-10,-0.93,USD,SEC annual filing
+XLAB,2026-06-30,,-0.19,USD,https://finance.yahoo.com/quote/XLAB/financials/
 XMTR,2020-12-31,2023-03-16,-5.32,USD,SEC annual filing
 XMTR,2021-12-31,2024-02-29,-2.33,USD,SEC annual filing
 XMTR,2022-12-31,2025-02-25,-1.68,USD,SEC annual filing
 XMTR,2023-12-31,2025-02-25,-1.41,USD,SEC annual filing
 XMTR,2024-12-31,2025-02-25,-1.03,USD,SEC annual filing
 XMTR,2025-12-31,,-1.22,USD,https://finance.yahoo.com/quote/XMTR/financials/
+XNDU,2025-12-31,,-0.17,USD,https://finance.yahoo.com/quote/XNDU/financials/
 XOM,2021-12-31,2024-02-28,5.39,USD,SEC annual filing
 XOM,2022-12-31,2025-02-19,13.26,USD,SEC annual filing
 XOM,2023-12-31,2026-02-18,8.89,USD,SEC annual filing
