@@ -18,6 +18,8 @@ THREE_YEAR_FIELDS = [
     "average_eps", "price", "price_date", "currency", "fiscal_years",
     "status", "normalized_earnings_yield", "eps_source", "last_fiscal_end",
 ]
+FIVE_YEAR_FIELDS = [*THREE_YEAR_FIELDS, "price_symbol"]
+CROSS_LISTED_PRICE_SYMBOLS = {"CNI": ("CNR.TO", "CAD")}
 WATCHLIST = ROOT / "watchlist.sqlite3"
 ANNUAL_EPS = ROOT / "annual_eps_history.csv"
 TRAILING_EPS = ROOT / "trailing_eps_snapshot.csv"
@@ -44,8 +46,8 @@ def load_earnings_snapshot():
         data = pd.read_csv(SNAPSHOT).set_index("ticker")
         if "currency" not in data:
             data["currency"] = "USD"
-        return data.reindex(columns=THREE_YEAR_FIELDS)
-    return pd.DataFrame(columns=THREE_YEAR_FIELDS)
+        return data.reindex(columns=FIVE_YEAR_FIELDS)
+    return pd.DataFrame(columns=FIVE_YEAR_FIELDS)
 
 
 def load_three_year_earnings_snapshot(file_stamp=None):
@@ -169,11 +171,13 @@ def calculate_three_year_yield(earnings, history, quote_currency, latest_expecte
 def quote_earnings_yield(ticker, cik, currency, latest_expected=None):
     annual, _ = load_reported_eps()
     earnings = annual.loc[annual["ticker"].eq(ticker)].rename(columns={"fiscal_end": "end", "eps": "val"})
-    if cik and currency:
+    price_symbol, price_currency = CROSS_LISTED_PRICE_SYMBOLS.get(ticker, (ticker, currency))
+    listed_share_basis_verified = earnings["source"].str.contains("per ADS", case=False, na=False).any()
+    if cik and price_currency and not listed_share_basis_verified:
         try:
-            filings = sec_annual_eps(cik, currency)
+            filings = sec_annual_eps(cik, price_currency)
             if not filings.empty:
-                filings = filings.assign(currency=currency, source="SEC annual filing")
+                filings = filings.assign(currency=price_currency, source="SEC annual filing")
                 earnings = pd.concat([earnings, filings], ignore_index=True)
         except (requests.RequestException, ValueError, KeyError):
             pass
@@ -181,12 +185,14 @@ def quote_earnings_yield(ticker, cik, currency, latest_expected=None):
     if earnings["end"].nunique() < 5:
         return calculate_earnings_yield(earnings, pd.DataFrame(), None, latest_expected)
     try:
-        quote = yf.Ticker(ticker)
+        quote = yf.Ticker(price_symbol)
         history = quote.history(period="10y", auto_adjust=False, actions=True, timeout=10)
         price_currency = quote.history_metadata.get("currency") if not history.empty else None
         now = pd.Timestamp.now(tz="America/New_York")
         # Yahoo's daily bar includes the latest regular-session price.
-        return calculate_earnings_yield(earnings, history, price_currency, latest_expected, now.date())
+        result = calculate_earnings_yield(earnings, history, price_currency, latest_expected, now.date())
+        result["price_symbol"] = price_symbol
+        return result
     except Exception:
         result = calculate_earnings_yield(earnings, pd.DataFrame(), None, latest_expected)
         if result["fiscal_years"] >= 5:

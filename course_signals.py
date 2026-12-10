@@ -7,6 +7,9 @@ import numpy as np
 import pandas as pd
 
 
+SCREENING_RATIO_COLUMNS = ("GPA", "Book_to_Market", "F_SCORE", "STA", "SNOA", "Altman_Z")
+
+
 @dataclass(frozen=True)
 class Signal:
     label: str
@@ -126,6 +129,36 @@ def apply_verified_ratio_inputs(frame, recovered):
     return d
 
 
+def apply_filing_ratio_inputs(frame, filings):
+    """Fill blank fields only when the filing reconciles to the in-use statement."""
+    if filings.duplicated(["ticker", "field"]).any():
+        raise ValueError("Duplicate ticker and field in the filing supplement")
+    d = frame.copy().set_index("ticker", verify_integrity=True)
+    source = d.copy()
+    checked = filings.loc[filings["ticker"].isin(d.index)]
+    for (field, anchor), records in checked.groupby(["field", "anchor_field"], sort=False):
+        fiscal_year = field.rsplit("_y", 1)[-1]
+        date_field = f"y{fiscal_year}_period_end"
+        if anchor not in source or date_field not in source:
+            continue
+        if field not in source and field != "reported_total_debt_y0":
+            raise ValueError(f"Unknown filing input: {field}")
+        records = records.set_index("ticker")
+        actual = source.loc[records.index]
+        matching = (
+            pd.to_datetime(actual[date_field], errors="coerce")
+            .sub(pd.to_datetime(records["period_end"], errors="coerce")).dt.days.abs().le(7)
+            & actual["financial_currency"].eq(records["currency"])
+            & np.isclose(actual[anchor], records["anchor_value"], rtol=1e-6, atol=1)
+            & np.isfinite(records["value"])
+        )
+        if field not in d:
+            d[field] = np.nan
+        eligible = records.index[matching & d.loc[records.index, field].isna()]
+        d.loc[eligible, field] = records.loc[eligible, "value"]
+    return d.reset_index()
+
+
 def recalculate_course_ratios(frame, fx_rates=None):
     """Rebuild the six course screen ratios from period-aligned statement inputs."""
     d = frame.copy()
@@ -170,7 +203,7 @@ def recalculate_course_ratios(frame, fx_rates=None):
     fx = pd.Series(1.0, index=d.index).where(currency.eq("USD"))
     reference = pd.Series(pd.NaT, index=d.index, dtype="datetime64[ns]")
     if fx_rates is not None and not fx_rates.empty:
-        captures = pd.to_datetime(d["captured_at_utc"], utc=True, errors="coerce").dt.date.astype("string")
+        captures = pd.to_datetime(d["captured_at_utc"], format="ISO8601", utc=True, errors="coerce").dt.date.astype("string")
         key = pd.MultiIndex.from_arrays([captures, currency], names=["capture_date", "currency"])
         fx = fx.combine_first(pd.Series(fx_rates["units_per_usd"].reindex(key).to_numpy(), index=d.index))
         reference = pd.Series(pd.to_datetime(fx_rates["reference_date"].reindex(key).to_numpy()), index=d.index)

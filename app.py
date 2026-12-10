@@ -9,7 +9,10 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from course_signals import SIGNALS, apply_verified_ratio_inputs, calculate_signals, rank_signals, recalculate_course_ratios, signal_inputs
+from course_signals import (
+    SCREENING_RATIO_COLUMNS, SIGNALS, apply_filing_ratio_inputs, apply_verified_ratio_inputs, calculate_signals,
+    rank_signals, recalculate_course_ratios, signal_inputs,
+)
 from advanced_research import (
     EXTRA_METRICS, PRESETS, insider_purchase_yield, load_earnings_snapshot, load_reported_eps, price_signals,
     THREE_YEAR_SNAPSHOT, load_three_year_earnings_snapshot, quote_earnings_yield, saved_tickers, update_watchlist,
@@ -28,6 +31,7 @@ DATA_ROOT = next(
 DATA_PATH = DATA_ROOT / "universe.csv"
 PERIOD_DATES_PATH = DATA_ROOT / "period_dates.csv"
 RATIO_INPUTS_PATH = ROOT / "ratio_recovered_inputs.csv"
+FILING_INPUTS_PATH = ROOT / "filing_ratio_inputs.csv"
 FX_RATES_PATH = ROOT / "ratio_fx_reference.csv"
 
 st.markdown("""
@@ -154,6 +158,8 @@ def load_data(path, period_dates_file_stamp=None, corrections_file_stamps=None):
         if not recovered.index.is_unique:
             raise ValueError("Duplicate ticker in supplemental financial statement inputs")
         d = apply_verified_ratio_inputs(d, recovered)
+    if FILING_INPUTS_PATH.is_file():
+        d = apply_filing_ratio_inputs(d, pd.read_csv(FILING_INPUTS_PATH))
     rates = pd.read_csv(FX_RATES_PATH, dtype={"capture_date": str}).set_index(
         ["capture_date", "currency"],
     ) if FX_RATES_PATH.is_file() else None
@@ -179,7 +185,9 @@ if not DATA_PATH.exists():
     st.stop()
 
 date_file_stamp = PERIOD_DATES_PATH.stat().st_mtime_ns if PERIOD_DATES_PATH.exists() else None
-corrections_stamps = tuple(p.stat().st_mtime_ns if p.is_file() else None for p in (RATIO_INPUTS_PATH, FX_RATES_PATH))
+corrections_stamps = tuple(
+    p.stat().st_mtime_ns if p.is_file() else None for p in (RATIO_INPUTS_PATH, FILING_INPUTS_PATH, FX_RATES_PATH)
+)
 df = load_data(str(DATA_PATH), date_file_stamp, corrections_stamps)
 # Exclude WDC from the complete sample, plus financial-services businesses that
 # Yahoo classified outside its Financial Services sector label.
@@ -199,6 +207,9 @@ EXCLUSION_REASONS = {
 EXCLUDED_PRESENT = sorted(set(df["ticker"]) & set(EXCLUSION_REASONS))
 FINANCIAL_EXCLUDED_PRESENT = [t for t in EXCLUDED_PRESENT if t != "WDC"]
 df = df[~df["ticker"].isin(EXCLUSION_REASONS)].copy()
+missing_ratio_count = df[list(SCREENING_RATIO_COLUMNS)].isna().sum(axis=1)
+RATIO_GAP_EXCLUSION_COUNT = int(missing_ratio_count.ge(2).sum())
+df = df.loc[missing_ratio_count.lt(2)].copy()
 earnings_snapshot = load_earnings_snapshot()
 three_year_stamp = THREE_YEAR_SNAPSHOT.stat().st_mtime_ns if THREE_YEAR_SNAPSHOT.is_file() else None
 three_year_earnings = st.cache_data(load_three_year_earnings_snapshot)(three_year_stamp)
@@ -1318,7 +1329,7 @@ with ney_tab:
     window = st.radio("Fiscal years", ["Three years", "Five years"], horizontal=True, key="ney_window")
     if window == "Three years":
         st.subheader("Three-year normalized earnings yield")
-        st.caption("Average diluted EPS over three consecutive fiscal years, on the same share basis and in the same currency as the closing price, divided by that price.")
+        st.caption("Average diluted EPS over three consecutive fiscal years divided by the latest verified share price in the same currency and on the same share basis.")
         table = base[["ticker", "company_name", "sector"]].join(three_year_earnings, on="ticker")
         table["status"] = table["status"].fillna("Awaiting EPS and market data")
         yields = table["normalized_earnings_yield"]
@@ -1331,8 +1342,9 @@ with ney_tab:
             table.sort_values("normalized_earnings_yield", ascending=False),
             hide_index=True, width="stretch", column_config={
                 "average_eps": st.column_config.NumberColumn("Average diluted EPS", format="%.2f"),
-                "price": st.column_config.NumberColumn("Closing price", format="%.2f"),
-                "price_date": "Closing date",
+                "price": st.column_config.NumberColumn("Share price", format="%.2f"),
+                "price_date": "Price date",
+                "price_symbol": "Price symbol",
                 "currency": "Currency",
                 "fiscal_years": "Annual EPS observations",
                 "status": "Status",
@@ -1358,6 +1370,7 @@ with ney_tab:
         )
         neq["Price date"] = neq["ticker"].map(earnings_snapshot["price_date"])
         neq["Price currency"] = neq["ticker"].map(earnings_snapshot["currency"])
+        neq["Price symbol"] = neq["ticker"].map(earnings_snapshot["price_symbol"]).fillna(neq["ticker"])
         neq["Status"] = neq["ticker"].map(earnings_snapshot["status"]).fillna("Five-year history unchecked")
         neq["Annual EPS years"] = neq["ticker"].map(reported_eps_counts).fillna(0).astype(int)
         neq["Latest annual EPS"] = neq["ticker"].map(latest_reported_eps["eps"])
@@ -1483,7 +1496,8 @@ with company_tab:
         if selected in earnings_snapshot.index:
             record = earnings_snapshot.loc[selected]
             if pd.notna(neyield):
-                st.caption(f"Share price {record['price']:,.2f} {record['currency']} · {record['price_date']}.")
+                price_symbol = record["price_symbol"] if pd.notna(record["price_symbol"]) else selected
+                st.caption(f"{price_symbol} share price {record['price']:,.2f} {record['currency']} · {record['price_date']}.")
             else:
                 years = record.get("fiscal_years", 0)
                 coverage = f" ({int(years)}/5 years)" if pd.notna(years) else ""
@@ -1502,7 +1516,7 @@ with company_tab:
             if pd.notna(yield_three):
                 three_eps_col.metric("Three-year average diluted EPS",
                                      f"{record['average_eps']:,.2f} {record['currency']}")
-                st.caption(f"Closing price {record['price']:,.2f} {record['currency']} · {record['price_date']} · {record['eps_source']}")
+                st.caption(f"Share price {record['price']:,.2f} {record['currency']} · {record['price_date']} · {record['eps_source']}")
             else:
                 st.caption(record["status"])
         with st.expander("Reported EPS history", expanded=pd.isna(neyield)):
@@ -1784,6 +1798,10 @@ with method_tab:
             "**Universe exclusions** include the course’s pitch company (WDC) and financial businesses classified "
             f"outside Financial Services ({excluded or 'none in this snapshot'})."
         )
+        st.caption(
+            f"{RATIO_GAP_EXCLUSION_COUNT:,} additional companies are excluded because two or more "
+            "of the six screening ratios lack verified inputs."
+        )
 
 with coverage_tab:
     st.subheader("What the data supports")
@@ -1853,4 +1871,4 @@ with coverage_tab:
             "[State Street sector ETFs](https://www.ssga.com/us/en/individual/capabilities/equities/sector-investing/select-sector-etfs) · "
             "[Vanguard sector ETFs](https://investor.vanguard.com/investment-products/list/etfs?assetclass=sector_specialty&filters=open&managementstyle=index)"
         )
-        st.caption("Book-to-market and Altman X4 use market capitalization in the statement currency. Non-USD conversions use the applicable ECB reference rate. Ratios requiring an unavailable rate remain blank.")
+        st.caption("Book-to-market and Altman X4 use market capitalization in the statement currency. Non-USD conversions use dated central bank rates or historical market quotes. Ratios requiring an unavailable rate remain blank.")

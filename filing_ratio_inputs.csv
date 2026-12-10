@@ -1,0 +1,89 @@
+ticker,field,period_end,currency,value,cik,accession,source_element,anchor_field,anchor_value
+AERT,long_term_debt_y1,2025-03-31,USD,8654000,0001853044,0001829126-25-004837,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,39833000
+AEYE,long_term_debt_y1,2024-12-31,USD,7038000,0001362190,0001558370-25-002819,LongTermDebtNoncurrent + FinanceLeaseLiability + OperatingLeaseLiabilityNoncurrent,total_assets_y1,29766000
+AFRI,long_term_debt_y1,2024-12-31,USD,19191000,0001903870,0001493152-26-023781,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,246078000
+AHCO,long_term_debt_y1,2024-12-31,USD,2069826000,0001725255,0001628280-26-011213,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,4486947000
+ALC,cash_y0,2025-12-31,USD,1527000000,0001167379,0001167379-26-000014,CashAndCashEquivalents,total_assets_y0,31555000000
+ALC,reported_total_debt_y0,2025-12-31,USD,4737000000,0001167379,0001167379-26-000014,Borrowings,total_assets_y0,31555000000
+AMKR,total_assets_y0,2025-12-31,USD,8136309000,0001047127,0001047127-26-000014,Assets,total_liabilities_y0,3630022000
+AMKR,total_assets_y1,2024-12-31,USD,6944328000,0001047127,0001047127-25-000030,Assets,total_liabilities_y1,2761163000
+AMKR,total_assets_y2,2023-12-31,USD,6771125000,0001047127,0001047127-24-000019,Assets,total_liabilities_y2,2776090000
+AMZN,net_common_stock_issuance_y0,2025-12-31,USD,0,0001018724,0001018724-26-000004,Statement of cash flows and Note 8: no cash proceeds from common issuance or cash repurchases during fiscal 2025,operating_cash_flow_y0,139514000000
+APWC,current_liabilities_y1,2024-12-31,USD,108022000,0001026980,0001026980-25-000002,CurrentLiabilities,total_assets_y1,339860000
+APYX,common_equity_y0,2025-12-31,USD,14540000,0000719135,0001437749-26-007471,"Total parent stockholders equity, no outstanding preferred shares",total_assets_y0,66840000
+ARCB,current_liabilities_y0,2025-12-31,USD,656888000,0000894405,0001104659-26-019699,LiabilitiesCurrent,total_assets_y0,2452662000
+ARCB,current_liabilities_y1,2024-12-31,USD,665985000,0000894405,0001558370-25-002037,LiabilitiesCurrent,total_assets_y1,2429731000
+ARTW,long_term_debt_y1,2024-11-30,USD,2514368,0000007623,0001437749-26-003904,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,21240684
+ASPI,long_term_debt_y1,2024-12-31,USD,2689000,0001921865,0001193125-26-151294,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,94348000
+ATGL,long_term_debt_y1,2024-09-30,HKD,1323171,0001967621,0001213900-26-010168,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,59818491
+AXGN,long_term_debt_y1,2024-12-31,USD,66717000,0000805928,0000805928-26-000031,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,203728000
+AYTU,long_term_debt_y1,2025-06-30,USD,11880000,0001385818,0001437749-25-029723,LongTermDebtNoncurrent + FinanceLeaseLiability + OperatingLeaseLiabilityNoncurrent,total_assets_y1,124177000
+BBCP,long_term_debt_y1,2024-10-31,USD,394976000,0001703956,0001437749-25-000800,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,897990000
+BIIB,short_term_debt_y0,2025-12-31,USD,0,0000875045,0000875045-26-000013,DebtCurrent,total_assets_y0,29439500000
+BIP,retained_earnings_y0,2025-12-31,USD,-6094000000,0001406234,0001406234-26-000002,RetainedEarnings,total_assets_y0,128150000000
+BWEN,long_term_debt_y1,2024-12-31,USD,25318000,0001120370,0001437749-26-007742,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,128290000
+CBUS,long_term_debt_y1,2024-12-31,USD,31450000,0001705843,0001628280-25-014139,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,350069000
+CLWT,net_common_stock_issuance_y0,2025-12-31,USD,-317000,0001026662,0001654954-26-004167,ProceedsFromIssuanceOfCommonStock minus PaymentsForRepurchaseOfCommonStock,revenue_y0,13265000
+CNVS,net_common_stock_issuance_y0,2026-03-31,USD,3450000,0001173204,0001193125-26-284027,ProceedsFromIssuanceOfCommonStock minus PaymentsForRepurchaseOfCommonStock,operating_cash_flow_y0,-26497000
+COSM,long_term_debt_y1,2024-12-31,USD,4610710,0001474167,0001477932-25-002759,LongTermDebt + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,54311892
+CREX,long_term_debt_y1,2024-12-31,USD,13454000,0001356093,0001437749-26-012302,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,65210000
+CXDO,long_term_debt_y1,2024-12-31,USD,1616000,0001075736,0001654954-25-002287,LongTermDebt + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,64938000
+DCTH,net_common_stock_issuance_y0,2025-12-31,USD,-5519000,0000872912,0001628280-26-012019,ProceedsFromIssuanceOfCommonStock minus PaymentsForRepurchaseOfCommonStock,revenue_y0,85231000
+DLR,retained_earnings_y0,2025-12-31,USD,-6690722000,0001297996,0001104659-26-015365,RetainedEarningsAccumulatedDeficit,total_assets_y0,49410468000
+EDBL,long_term_debt_y1,2024-12-31,USD,1611000,0001809750,0001477932-26-001867,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,11915000
+EGAN,cogs_y1,2025-06-30,USD,26423000,0001066194,0001104659-25-089540,CostOfGoodsAndServicesSold,net_income_y1,32254000
+EGAN,current_assets_y1,2025-06-30,USD,100567000,0001066194,0001104659-25-089540,AssetsCurrent,total_assets_y1,148005000
+EGAN,current_liabilities_y1,2025-06-30,USD,62151000,0001066194,0001104659-25-089540,LiabilitiesCurrent,total_assets_y1,148005000
+EGAN,revenue_y1,2025-06-30,USD,88431000,0001066194,0001104659-25-089540,RevenueFromContractWithCustomerExcludingAssessedTax,net_income_y1,32254000
+ELV,cogs_y0,2025-12-31,USD,21178000000,0001156039,0001156039-26-000013,CostOfGoodsAndServicesSold,revenue_y0,199125000000
+ELV,cogs_y1,2024-12-31,USD,19750000000,0001156039,0001156039-25-000010,CostOfGoodsAndServicesSold,net_income_y1,5980000000
+ELV,current_assets_y0,2025-12-31,USD,63001000000,0001156039,0001156039-26-000013,AssetsCurrent,total_assets_y0,121494000000
+ELV,current_assets_y1,2024-12-31,USD,58942000000,0001156039,0001156039-25-000010,AssetsCurrent,total_assets_y1,116889000000
+ELV,current_liabilities_y0,2025-12-31,USD,41035000000,0001156039,0001156039-26-000013,LiabilitiesCurrent,total_assets_y0,121494000000
+ELV,current_liabilities_y1,2024-12-31,USD,40581000000,0001156039,0001156039-25-000010,LiabilitiesCurrent,total_assets_y1,116889000000
+EOSE,long_term_debt_y1,2024-12-31,USD,316556000,0001805077,0001628280-26-011961,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,260318000
+EPSM,net_common_stock_issuance_y0,2025-12-31,USD,5450000,0001883437,0001213900-26-049163,ProceedsFromIssuanceOfCommonStock minus PaymentsForRepurchaseOfCommonStock,revenue_y0,5118074
+ESLT,total_assets_y0,2025-12-31,USD,12661518000,0001027664,0001027664-26-000005,Assets,current_assets_y0,7735135000
+ESLT,total_assets_y1,2024-12-31,USD,10971596000,0001027664,0001628280-25-013971,Assets,current_assets_y1,6355181000
+ESLT,total_assets_y2,2023-12-31,USD,9739582000,0001027664,0001628280-24-013449,Assets,current_assets_y2,5508080000
+FERG,cogs_y0,2025-07-31,USD,21327000000,0002011641,0002011641-25-000027,CostOfGoodsAndServicesSold,operating_cash_flow_y0,1908000000
+FERG,net_income_y0,2025-07-31,USD,1856000000,0002011641,0002011641-25-000027,NetIncomeLoss,operating_cash_flow_y0,1908000000
+FERG,revenue_y0,2025-07-31,USD,30762000000,0002011641,0002011641-25-000027,Revenues,operating_cash_flow_y0,1908000000
+FTI,current_liabilities_y0,2025-12-31,USD,4914800000,0001681459,0001681459-26-000010,LiabilitiesCurrent,total_assets_y0,10118200000
+FTI,current_liabilities_y1,2024-12-31,USD,4864800000,0001681459,0001681459-25-000036,LiabilitiesCurrent,total_assets_y1,9869200000
+GAME,net_common_stock_issuance_y0,2025-12-31,USD,76072088,0001714562,0001493152-26-015717,ProceedsFromIssuanceOfCommonStock minus PaymentsForRepurchaseOfCommonStock,revenue_y0,44999302
+GDYN,net_common_stock_issuance_y0,2025-12-31,USD,-2000000,0001743725,0001743725-26-000007,ProceedsFromIssuanceOfCommonStock minus PaymentsForRepurchaseOfCommonStock,revenue_y0,411827000
+HMY,cogs_y0,2024-06-30,ZAR,47233000000,0001023514,0001628280-24-044479,CostOfSales,operating_cash_flow_y0,15650000000
+HMY,cogs_y1,2023-06-30,ZAR,39535000000,0001023514,0001628280-23-035632,CostOfSales,operating_cash_flow_y1,9948000000
+HMY,ebit_y0,2024-06-30,ZAR,11676000000,0001023514,0001628280-24-044479,ProfitLossFromOperatingActivities,operating_cash_flow_y0,15650000000
+HMY,net_income_y0,2024-06-30,ZAR,8587000000,0001023514,0001628280-24-044479,ProfitLossAttributableToOwnersOfParent,operating_cash_flow_y0,15650000000
+HMY,net_income_y1,2023-06-30,ZAR,4820000000,0001023514,0001628280-23-035632,ProfitLossAttributableToOwnersOfParent,operating_cash_flow_y1,9948000000
+HMY,revenue_y0,2024-06-30,ZAR,61379000000,0001023514,0001628280-24-044479,Revenue,operating_cash_flow_y0,15650000000
+HMY,revenue_y1,2023-06-30,ZAR,49275000000,0001023514,0001628280-23-035632,Revenue,operating_cash_flow_y1,9948000000
+HUM,current_assets_y0,2025-12-31,USD,32733000000,0000049071,0000049071-26-000009,AssetsCurrent,total_assets_y0,48909000000
+HUM,current_assets_y1,2024-12-31,USD,29815000000,0000049071,0000049071-25-000007,AssetsCurrent,total_assets_y1,46479000000
+HUM,current_liabilities_y0,2025-12-31,USD,16346000000,0000049071,0000049071-26-000009,LiabilitiesCurrent,total_assets_y0,48909000000
+HUM,current_liabilities_y1,2024-12-31,USD,16939000000,0000049071,0000049071-25-000007,LiabilitiesCurrent,total_assets_y1,46479000000
+JNJ,retained_earnings_y0,2025-12-28,USD,168978000000,0000200406,0000200406-26-000016,RetainedEarningsAccumulatedDeficit,total_assets_y0,199210000000
+LTM,operating_cash_flow_y0,2025-12-31,USD,3737096000,0001047716,0001047716-26-000046,CashFlowsFromUsedInOperatingActivities,revenue_y0,14265056000
+MELI,cogs_y0,2025-12-31,USD,16035000000,0001099590,0001099590-26-000006,CostOfGoodsAndServicesSold,net_income_y0,1997000000
+MELI,cogs_y1,2024-12-31,USD,11200000000,0001099590,0001099590-25-000007,CostOfGoodsAndServicesSold,net_income_y1,1911000000
+NCLH,retained_earnings_y0,2025-12-31,USD,-5566634000,0001513761,0001104659-26-022067,RetainedEarningsAccumulatedDeficit,total_assets_y0,22541401000
+OSCR,current_assets_y0,2025-12-31,USD,4613404000,0001568651,0001568651-26-000011,AssetsCurrent,total_assets_y0,6325411000
+OSCR,current_assets_y1,2024-12-31,USD,2845174000,0001568651,0001568651-25-000008,AssetsCurrent,total_assets_y1,4840496000
+OSCR,current_liabilities_y0,2025-12-31,USD,4862587000,0001568651,0001568651-26-000011,LiabilitiesCurrent,total_assets_y0,6325411000
+OSCR,current_liabilities_y1,2024-12-31,USD,3463234000,0001568651,0001568651-25-000008,LiabilitiesCurrent,total_assets_y1,4840496000
+SIGA,retained_earnings_y0,2025-12-31,USD,-43070803,0001010086,0001437749-26-007557,RetainedEarningsAccumulatedDeficit,total_assets_y0,219467434
+SLAB,total_assets_y0,2026-01-03,USD,1269317000,0001038074,0001038074-26-000005,Assets,total_liabilities_y0,174899000
+SLAB,total_assets_y1,2024-12-28,USD,1222674000,0001038074,0001038074-25-000003,Assets,total_liabilities_y1,142653000
+SLAB,total_assets_y2,2023-12-30,USD,1443056000,0001038074,0001104659-24-025535,Assets,total_liabilities_y2,234374000
+SOLV,short_term_debt_y0,2025-12-31,USD,0,0001964738,0001964738-26-000007,DebtCurrent,total_assets_y0,14294000000
+TFII,retained_earnings_y0,2025-12-31,USD,1777983000,0001588823,0001193125-26-054689,RetainedEarnings,total_assets_y0,7509235000
+TIMB,retained_earnings_y0,2025-12-31,BRL,10192763000,0001826168,0001292814-26-001915,RetainedEarnings,total_assets_y0,56939179000
+TM,net_income_y1,2025-03-31,JPY,4765086000000,0001094517,0001193125-25-142326,ProfitLossAttributableToOwnersOfParent,operating_cash_flow_y1,3696934000000
+TM,revenue_y1,2025-03-31,JPY,48036704000000,0001094517,0001193125-25-142326,Revenue,operating_cash_flow_y1,3696934000000
+TSLA,net_common_stock_issuance_y0,2025-12-31,USD,1186000000,0001318605,0001628280-26-003952,"Statement of cash flows: proceeds from option exercises and other stock issuances, net, with no common repurchase",operating_cash_flow_y0,14747000000
+VTR,retained_earnings_y0,2025-12-31,USD,-7527777000,0000740260,0000740260-26-000006,RetainedEarningsAccumulatedDeficit,total_assets_y0,27591945000
+XGN,long_term_debt_y1,2024-12-31,USD,21643000,0001274737,0001274737-26-000009,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,44689000
+YORW,current_assets_y0,2025-12-31,USD,18442000,0000108985,0000108985-26-000015,AssetsCurrent,total_assets_y0,680888000
+YORW,current_assets_y1,2024-12-31,USD,16451000,0000108985,0000108985-25-000015,AssetsCurrent,total_assets_y1,633473000
