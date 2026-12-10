@@ -1,5 +1,5 @@
 [server]
-fileWatcherType = "none"
+fileWatcherType = "poll"
 
 [logger]
 level = "info"

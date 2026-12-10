@@ -410,15 +410,13 @@ def render_comparison(key):
 MARKET_INDEXES = {"^GSPC": "S&P 500", "^IXIC": "Nasdaq Composite", "^GSPTSE": "TSX Composite"}
 
 
-@st.cache_data(ttl=900, show_spinner=False)
-def market_index_closes():
+@st.cache_data(ttl=60, scope="session", show_spinner=False)
+def market_index_closes(tickers, cutoff):
     import yfinance as yf
 
-    now = datetime.now(ZoneInfo("America/New_York"))
-    cutoff = now.date() if now.hour >= 16 else now.date() - timedelta(days=1)
     try:
         history = yf.download(
-            list(MARKET_INDEXES), period="1mo", interval="1d", auto_adjust=False,
+            list(tickers), period="1mo", interval="1d", auto_adjust=False,
             progress=False, timeout=8,
         )
     except Exception:
@@ -428,7 +426,7 @@ def market_index_closes():
     closes = history["Close"].sort_index()
     closes = closes.loc[closes.index.date <= cutoff]
     moves = {}
-    for ticker in MARKET_INDEXES:
+    for ticker in tickers:
         if ticker not in closes:
             continue
         prices = closes[ticker].dropna()
@@ -474,14 +472,18 @@ def open_sector(sector):
     st.session_state["main_view"] = "Screener"
 
 
-def sector_etf_closes(tickers, period=None, *, start=None):
+def latest_market_close_date():
     now = datetime.now(ZoneInfo("America/New_York"))
-    cutoff = now.date() if now.hour >= 16 else now.date() - timedelta(days=1)
-    return download_sector_etf_closes(tickers, period, start, cutoff)
+    return now.date() if now.hour >= 16 else now.date() - timedelta(days=1)
+
+
+def sector_etf_prices(tickers, period=None, *, start=None, completed_only=False):
+    cutoff = latest_market_close_date() if completed_only else datetime.now(ZoneInfo("America/New_York")).date()
+    return download_sector_etf_prices(tickers, period, start, cutoff)
 
 
 @st.cache_data(ttl=60, scope="session", show_spinner=False)
-def download_sector_etf_closes(tickers, period, start, cutoff):
+def download_sector_etf_prices(tickers, period, start, cutoff):
     import yfinance as yf
 
     if not tickers:
@@ -511,7 +513,7 @@ def latest_etf_move(closes, ticker):
 
 
 @st.cache_data(ttl=60, scope="session", show_spinner=False)
-def sector_etf_quotes(tickers):
+def yahoo_regular_session_quotes(tickers):
     import yfinance as yf
 
     def fetch(ticker):
@@ -529,7 +531,7 @@ def sector_etf_quotes(tickers):
         return {ticker: quote for ticker, quote in pool.map(fetch, tickers) if quote is not None}
 
 
-def etf_quote_time(quoted_at):
+def market_quote_time(quoted_at):
     return f"{quoted_at:%b %d, %I:%M %p} ET"
 
 
@@ -573,7 +575,7 @@ def _yahoo_article(raw):
 
 @st.cache_data(ttl=60, scope="session", show_spinner=False)
 def fetch_market_update():
-    """Fetch headlines and completed-close YTD sector ETF returns."""
+    """Fetch headlines and YTD sector ETF returns through the latest session price."""
     import yfinance as yf
 
     articles = []
@@ -587,7 +589,7 @@ def fetch_market_update():
     today_ny = datetime.now(ZoneInfo("America/New_York")).date()
     year_start = datetime(today_ny.year, 1, 1).date()
     start = (year_start - timedelta(days=18)).isoformat()
-    prices = sector_etf_closes(tuple(SECTOR_ETFS.values()), start=start)
+    prices = sector_etf_prices(tuple(SECTOR_ETFS.values()), start=start)
     returns = []
     for sector_name, ticker in SECTOR_ETFS.items():
         if ticker not in prices:
@@ -648,14 +650,26 @@ with overview_tab:
     )
     with st.expander("Watchlist"):
         render_watchlist("home_watchlist")
-    with st.spinner("Loading index closes…", show_time=False):
-        market_moves = market_index_closes() if overview_tab.open else {}
+    featured_sectors = sector_counts.head(7)
+    primary_etfs = {
+        sector: SECTOR_ETFS.get(SECTOR_ETF_LABELS.get(sector, sector)) for sector in featured_sectors.index
+    }
+    overview_funds = tuple(ticker for ticker in primary_etfs.values() if ticker)
+    with st.spinner("Loading Yahoo Finance quotes…", show_time=False):
+        quotes = yahoo_regular_session_quotes((*MARKET_INDEXES, *overview_funds)) if overview_tab.open else {}
+        missing_indexes = tuple(ticker for ticker in MARKET_INDEXES if ticker not in quotes)
+        market_moves = market_index_closes(missing_indexes, latest_market_close_date()) if overview_tab.open and missing_indexes else {}
     index_items = []
     for ticker, label in MARKET_INDEXES.items():
         change_text = "Unavailable"
         close_date = ""
         color_class = ""
-        if ticker in market_moves:
+        if ticker in quotes:
+            change, quoted_at = quotes[ticker]
+            change_text = f"{change:+.2%}"
+            close_date = f'<time datetime="{quoted_at.isoformat()}">{market_quote_time(quoted_at)}</time>'
+            color_class = "market-up" if change >= 0 else "market-down"
+        elif ticker in market_moves:
             change, date = market_moves[ticker]
             change_text = f"{change:+.2%}"
             close_date = f'<time datetime="{date.isoformat()}">Close {date:%b %d}</time>'
@@ -665,24 +679,22 @@ with overview_tab:
             f'<span class="{color_class}">{change_text}</span>{close_date}</div>'
         )
     st.markdown(
-        '<div class="market-strip" aria-label="Index moves at the latest close">'
+        '<div class="market-strip" aria-label="Regular-session market index moves">'
         + "".join(index_items) + "</div>",
         unsafe_allow_html=True,
     )
     st.subheader("Explore a sector")
-    featured_sectors = sector_counts.head(7)
-    primary_etfs = {
-        sector: SECTOR_ETFS.get(SECTOR_ETF_LABELS.get(sector, sector)) for sector in featured_sectors.index
-    }
-    overview_funds = tuple(ticker for ticker in primary_etfs.values() if ticker)
-    quotes = sector_etf_quotes(overview_funds) if overview_tab.open and overview_funds else {}
+    quotes = {ticker: quotes[ticker] for ticker in overview_funds if ticker in quotes}
     fallback_funds = tuple(ticker for ticker in overview_funds if ticker not in quotes)
-    sector_closes = sector_etf_closes(fallback_funds, "5d") if overview_tab.open and fallback_funds else pd.DataFrame()
+    sector_closes = (
+        sector_etf_prices(fallback_funds, "5d", completed_only=True)
+        if overview_tab.open and fallback_funds else pd.DataFrame()
+    )
     moves = {sector: latest_etf_move(sector_closes, ticker) for sector, ticker in primary_etfs.items()}
     close_dates = {move[1].date() for move in moves.values() if move}
     if quotes:
         earliest, latest = min(t for _, t in quotes.values()), max(t for _, t in quotes.values())
-        quote_time = etf_quote_time(latest) if earliest == latest else f"{etf_quote_time(earliest)} to {etf_quote_time(latest)}"
+        quote_time = market_quote_time(latest) if earliest == latest else f"{market_quote_time(earliest)} to {market_quote_time(latest)}"
         note = " Closing returns are dated on the buttons." if close_dates else ""
         st.caption(f"Yahoo Finance regular-session changes · {quote_time}.{note}")
     elif not close_dates:
@@ -701,7 +713,7 @@ with overview_tab:
             change, quoted_at = quotes[ticker]
             direction = "green" if change >= 0 else "red"
             label += f" · :{direction}[{change:+.2%}]"
-            detail += f" · {ticker}, Yahoo Finance quote {etf_quote_time(quoted_at)}"
+            detail += f" · {ticker}, Yahoo Finance quote {market_quote_time(quoted_at)}"
         elif move:
             change, last_close = move
             direction = "green" if change >= 0 else "red"
@@ -747,7 +759,7 @@ if market_tab.open:
         st.subheader("Sector leaders and laggards")
         periods = {"One month": "1mo", "Three months": "3mo"}
         market_period = st.radio("Lookback", list(periods), index=1, horizontal=True)
-        market_closes = sector_etf_closes(tuple(SECTOR_ETFS.values()), periods[market_period])
+        market_closes = sector_etf_prices(tuple(SECTOR_ETFS.values()), periods[market_period])
         sector_history = market_closes.dropna(axis=1, thresh=2).dropna()
         if len(sector_history) >= 2 and len(sector_history.columns):
             returns = sector_history.iloc[-1].div(sector_history.iloc[0]).sub(1).sort_values(ascending=False)
@@ -775,7 +787,7 @@ if market_tab.open:
             with st.container(border=True):
                 st.plotly_chart(chart, width="stretch", config={"displayModeBar": False})
                 st.caption(
-                    f"U.S. sector ETF adjusted returns · {sector_history.index[0]:%b %d, %Y} "
+                    f"U.S. sector ETF adjusted returns through the latest available session price · {sector_history.index[0]:%b %d, %Y} "
                     f"to {sector_history.index[-1]:%b %d, %Y} · {len(labels)} sectors"
                 )
         else:
@@ -808,7 +820,7 @@ if market_tab.open:
                 leader = market_update["leader"]
                 if leader:
                     st.markdown(f"**{leader['sector']}** · {leader['return_pct']:+.2f}% through {leader['last_close']} (ETF: {leader['ticker']})")
-                    st.caption("Sector leadership is measured by the year-to-date adjusted-price return of S&P 500 sector ETFs. Related headlines provide context; they do not prove what caused the return.")
+                    st.caption("Year-to-date returns use adjusted S&P 500 sector ETF prices through the latest available regular session. Intraday values can change before the close.")
                     if market_update["sector_news"]:
                         for article in market_update["sector_news"]:
                             st.markdown(f"**Related coverage:** {article['title']}")
@@ -1095,25 +1107,28 @@ if sector_screen_tab.open and screener_tab.open:
                 fund[sector_name] for fund in (SECTOR_ETFS, VANGUARD_SECTOR_ETFS) if sector_name in fund
             )
             if fund_tickers:
-                closes = sector_etf_closes(fund_tickers, "3mo")
-                quotes = sector_etf_quotes(fund_tickers)
+                closes = sector_etf_prices(fund_tickers, "3mo")
+                complete = closes.loc[closes.index.date <= latest_market_close_date()] if not closes.empty else closes
+                quotes = yahoo_regular_session_quotes(fund_tickers)
                 fund_columns = st.columns(len(fund_tickers))
                 chart_series = {}
                 for column, ticker in zip(fund_columns, fund_tickers):
                     column.caption(f"{sector_fund_name(sector_name, ticker)} · **{ticker}**")
-                    move = latest_etf_move(closes, ticker)
+                    move = latest_etf_move(complete, ticker)
                     if ticker in quotes:
                         change, quoted_at = quotes[ticker]
                         column.metric(ticker, f"{change:+.2%}", label_visibility="collapsed")
-                        column.caption(f"Yahoo Finance quote · {etf_quote_time(quoted_at)}")
+                        column.caption(f"Yahoo Finance quote · {market_quote_time(quoted_at)}")
                     elif move:
                         change, last_close = move
                         column.metric(ticker, f"{change:+.2%}", label_visibility="collapsed")
                         column.caption(f"Adjusted return at the {last_close:%b %d} close")
                     else:
                         column.caption("Latest move unavailable")
-                    if move:
-                        chart_series[ticker] = closes[ticker].dropna()
+                    if ticker in closes:
+                        series = closes[ticker].dropna()
+                        if len(series) >= 2:
+                            chart_series[ticker] = series
                 if chart_series:
                     aligned = pd.concat(chart_series, axis=1, join="inner").sort_index()
                     if len(aligned) >= 2:
@@ -1129,6 +1144,7 @@ if sector_screen_tab.open and screener_tab.open:
                             legend=dict(orientation="h", y=1.05, title_text=""),
                         )
                         st.plotly_chart(trend, width="stretch", config={"displayModeBar": False})
+                        st.caption(f"Adjusted returns through {aligned.index[-1]:%b %d, %Y}. The current session can change before the close.")
                     else:
                         st.info("The available ETF histories do not overlap enough for a comparison.")
                 else:
