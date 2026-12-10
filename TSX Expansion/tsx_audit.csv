@@ -1,0 +1,623 @@
+ticker,status,reason
+SHOP.TO,skipped,Existing ticker or issuer name
+ENB.TO,skipped,Existing ticker or issuer name
+CNQ.TO,skipped,Existing ticker or issuer name
+SU.TO,skipped,Existing ticker or issuer name
+AEM.TO,skipped,Existing ticker or issuer name
+CP.TO,skipped,Existing ticker or issuer name
+CNR.TO,skipped,Existing ticker or issuer name
+TRP.TO,skipped,Existing ticker or issuer name
+IMO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ABX.TO,skipped,Existing ticker or issuer name
+CVE.TO,skipped,Existing ticker or issuer name
+WPM.TO,skipped,Existing ticker or issuer name
+TRI.TO,skipped,Existing ticker or issuer name
+WCN.TO,skipped,Existing ticker or issuer name
+FNV.TO,skipped,Existing ticker or issuer name
+CCO.TO,skipped,Existing ticker or issuer name
+CLS.TO,skipped,Existing ticker or issuer name
+NTR.TO,skipped,Existing ticker or issuer name
+FTS.TO,skipped,Existing ticker or issuer name
+PPL.TO,skipped,Existing ticker or issuer name
+TECK.TO,skipped,Existing ticker or issuer name
+QSR.TO,skipped,Existing ticker or issuer name
+K.TO,skipped,Existing ticker or issuer name
+BCE.TO,skipped,Existing ticker or issuer name
+OVV.TO,skipped,Existing ticker or issuer name
+GFL.TO,skipped,Existing ticker or issuer name
+RCI.TO,skipped,Existing ticker or issuer name
+LUN.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BIP.TO,skipped,Existing ticker or issuer name
+MG.TO,skipped,Existing ticker or issuer name
+RBA.TO,skipped,Existing ticker or issuer name
+EMA.TO,skipped,Existing ticker or issuer name
+PAAS.TO,skipped,Existing ticker or issuer name
+GIB.TO,skipped,Existing ticker or issuer name
+LUG.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+T.TO,skipped,Existing ticker or issuer name
+AGI.TO,skipped,Existing ticker or issuer name
+EQX.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+HBM.TO,skipped,Existing ticker or issuer name
+BEP.TO,skipped,Existing ticker or issuer name
+IMG.TO,skipped,Existing ticker or issuer name
+CDE.TO,skipped,Existing ticker or issuer name
+CAE.TO,skipped,Existing ticker or issuer name
+STN.TO,skipped,Existing ticker or issuer name
+ELD.TO,skipped,Existing ticker or issuer name
+DSG.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TFII.TO,skipped,Existing ticker or issuer name
+SOBO.TO,skipped,Existing ticker or issuer name
+GIL.TO,skipped,Existing ticker or issuer name
+HUT.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BLCO.TO,skipped,Existing ticker or issuer name
+AG.TO,skipped,Existing ticker or issuer name
+OTEX.TO,skipped,Existing ticker or issuer name
+FSV.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BTO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+OR.TO,skipped,Existing ticker or issuer name
+BBUC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TFPM.TO,skipped,Existing ticker or issuer name
+NXE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+MX.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+SSRM.TO,skipped,Existing ticker or issuer name
+OGC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+WFG.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BB.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+CIGI.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BIPC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+MDA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+AQN.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BEPC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+CG.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+GRT.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BTE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+SKE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+AYA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+IPCO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BHC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ERO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ARIS.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+EFX.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+AAUC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TKO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+SEA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+FVI.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+NG.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BYD.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+DOO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+EDR.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+PPTA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+VET.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+EFR.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+DML.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ATS.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+SVM.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+GFR.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+LSPD.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+PD.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+KEEL.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+IE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+CRON.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+IAU.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+SLS.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ELE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+VZLA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+MER.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+CNL.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+USA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+NUAG.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+VMET.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+HSLV.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+MUX.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+OBE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+LAC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+DCBO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ASM.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+LAR.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+SCZ.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+NFGC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TSAT.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ISO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BLDP.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+HIVE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+GAU.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ASTL.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ITH.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+CTGO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+EPRX.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+NDM.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BPYP.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+GTE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TMQ.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+FRX.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+VGZ.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ACT.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+WRN.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+GOOS.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+URE.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+NOA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+VOXR.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TRX.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+NOU.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+WEED.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ACB.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+ELVA.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+KEI.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TLRY.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+PRN.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TI.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+XNDU.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+GOLD.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+STC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+MSCL.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+CRDL.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+GCU.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+OGI.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+PTM.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+LUC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+TC.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+FURY.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+SLR.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+LGO.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+AETR.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BCHT.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BRAG.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BCT.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+CSCI.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BSRT.TO,skipped,TMX flags a US cross-listing; excluded conservatively
+BBD.TO,ineligible,Not a Yahoo-verified TSX equity
+CCL.TO,ineligible,Not a Yahoo-verified TSX equity
+QBR.TO,ineligible,Not a Yahoo-verified TSX equity
+CGG.TO,ineligible,Market cap or quote currency missing
+QSP.TO,ineligible,Not a Yahoo-verified TSX equity
+ACO.TO,ineligible,Not a Yahoo-verified TSX equity
+CSH.TO,ineligible,Not a Yahoo-verified TSX equity
+EMP.TO,ineligible,Not a Yahoo-verified TSX equity
+REI.TO,ineligible,Not a Yahoo-verified TSX equity
+NPI.TO,ineligible,Market cap or quote currency missing
+FCR.TO,ineligible,Not a Yahoo-verified TSX equity
+CHP.TO,ineligible,Not a Yahoo-verified TSX equity
+CAR.TO,ineligible,Not a Yahoo-verified TSX equity
+WGX.TO,ineligible,Two consecutive annual balance sheets unavailable
+SRU.TO,ineligible,Not a Yahoo-verified TSX equity
+DIR.TO,ineligible,Not a Yahoo-verified TSX equity
+PMZ.TO,ineligible,Not a Yahoo-verified TSX equity
+BEI.TO,ineligible,Not a Yahoo-verified TSX equity
+WTE.TO,ineligible,Market cap or quote currency missing
+WPK.TO,ineligible,Market cap or quote currency missing
+NVDA.TO,ineligible,Issuer already present
+HR.TO,ineligible,Not a Yahoo-verified TSX equity
+BPO.TO,ineligible,Not a Yahoo-verified TSX equity
+HPS.TO,ineligible,Not a Yahoo-verified TSX equity
+KMP.TO,ineligible,Not a Yahoo-verified TSX equity
+LUNR.TO,ineligible,Two consecutive annual balance sheets unavailable
+CRT.TO,ineligible,Not a Yahoo-verified TSX equity
+MAL.TO,ineligible,Market cap or quote currency missing
+MSFT.TO,ineligible,Issuer already present
+GOOG.TO,ineligible,Issuer already present
+CRR.TO,ineligible,Not a Yahoo-verified TSX equity
+CFP.TO,ineligible,Market cap or quote currency missing
+CHE.TO,ineligible,Not a Yahoo-verified TSX equity
+CCA.TO,ineligible,Two consecutive annual balance sheets unavailable
+AMZN.TO,ineligible,Issuer already present
+VITL.TO,ineligible,Not a Yahoo-verified TSX equity
+ALC.TO,ineligible,Market cap or quote currency missing
+BRK.TO,ineligible,Missing issuer/sector or financial services exclusion
+MU.TO,ineligible,Not a Yahoo-verified TSX equity
+SGR.TO,ineligible,Not a Yahoo-verified TSX equity
+PRL.TO,ineligible,Missing issuer/sector or financial services exclusion
+DHT.TO,ineligible,Not a Yahoo-verified TSX equity
+TSLA.TO,ineligible,Issuer already present
+BRF.TO,ineligible,Not a Yahoo-verified TSX equity
+LAS.TO,ineligible,Not a Yahoo-verified TSX equity
+META.TO,ineligible,Issuer already present
+AP.TO,ineligible,Not a Yahoo-verified TSX equity
+L.TO,accepted,
+ATD.TO,accepted,
+CSU.TO,accepted,
+DOL.TO,accepted,
+WN.TO,accepted,
+H.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+FM.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+TOU.TO,accepted,
+WSP.TO,accepted,
+WCP.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+MRU.TO,accepted,
+ALA.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+EDV.TO,accepted,
+KEY.TO,accepted,
+SAP.TO,accepted,
+TIH.TO,accepted,
+ATZ.TO,accepted,
+ATRL.TO,accepted,
+IVN.TO,accepted,
+CU.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+FTT.TO,accepted,
+GMIN.TO,accepted,
+DPM.TO,accepted,
+CTC.TO,accepted,
+CPX.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+SCR.TO,accepted,
+PSK.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+EFN.TO,accepted,
+CS.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+DSV.TO,accepted,
+APTX.TO,accepted,
+PRU.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+TVE.TO,accepted,
+KNT.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+MAU.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+GEI.TO,accepted,
+TXG.TO,accepted,
+ATH.TO,accepted,
+PEY.TO,accepted,
+KXS.TO,accepted,
+LNR.TO,accepted,
+POU.TO,accepted,
+AC.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+TPZ.TO,accepted,
+RUS.TO,accepted,
+PBH.TO,accepted,
+NGEX.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+CEU.TO,accepted,
+PDI.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+BDT.TO,accepted,
+WDO.TO,accepted,
+SJ.TO,accepted,
+HWX.TO,accepted,
+ARE.TO,accepted,
+MFI.TO,accepted,
+PDN.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+NFI.TO,accepted,
+SDE.TO,accepted,
+FRU.TO,accepted,
+ALS.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+BDGI.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+MTL.TO,accepted,
+CURA.TO,accepted,
+NWC.TO,accepted,
+PXT.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+TNZ.TO,accepted,
+EXE.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+SGD.TO,ineligible,Revenue and assets must be positive
+MSA.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+CJ.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+KEL.TO,accepted,
+VNP.TO,accepted,
+TVK.TO,accepted,
+SXGC.TO,ineligible,Revenue and assets must be positive
+SIA.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+RCH.TO,accepted,
+SIS.TO,accepted,
+AAV.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+ALK.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+BIR.TO,accepted,
+JWEL.TO,accepted,
+VLE.TO,accepted,
+ORE.TO,accepted,
+LNF.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+CAS.TO,accepted,
+FDY.TO,ineligible,Revenue and assets must be positive
+AIF.TO,accepted,
+SOIL.TO,accepted,
+SVI.TO,accepted,
+ABRA.TO,ineligible,Revenue and assets must be positive
+MEQ.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+SPB.TO,accepted,
+BDI.TO,accepted,
+TOT.TO,accepted,
+TCW.TO,accepted,
+HMMC.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+GGD.TO,accepted,
+RIO.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+PET.TO,accepted,
+AGTF.TO,accepted,
+SGY.TO,accepted,
+CJT.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+LIF.TO,accepted,
+RGSI.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+OM.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+ARG.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+MATR.TO,accepted,
+TLO.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+MRC.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+MDI.TO,accepted,
+FFM.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+DXT.TO,accepted,
+GRGD.TO,accepted,
+PSI.TO,accepted,
+NEO.TO,accepted,
+III.TO,accepted,
+GUD.TO,accepted,
+CGX.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+WELL.TO,accepted,
+LGD.TO,ineligible,Revenue and assets must be positive
+CIA.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+ET.TO,accepted,
+RSI.TO,accepted,
+CADY.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+ENGH.TO,accepted,
+CGY.TO,accepted,
+TALA.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+MARI.TO,ineligible,Revenue and assets must be positive
+IFP.TO,accepted,
+DIV.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+RAY.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+AW.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+DBM.TO,accepted,
+ADEN.TO,accepted,
+ESI.TO,accepted,
+FF.TO,ineligible,Revenue and assets must be positive
+FTG.TO,accepted,
+MNO.TO,ineligible,Revenue and assets must be positive
+TLG.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+CFW.TO,accepted,
+CVVY.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+LMCU.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+HLF.TO,accepted,
+WJX.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+MTY.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+LCFS.TO,accepted,
+AAPL.TO,ineligible,Issuer already present
+WFC.TO,accepted,
+AMD.TO,ineligible,Issuer already present
+CHR.TO,accepted,
+APM.TO,accepted,
+DRM.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+APR.TO,ineligible,Not a Yahoo-verified TSX equity
+ECOR.TO,accepted,
+TWM.TO,accepted,
+MRE.TO,accepted,
+TOY.TO,accepted,
+ACQ.TO,accepted,
+ATX.TO,ineligible,Revenue and assets must be positive
+MRT.TO,ineligible,Not a Yahoo-verified TSX equity
+CUP.TO,ineligible,Not a Yahoo-verified TSX equity
+PHX.TO,accepted,
+TWC.TO,accepted,
+CAML.TO,accepted,
+AVGO.TO,ineligible,Not a Yahoo-verified TSX equity
+ABXX.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+NICU.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+PLZ.TO,ineligible,Not a Yahoo-verified TSX equity
+ARA.TO,ineligible,Revenue and assets must be positive
+HSTR.TO,accepted,
+PMET.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+KITS.TO,accepted,
+PRV.TO,ineligible,Not a Yahoo-verified TSX equity
+IPO.TO,accepted,
+MRG.TO,ineligible,Not a Yahoo-verified TSX equity
+FEC.TO,accepted,
+TPX.TO,ineligible,Not a Yahoo-verified TSX equity
+MRD.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+STG.TO,ineligible,Market cap or quote currency missing
+TCS.TO,accepted,
+KBL.TO,accepted,
+ETG.TO,ineligible,Revenue and assets must be positive
+COST.TO,ineligible,Issuer already present
+TAL.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+NXR.TO,ineligible,Not a Yahoo-verified TSX equity
+AFN.TO,accepted,
+RM.TO,ineligible,Missing issuer/sector or financial services exclusion
+VHI.TO,accepted,
+TCL.TO,ineligible,Not a Yahoo-verified TSX equity
+SLVR.TO,ineligible,Revenue and assets must be positive
+FVL.TO,ineligible,Revenue and assets must be positive
+JAG.TO,accepted,
+QTRH.TO,accepted,
+PBL.TO,accepted,
+CSW.TO,ineligible,Not a Yahoo-verified TSX equity
+MAI.TO,accepted,
+BSX.TO,ineligible,Revenue and assets must be positive
+BPF.TO,ineligible,Not a Yahoo-verified TSX equity
+RBY.TO,accepted,
+MHC.TO,ineligible,Not a Yahoo-verified TSX equity
+CPKR.TO,accepted,
+SPCX.TO,ineligible,Not a Yahoo-verified TSX equity
+TBL.TO,accepted,
+CLCH.TO,accepted,
+GBT.TO,accepted,
+JOY.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+XLY.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+CGO.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+CKI.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+ACX.TO,accepted,
+BTB.TO,ineligible,Not a Yahoo-verified TSX equity
+CDR.TO,accepted,
+FLT.TO,accepted,
+STGO.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+ERD.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+CPH.TO,accepted,
+LLY.TO,ineligible,Not a Yahoo-verified TSX equity
+ANRG.TO,accepted,
+VCM.TO,accepted,
+ADN.TO,accepted,
+XTC.TO,accepted,
+GASX.TO,accepted,
+VISA.TO,ineligible,Not a Yahoo-verified TSX equity
+RIC.TO,accepted,
+EDT.TO,accepted,
+WMT.TO,ineligible,Not a Yahoo-verified TSX equity
+AMAP.TO,ineligible,Two consecutive annual balance sheets unavailable
+CMG.TO,accepted,
+BRC.TO,ineligible,Revenue and assets must be positive
+NFLX.TO,ineligible,Not a Yahoo-verified TSX equity
+GENM.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+PIF.TO,accepted,
+CVO.TO,accepted,
+GO.TO,ineligible,Not a Yahoo-verified TSX equity
+WILD.TO,accepted,
+MXG.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+DTOL.TO,accepted,
+DRX.TO,ineligible,Market cap or quote currency missing
+MPC.TO,ineligible,Two consecutive annual balance sheets unavailable
+PRQ.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+AIM.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+D.TO,ineligible,Not a Yahoo-verified TSX equity
+PZA.TO,ineligible,Market cap or quote currency missing
+BNE.TO,accepted,
+FCD.TO,ineligible,Not a Yahoo-verified TSX equity
+JPM.TO,ineligible,Not a Yahoo-verified TSX equity
+SBI.TO,accepted,
+DBO.TO,accepted,
+GRID.TO,accepted,
+DR.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+GRA.TO,accepted,
+REAL.TO,accepted,
+UNH.TO,ineligible,Not a Yahoo-verified TSX equity
+HMM.TO,ineligible,Not a Yahoo-verified TSX equity
+SAU.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+FAR.TO,accepted,
+AKT.TO,accepted,
+DNG.TO,accepted,
+CRRX.TO,accepted,
+ORV.TO,ineligible,Market cap or quote currency missing
+UBER.TO,ineligible,Not a Yahoo-verified TSX equity
+TSND.TO,accepted,
+AIDX.TO,accepted,
+GLO.TO,accepted,
+LOVE.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+GDC.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+INTC.TO,ineligible,Not a Yahoo-verified TSX equity
+AGMR.TO,ineligible,Revenue and assets must be positive
+PNE.TO,accepted,
+MOLY.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+MGA.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+NCF.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+YGR.TO,ineligible,Market cap or quote currency missing
+PLTR.TO,ineligible,Not a Yahoo-verified TSX equity
+BOIL.TO,accepted,
+TINY.TO,ineligible,Missing issuer/sector or financial services exclusion
+DRT.TO,accepted,
+BOS.TO,accepted,
+CHLT.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+STLR.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+PSD.TO,accepted,
+TSK.TO,accepted,
+Y.TO,accepted,
+ORAC.TO,ineligible,Not a Yahoo-verified TSX equity
+WEF.TO,accepted,
+SNDK.TO,ineligible,Not a Yahoo-verified TSX equity
+MDP.TO,accepted,
+CIU.TO,ineligible,Not a Yahoo-verified TSX equity
+BAMI.TO,accepted,
+BILP.TO,ineligible,Not a Yahoo-verified TSX equity
+PFE.TO,ineligible,Not a Yahoo-verified TSX equity
+S.TO,accepted,
+ELO.TO,ineligible,Revenue and assets must be positive
+MA.TO,ineligible,Not a Yahoo-verified TSX equity
+IFA.TO,accepted,
+VLN.TO,accepted,
+LULU.TO,ineligible,Not a Yahoo-verified TSX equity
+E.TO,accepted,
+THNC.TO,accepted,
+CCM.TO,ineligible,Revenue and assets must be positive
+MTEK.TO,accepted,
+MCD.TO,ineligible,Not a Yahoo-verified TSX equity
+DCM.TO,accepted,
+HLS.TO,accepted,
+WRG.TO,accepted,
+FLNT.TO,accepted,
+BNKR.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+GEV.TO,ineligible,Not a Yahoo-verified TSX equity
+GEO.TO,accepted,
+LAM.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+BGAU.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+OCG.TO,ineligible,Revenue and assets must be positive
+SHLE.TO,accepted,
+ASML.TO,ineligible,Not a Yahoo-verified TSX equity
+QEC.TO,accepted,
+IBM.TO,ineligible,Not a Yahoo-verified TSX equity
+RUA.TO,ineligible,Two consecutive annual balance sheets unavailable
+VGC.TO,ineligible,Two consecutive annual balance sheets unavailable
+PANW.TO,ineligible,Not a Yahoo-verified TSX equity
+GS.TO,ineligible,Not a Yahoo-verified TSX equity
+SNDY.TO,ineligible,Revenue and assets must be positive
+CRWD.TO,ineligible,Not a Yahoo-verified TSX equity
+KPT.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+SRV.TO,ineligible,Not a Yahoo-verified TSX equity
+GMX.TO,accepted,
+XTRA.TO,ineligible,Two consecutive annual balance sheets unavailable
+TVA.TO,ineligible,Not a Yahoo-verified TSX equity
+TNT.TO,ineligible,Not a Yahoo-verified TSX equity
+MAK.TO,ineligible,Not a Yahoo-verified TSX equity
+PCA.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+HAI.TO,accepted,
+ARN.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+ALYA.TO,accepted,
+DND.TO,accepted,
+XTG.TO,ineligible,Revenue and assets must be positive
+CRM.TO,ineligible,Not a Yahoo-verified TSX equity
+CITI.TO,ineligible,Not a Yahoo-verified TSX equity
+NANO.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+NOWS.TO,ineligible,Not a Yahoo-verified TSX equity
+SMCI.TO,ineligible,Not a Yahoo-verified TSX equity
+JNJ.TO,ineligible,Not a Yahoo-verified TSX equity
+GDL.TO,accepted,
+MPCT.TO,ineligible,Not a Yahoo-verified TSX equity
+NKE.TO,ineligible,Not a Yahoo-verified TSX equity
+IVQ.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+MSTR.TO,ineligible,Not a Yahoo-verified TSX equity
+HOT.TO,ineligible,Not a Yahoo-verified TSX equity
+CWEB.TO,accepted,
+HD.TO,ineligible,Not a Yahoo-verified TSX equity
+SWP.TO,accepted,
+CATR.TO,ineligible,Not a Yahoo-verified TSX equity
+ECO.TO,accepted,
+AMAT.TO,ineligible,Not a Yahoo-verified TSX equity
+TXP.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+BOFA.TO,ineligible,Not a Yahoo-verified TSX equity
+GURU.TO,accepted,
+XOM.TO,ineligible,Not a Yahoo-verified TSX equity
+BA.TO,ineligible,Not a Yahoo-verified TSX equity
+HBP.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+SXP.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+TRZ.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+ESM.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+CEMX.TO,accepted,
+ADBE.TO,ineligible,Not a Yahoo-verified TSX equity
+TGO.TO,accepted,
+MCB.TO,accepted,
+CSE.TO,ineligible,Not a Yahoo-verified TSX equity
+COPR.TO,ineligible,Missing financial statement currency
+DIS.TO,ineligible,Not a Yahoo-verified TSX equity
+MRV.TO,ineligible,Not a Yahoo-verified TSX equity
+SYZ.TO,accepted,
+TELY.TO,accepted,
+ANET.TO,ineligible,Not a Yahoo-verified TSX equity
+ABBV.TO,ineligible,Not a Yahoo-verified TSX equity
+TSL.TO,accepted,
+EDCU.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+IMP.TO,accepted,
+ICE.TO,ineligible,Reported gross profit does not reconcile with revenue less COGS
+FT.TO,ineligible,Revenue and assets must be positive
+NRR.TO,ineligible,Not a Yahoo-verified TSX equity
+AIAI.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+RTX.TO,ineligible,Not a Yahoo-verified TSX equity
+VRT.TO,ineligible,Not a Yahoo-verified TSX equity
+PG.TO,ineligible,Not a Yahoo-verified TSX equity
+UNI.TO,accepted,
+QCOM.TO,ineligible,Not a Yahoo-verified TSX equity
+DYA.TO,accepted,
+VZ.TO,ineligible,Not a Yahoo-verified TSX equity
+PEP.TO,ineligible,Not a Yahoo-verified TSX equity
+GVC.TO,ineligible,Market cap or quote currency missing
+FORA.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+RTG.TO,ineligible,Missing one or more Class 9 inputs at matched annual dates
+ISRG.TO,ineligible,Not a Yahoo-verified TSX equity
+DII.TO,ineligible,Not a Yahoo-verified TSX equity
+SFD.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+BLK.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+PYR.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+OGD.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+NEXT.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+GE.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+CSCO.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+APH.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+CVX.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+MDNA.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+MRK.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+PYPL.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+ELR.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.
+MBX.TO,retry,YFRateLimitError: Too Many Requests. Rate limited. Try after a while.

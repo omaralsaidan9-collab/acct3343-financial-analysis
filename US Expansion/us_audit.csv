@@ -1,0 +1,1858 @@
+ticker,status,reason
+GOOG,skipped,Issuer already present
+NWSA,skipped,Issuer already present
+FOX,skipped,Issuer already present
+BF B,skipped,Issuer already present
+LLYVA,skipped,Issuer already present
+RUSHA,skipped,Issuer already present
+Z,skipped,Issuer already present
+BRK B,skipped,ValueError: Not a Yahoo-verified US equity
+JPM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+V,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+C,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BLK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AXP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SCHW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SPGI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PGR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CME,skipped,ValueError: Missing issuer/sector or financial services exclusion
+COF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WDC,skipped,Excluded from the course screener as the 60 Second Pitch company
+MRSH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ICE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BNY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+USB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TRV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MCO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AJG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AON,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ALL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KKR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+APO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AFL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HOOD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MET,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NDAQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PYPL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MSCI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VYLR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+STT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FITB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AMP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AIG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PRU,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CBOE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HIG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ACGL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IBKR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WTW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NTRS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ARES,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MTB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CINF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HBAN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RJF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CFG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+COIN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BRO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TROW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SYF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PFG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+L,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KEY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WRB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AIZ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RKT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+EG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IVZ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MKC,skipped,ValueError: Issuer already present
+FDS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BEN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ERIE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MOS,accepted,
+HOLX,skipped,ValueError: Not a Yahoo-verified US equity
+SKYD/WS US,skipped,"YFException: Failed to parse json response from Yahoo Finance: {'code': 'Not Found', 'description': 'HTTP 404 Not Found'}"
+AARD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ABCL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ABOS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ABSI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ABUS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ACAD,accepted,
+ACCV,accepted,
+ACDC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ACHC,accepted,
+ACIW,accepted,
+ACLS,accepted,
+ACRS,accepted,
+ACT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ACTG,accepted,
+ADAM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ADEA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ADPT,accepted,
+ADRX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ADTN,accepted,
+ADUS,accepted,
+ADV,accepted,
+AEBI,accepted,
+AETR,accepted,
+AEVA,accepted,
+AFRM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AFYA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AGIO,accepted,
+AGMB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AGYS,accepted,
+AIFU,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AKTS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ALCO,accepted,
+ALEC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ALGT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ALHC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ALKT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ALLO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ALLT,accepted,
+ALMR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ALMS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ALRM,accepted,
+ALXO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AMBA,accepted,
+AMCX,accepted,
+AMLX,skipped,ValueError: Revenue and assets must be positive
+AMPH,accepted,
+AMSC,accepted,
+AMSF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ANAB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ANDE,accepted,
+ANGI,accepted,
+ANGO,accepted,
+ANIK,accepted,
+ANNX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ANT,accepted,
+ANTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AOSL,accepted,
+AOUT,accepted,
+APEI,accepted,
+API,accepted,
+APMD,accepted,
+APOG,accepted,
+APYX,accepted,
+ARCB,accepted,
+ARCC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ARHS,accepted,
+AROW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ARQT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ARTNA,accepted,
+ARVN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ASMB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ASO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ASPE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ASPS,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ASTE,accepted,
+ASYS,accepted,
+ATEC,accepted,
+ATLC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ATNI,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ATRA,accepted,
+ATRO,accepted,
+AUDC,accepted,
+AVAH,accepted,
+AVBH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AVIR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AVLN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AVNW,accepted,
+AVO,accepted,
+AVPT,accepted,
+AVXL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AXTI,accepted,
+AYA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AZTA,accepted,
+BF-B,skipped,Issuer already present
+BRK-B,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SKYD/WS-US,skipped,"YFException: Failed to parse json response from Yahoo Finance: {'code': 'Not Found', 'description': 'HTTP 404 Not Found'}"
+BAND,accepted,
+BANF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BANR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BANX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BATRA,accepted,
+BATRK,skipped,Duplicate issuer or exchange mismatch
+BBSI,accepted,
+BBTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BCIC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BCML,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BCPC,accepted,
+BCRX,accepted,
+BDTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BEAM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BELFA,accepted,
+BELFB,skipped,Duplicate issuer or exchange mismatch
+BFST,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BGC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BHF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BIOA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BIRD,accepted,
+BJRI,accepted,
+BL,accepted,
+BLKB,accepted,
+BLLN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BLMN,accepted,
+BLSM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BMBL,accepted,
+BMEA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BMRC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BOKF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BOLD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BOOM,accepted,
+BPOP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BPRN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BRAG,accepted,
+BRZE,accepted,
+BSET,accepted,
+BSRR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BSVN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BUSE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BVS,accepted,
+BWIN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BYND,accepted,
+CABA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CACC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CAKE,accepted,
+CALM,accepted,
+CAPR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CAR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CARE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CARG,accepted,
+CARL,accepted,
+CASH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CASK,accepted,
+CASS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CATY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CBLL,accepted,
+CBNK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CBRL,accepted,
+CBSH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCBG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCC,accepted,
+CCCC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CCD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCEC,accepted,
+CCNE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCOI,accepted,
+CCSI,accepted,
+CDNL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CDXS,accepted,
+CENT,accepted,
+CENTA,skipped,Duplicate issuer or exchange mismatch
+CENX,accepted,
+CERT,accepted,
+CEVA,accepted,
+CFFI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CFFN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CGBD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CGEM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CGNT,accepted,
+CGO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CGON,accepted,
+CHCO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHDN,accepted,
+CHEF,accepted,
+CHI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHMG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CIFR,accepted,
+CIGI,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CLAR,accepted,
+CLBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CLBT,accepted,
+CLMT,accepted,
+CLNE,accepted,
+CLOV,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CMCO,accepted,
+CMPR,accepted,
+CMPS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CMTL,accepted,
+CNDT,accepted,
+CNL,skipped,ValueError: Revenue and assets must be positive
+CNOB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CNXC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CNXN,accepted,
+COAG,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+COCO,accepted,
+COGT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+COHU,accepted,
+COLB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+COLL,accepted,
+COLM,accepted,
+CORZ,accepted,
+CPB,accepted,
+CPIX,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CPZ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CRAI,accepted,
+CRCT,accepted,
+CRNC,accepted,
+CRNT,accepted,
+CROX,accepted,
+CRSR,accepted,
+CRTO,accepted,
+CRUS,accepted,
+CRVL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CSHR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CSIQ,accepted,
+CSQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CSTE,accepted,
+CSWC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CTBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CTKB,accepted,
+CTMX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CTNM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CTRN,accepted,
+CVBF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CVCO,accepted,
+CVGI,accepted,
+CVRX,accepted,
+CWCO,accepted,
+CWST,accepted,
+CZR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+DAKT,accepted,
+DCBO,accepted,
+DDI,accepted,
+DFTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DGICA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DGICB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DGII,accepted,
+DH,accepted,
+DHC,accepted,
+DIOD,accepted,
+DLO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+DLTH,accepted,
+DMRC,accepted,
+DNLI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DNUT,accepted,
+DOO,accepted,
+DORM,accepted,
+DRH,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+DSGN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DSP,accepted,
+DWSN,accepted,
+DXPE,accepted,
+DYN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+EBON,accepted,
+ECPG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+EDIT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EEFT,accepted,
+EFSC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+EGHT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+EIKN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ELVN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EMBC,accepted,
+EMPD,accepted,
+ENTA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ENVX,accepted,
+EPRX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EQPT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ERAS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ERII,accepted,
+ETOR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ETRA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EVCM,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+EVGO,accepted,
+EWBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+EWTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EXFY,accepted,
+EXPO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EXTR,accepted,
+EYE,accepted,
+EZPW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FA,accepted,
+FBIZ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FBNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FCBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FCFS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FCNCA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FDMT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FDUS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FEAM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FELE,accepted,
+FFBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FFIN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FHB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FIBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FIGR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FIP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FISI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FIZZ,accepted,
+FLNC,accepted,
+FLWS,accepted,
+FLXS,accepted,
+FLYW,accepted,
+FNKO,accepted,
+FNLC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FORR,accepted,
+FOSL,accepted,
+FOXF,accepted,
+FRBT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FRD,accepted,
+FRME,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FRMI,skipped,ValueError: Two consecutive annual balance sheets unavailable
+FRPH,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+FRSH,accepted,
+FRVO,accepted,
+FSBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FSLY,accepted,
+FSTR,accepted,
+FSUN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FSV,accepted,
+FTDR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+FTRE,accepted,
+FULT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FUNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FUND,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FWONA,skipped,ValueError: Issuer already present
+FWRD,accepted,
+FWRG,accepted,
+GABC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GAIN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GASS,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GBDC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GBLI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GDRX,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GEG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GEMI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GENB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GEOS,accepted,
+GERN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GIII,accepted,
+GILT,accepted,
+GLAD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GLIBA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GLIBK,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GLNG,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GLOO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GLRE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GLUE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GLXY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GNTX,accepted,
+GO,accepted,
+GOGO,accepted,
+GOOD,accepted,
+GOSS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GPRE,accepted,
+GPRO,accepted,
+GRAL,accepted,
+GRPN,accepted,
+GSBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GSIT,accepted,
+GT,accepted,
+GTM,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GTX,accepted,
+HAFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HAPN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HBCP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HBNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HBT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HCAT,accepted,
+HCKT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+HCSG,accepted,
+HELE,accepted,
+HFWA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HLIT,accepted,
+HLNE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HMH,accepted,
+HNST,accepted,
+HNVR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HOFT,accepted,
+HOPE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HRZN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HSTM,accepted,
+HTFL,accepted,
+HTLD,accepted,
+HTO,accepted,
+HTZ,accepted,
+HURC,accepted,
+HURN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+HUT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HWBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HWC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HWKN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+IA,accepted,
+IAM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+IART,accepted,
+IBCP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ICFI,accepted,
+ICHR,accepted,
+ICUI,accepted,
+IDYA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+IFRX,accepted,
+IHRT,accepted,
+IIIV,accepted,
+ILPT,accepted,
+IMKTA,accepted,
+IMMR,accepted,
+IMSR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+IMVT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+INBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+INBX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+INDB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+INGN,accepted,
+INMD,accepted,
+INNV,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+INSG,accepted,
+INTA,accepted,
+INTR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+INVA,accepted,
+IOND,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IOSP,accepted,
+IPAR,accepted,
+IPGP,accepted,
+IRDM,accepted,
+IREN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IRTC,accepted,
+IRWD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ITG,accepted,
+ITIC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ITRI,accepted,
+ITRN,accepted,
+JACK,accepted,
+JAKK,accepted,
+JBLU,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+JBSS,accepted,
+JCAP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+JJSF,accepted,
+JOUT,accepted,
+JRVR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KALU,accepted,
+KE,accepted,
+KELYA,accepted,
+KELYB,skipped,Duplicate issuer or exchange mismatch
+KLIC,accepted,
+KLRA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+KLTR,accepted,
+KLXE,accepted,
+KMDA,accepted,
+KMTS,accepted,
+KNDI,accepted,
+KRNT,accepted,
+KRNY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KRT,accepted,
+KURA,accepted,
+KVHI,accepted,
+KYIV,accepted,
+KYTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+LAES,accepted,
+LASR,accepted,
+LAUR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LBTYA,accepted,
+LBTYB,skipped,Duplicate issuer or exchange mismatch
+LBTYK,skipped,Duplicate issuer or exchange mismatch
+LCID,accepted,
+LCUT,accepted,
+LEE,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LEGH,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LENZ,accepted,
+LFCR,skipped,ValueError: Two consecutive annual balance sheets unavailable
+LFST,accepted,
+LFTO,accepted,
+LGIH,accepted,
+LIF,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LIFE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LILA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LILAK,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LILAP,skipped,ValueError: Market cap or quote currency missing
+LIME,accepted,
+LINC,accepted,
+LIVN,accepted,
+LKFN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LKQ,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LMNR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LMRI,accepted,
+LOCO,accepted,
+LOPE,accepted,
+LPLA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LQDT,accepted,
+LSAK,accepted,
+LSTR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+LTGO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+LUMN,accepted,
+LUNG,accepted,
+LYCA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+LYEL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+LYTS,accepted,
+LZ,accepted,
+MAT,accepted,
+MATW,accepted,
+MBLY,accepted,
+MBWM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MBX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+MCBS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MCHB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MCHX,accepted,
+MCRB,accepted,
+MCRI,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+MEOH,accepted,
+METC,accepted,
+METCB,skipped,Duplicate issuer or exchange mismatch
+MFIC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MFIN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MFP,accepted,
+MGEE,accepted,
+MGNI,accepted,
+MGNX,accepted,
+MGRC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+MGTX,accepted,
+MIDD,accepted,
+MKTX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MLAB,accepted,
+MLKN,accepted,
+MLYS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+MMED,accepted,
+MMSI,accepted,
+MMYT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+MNDY,accepted,
+MNRO,accepted,
+MOBI,accepted,
+MORN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MPAA,accepted,
+MPLT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+MQ,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+MRBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MRCY,accepted,
+MRTN,accepted,
+MRVI,accepted,
+MRX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MSBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MSEX,accepted,
+MTRX,accepted,
+MWH,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+MXCT,accepted,
+MYFW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MYGN,accepted,
+MYRG,accepted,
+MZTI,accepted,
+NAVI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NBTB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NBTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NCMI,accepted,
+NCNO,accepted,
+NDLS,accepted,
+NEOG,accepted,
+NFE,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+NKTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NLST,accepted,
+NMFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NMRK,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NNBR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+NOVT,accepted,
+NRC,accepted,
+NRIM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NSIT,accepted,
+NSLR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NSSC,accepted,
+NTCT,accepted,
+NTGR,accepted,
+NVAX,accepted,
+NVCR,accepted,
+NWBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NWCL,accepted,
+NWL,accepted,
+NWPX,accepted,
+NXH,accepted,
+NXST,accepted,
+NYAX,accepted,
+OCFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OCSL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OCTV,accepted,
+OFIX,accepted,
+OFS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OIG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OLED,accepted,
+OLMA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+OM,accepted,
+OMCL,accepted,
+OMDA,accepted,
+ONB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OPCH,accepted,
+OPEN,accepted,
+OPK,accepted,
+OPRA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+OPRT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ORIC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+OSBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OSIS,accepted,
+OSUR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+OTTR,accepted,
+OUST,accepted,
+OXLC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OXSQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OZK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PACB,accepted,
+PAL,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PATK,accepted,
+PAX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PBAM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PBLS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PBYI,accepted,
+PCB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PDFS,accepted,
+PEBO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PECO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PEGA,accepted,
+PENG,accepted,
+PENN,accepted,
+PEPG,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PERI,accepted,
+PETS,skipped,ValueError: Two consecutive annual balance sheets unavailable
+PFIS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PGC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PGEN,accepted,
+PGNY,accepted,
+PHAT,accepted,
+PHVS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PI,accepted,
+PICS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PKOH,accepted,
+PLAB,accepted,
+PLAY,accepted,
+PLMR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PLPC,accepted,
+PLTK,accepted,
+PLUS,accepted,
+PMVP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PNTG,accepted,
+POWI,accepted,
+PPLI,accepted,
+PRAA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PRDO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PRGS,accepted,
+PRLD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PROV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PRTA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PRVA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PSEC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PSMT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PTCT,accepted,
+PTEN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PTLO,accepted,
+PTON,accepted,
+PTRN,accepted,
+PWP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PYXS,accepted,
+PZZA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+QBTS,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+QDEL,accepted,
+QNST,accepted,
+QQQX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+QS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+QURE,accepted,
+QVCG,skipped,ValueError: Two consecutive annual balance sheets unavailable
+RAIL,accepted,
+RARE,accepted,
+RBB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RBBN,accepted,
+RBCAA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RCKY,accepted,
+RDWR,accepted,
+REAL,accepted,
+RELL,accepted,
+RELY,accepted,
+REPL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+REYN,accepted,
+RGNX,accepted,
+RGP,accepted,
+RIGL,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RJET,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RNA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+RNW,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ROAD,accepted,
+ROCK,accepted,
+ROOT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RRBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RRGB,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RRR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RUN,accepted,
+RVSB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RWAY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RXRX,accepted,
+RXT,accepted,
+SABR,accepted,
+SAFT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SAIC,accepted,
+SANA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SANG,accepted,
+SBCF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SBGI,accepted,
+SBLK,accepted,
+SBRA,accepted,
+SCHL,accepted,
+SCOR,accepted,
+SCSC,accepted,
+SDGR,accepted,
+SEAT,accepted,
+SEDG,accepted,
+SEER,accepted,
+SEIC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SENEA,accepted,
+SENEB,skipped,Duplicate issuer or exchange mismatch
+SENS,accepted,
+SFIX,accepted,
+SFNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SGHT,accepted,
+SGP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SGRY,accepted,
+SHBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SHC,accepted,
+SHEN,accepted,
+SHOE,accepted,
+SHOO,accepted,
+SIGI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SILC,accepted,
+SKWD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SKYW,accepted,
+SLDB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SLDE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SLDP,accepted,
+SLM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SLRC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SND,accepted,
+SNDX,accepted,
+SNEX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SOFI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SONO,accepted,
+SOPH,accepted,
+SPFI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SPOK,accepted,
+SPRO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SPSC,accepted,
+SPTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SPWH,accepted,
+SRAD,accepted,
+SRCE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SRPT,accepted,
+SRRK,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SSP,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+SSYS,accepted,
+STBA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+STEP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+STGW,accepted,
+STKE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+STNE,accepted,
+STOK,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+STRA,accepted,
+STRR,accepted,
+STRZ,accepted,
+STTK,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SUJA,accepted,
+SUPN,accepted,
+SVA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SVC,accepted,
+SVCO,accepted,
+SVRA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SWBI,accepted,
+SWIM,accepted,
+SYBT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SYNA,accepted,
+TARS,accepted,
+TASK,accepted,
+TBBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TBLA,accepted,
+TBLD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TCBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TCPC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TDUP,accepted,
+TENB,accepted,
+TFSL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+THFF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+THRM,accepted,
+TILE,accepted,
+TITN,accepted,
+TLRY,accepted,
+TMC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TMCI,accepted,
+TNXP,accepted,
+TOWN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TPG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TRAX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TREE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TRIP,accepted,
+TRMD,accepted,
+TRMK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TRS,accepted,
+TRST,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TRXB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TSAT,accepted,
+TSHA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TTEC,accepted,
+TTGT,accepted,
+TUSK,accepted,
+TW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TWFG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TWIN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+TXMD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TYRA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TZOO,accepted,
+UBSI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+UCTT,accepted,
+UEIC,accepted,
+UFCS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+UFPI,accepted,
+ULCC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ULH,accepted,
+UMBF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+UNIT,accepted,
+UPB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+UPBD,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+UPST,skipped,ValueError: Missing issuer/sector or financial services exclusion
+UPWK,accepted,
+USLM,accepted,
+UTMD,accepted,
+UTSI,accepted,
+UVSP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VC,accepted,
+VCTR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VECO,accepted,
+VINP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VIP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VIR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+VISN,accepted,
+VLGEA,skipped,ValueError: Two consecutive annual balance sheets unavailable
+VLY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VOR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+VRA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+VREX,accepted,
+VRNS,accepted,
+VRSA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VSEC,accepted,
+VSNT,accepted,
+VYGR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+WABC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WAFD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WASH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WAY,accepted,
+WBTN,accepted,
+WDFC,accepted,
+WEN,accepted,
+WERN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+WEYS,accepted,
+WGS,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+WHF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WING,accepted,
+WIX,accepted,
+WLTH,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+WNEB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WOOF,accepted,
+WRLD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WSBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WSBF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WSFS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WTBA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WTFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WWB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+XBIT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+XE,accepted,
+XERS,accepted,
+XMTR,accepted,
+XP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+XRAY,accepted,
+XRX,accepted,
+YORW,accepted,
+YSWY,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ZBIO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ZD,accepted,
+ZION,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ZUMZ,accepted,
+ZVRA,accepted,
+ZYME,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AAOI,accepted,
+AAPG,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ACIU,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ACMR,accepted,
+ACNT,accepted,
+ACRV,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ADAG,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ADMA,accepted,
+AESP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AFCG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AGLT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AGNT,accepted,
+AGXI,skipped,ValueError: Missing financial statement currency
+AIOT,accepted,
+AIP,accepted,
+AIRO,accepted,
+AIRS,accepted,
+AISP,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ALNT,accepted,
+ALOV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ALPS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ALPX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ALT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ALVO,accepted,
+AMAL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AMTX,accepted,
+ANIP,accepted,
+ANTA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+APPF,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+APPN,accepted,
+APXT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AQST,accepted,
+ARCI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ARCL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ARCLR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ARCT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ARDX,accepted,
+ARKR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ARQ,accepted,
+ARRY,accepted,
+ARTV,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ASRV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ASST,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ASTL,skipped,ValueError: Two consecutive annual balance sheets unavailable
+ATRC,accepted,
+ATTO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AUBN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AUPH,accepted,
+AURA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AVBP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AVR,accepted,
+AWRE,accepted,
+AXSM,accepted,
+BBCI,skipped,ValueError: Missing financial statement currency
+BBNX,accepted,
+BBOT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BCAX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BCBP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BCG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BDCI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BDSX,accepted,
+BEEP,accepted,
+BGIN,accepted,
+BHST,accepted,
+BLBD,accepted,
+BLDP,accepted,
+BLZE,accepted,
+BOT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BRAI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BRCB,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+BRID,accepted,
+BRLT,accepted,
+BRTM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BRUN,accepted,
+BRVE,skipped,ValueError: Two consecutive annual balance sheets unavailable
+BTMD,accepted,
+BTQ,accepted,
+BWFG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BXBL,accepted,
+CADL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CAES,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CAMP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CAMT,accepted,
+CAST,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CBFV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCAP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCCT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CCLD,accepted,
+CD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CDLX,accepted,
+CDNA,accepted,
+CDZI,accepted,
+CEPF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CEPL,accepted,
+CEPO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CEPS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CEPV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CERS,accepted,
+CGCF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHAR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHEC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHPG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CHRS,accepted,
+CLFD,accepted,
+CLMB,accepted,
+CLPS,skipped,ValueError: Two consecutive annual balance sheets unavailable
+CLYM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CMRC,accepted,
+CNCK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CPHC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CPSS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CRMD,accepted,
+CRML,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CRON,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CRSP,skipped,ValueError: Revenue and assets must be positive
+CRVS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CSPI,accepted,
+CSTL,accepted,
+CTY,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CUB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CURR,accepted,
+CXII,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CYCU,accepted,
+CZWI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DAVE,accepted,
+DAVI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DBCA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DFNS,skipped,ValueError: Two consecutive annual balance sheets unavailable
+DIBS,accepted,
+DJT,accepted,
+DMII,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DMIIR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DNMX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DSWL,accepted,
+DYOR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ECX,accepted,
+EDUC,accepted,
+EH,accepted,
+ELRY,skipped,ValueError: Missing financial statement currency
+EMAT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EML,accepted,
+ENPH,accepted,
+EOLS,accepted,
+EPSN,accepted,
+ESCA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ETON,accepted,
+EVER,accepted,
+EVRL,skipped,ValueError: Missing financial statement currency
+FAC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FATE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FBYD,accepted,
+FCEL,accepted,
+FDBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FEIM,accepted,
+FGBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FGC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FHTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FINW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FISN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FIVN,accepted,
+FJDI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FLGT,accepted,
+FLY,accepted,
+FMAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FMBH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FNWB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FRBA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FRPT,accepted,
+FRST,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FULC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FXAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GAIA,accepted,
+GANX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GCGR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GCMG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GCT,accepted,
+GDEV,accepted,
+GECC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GENK,accepted,
+GFUZ,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GHRS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GHXI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GIW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GIX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GOW,accepted,
+GRSD,accepted,
+GTEN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GWRS,accepted,
+HAVA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HCIC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HELP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+HHS,accepted,
+HIFS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HLMN,accepted,
+HNNA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+HPK,accepted,
+HRMY,accepted,
+HROW,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+HUCK,accepted,
+HVMC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IBEX,accepted,
+IDAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IDN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+IESC,accepted,
+IGAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+III,accepted,
+IMRX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+INCR,accepted,
+INOD,accepted,
+IOVA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+IPVV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IRHO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IRMD,accepted,
+IRON,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ISTR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+IVA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+JANX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+JONE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KARD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+KBON,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KBSX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+KDK,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+KEEL,accepted,
+KEQU,accepted,
+KFFB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KIDS,accepted,
+KLRS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+KOD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+KPLT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+KRAQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KROS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+KRUS,accepted,
+KTCC,accepted,
+KTWO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+KYMR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+LAKE,accepted,
+LAND,accepted,
+LARK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LBRX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+LFAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LFMD,accepted,
+LGND,accepted,
+LIEN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LMAT,accepted,
+LNTH,accepted,
+LOVE,accepted,
+LRMR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+LSBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LTGR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+LUNR,accepted,
+LWAY,accepted,
+LXEO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+MAAS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+MASS,accepted,
+MAZE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+MBUU,accepted,
+MBVI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MCAH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MCFT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+MDB,accepted,
+MDWD,accepted,
+MENS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+MGYR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MIRM,accepted,
+MKLY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MKTW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MLCI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MNKD,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+MNOV,accepted,
+MPB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+MRAM,accepted,
+MRLN,accepted,
+MSLE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NAII,accepted,
+NAKA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NAMS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NANO,accepted,
+NB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NBN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NCO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NEUP,skipped,ValueError: Two consecutive annual balance sheets unavailable
+NEWT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NEXN,accepted,
+NGNE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NHIV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NHP,accepted,
+NKLR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NMIH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NNNN,accepted,
+NPCE,accepted,
+NRDS,accepted,
+NRIX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NTHI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NTIC,accepted,
+NTLA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NUAI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+NVTS,accepted,
+NVX,accepted,
+NWFL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+NYXH,accepted,
+OABI,accepted,
+OBA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OBIO,accepted,
+OBMT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OCC,accepted,
+OCLT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OCS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+OCUL,accepted,
+ODD,accepted,
+OFLX,accepted,
+OKUR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+OLLI,accepted,
+OMER,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ONEN,skipped,ValueError: Two consecutive annual balance sheets unavailable
+ONEW,accepted,
+OPBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ORIQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ORKA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+OVBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+OWLS,accepted,
+PACH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PAHC,accepted,
+PAMT,accepted,
+PAYO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PDLB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PDYN,accepted,
+PEBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PFX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PHAR,accepted,
+PLBL,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PLBY,accepted,
+PMTS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PONO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+PPHC,accepted,
+PPIH,accepted,
+PRCT,accepted,
+PRE,accepted,
+PRME,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PSNY,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PSNYW,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+PSQL,skipped,ValueError: Missing financial statement currency
+PTGX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PUBM,accepted,
+PVLA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+PWRL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+QCRH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+QMCO,accepted,
+QMLS,accepted,
+QNT,accepted,
+QSEA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+QSI,accepted,
+QTRX,accepted,
+RAPP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+RCKT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+RCMT,accepted,
+RDNT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RDZN,accepted,
+REFI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+RFIL,accepted,
+RGCO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RGS,accepted,
+RICK,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RILY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+RLAY,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+RMIX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+RMNI,accepted,
+RNAC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+RPD,accepted,
+RSVR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+RUM,accepted,
+RXST,accepted,
+RYTM,accepted,
+RZLV,accepted,
+SAMG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SCAT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SCPQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SCTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SEPN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SERA,accepted,
+SFST,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SGA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+SGC,accepted,
+SGMT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SHLS,accepted,
+SHMD,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+SHOT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SIBN,accepted,
+SIGA,accepted,
+SION,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SITM,accepted,
+SLBT,accepted,
+SLN,accepted,
+SMBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SMMT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+SNFCA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SNT,accepted,
+SOUN,accepted,
+SPRY,accepted,
+SSBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+STAA,accepted,
+STHO,accepted,
+STIM,accepted,
+STRO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+STRT,accepted,
+SUMA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SVCC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SVIA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+SYM,accepted,
+SYPR,accepted,
+TACT,accepted,
+TARA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TATT,accepted,
+TBCH,accepted,
+TBCV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TCMD,accepted,
+TECX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TKNO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+TLNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TLS,accepted,
+TLSI,accepted,
+TMDX,accepted,
+TNDM,accepted,
+TNGX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TRDA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TRGS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TRNS,accepted,
+TRT,accepted,
+TRUP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TRVI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TSBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TTD,accepted,
+TTRX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TVA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TVAI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TVGN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+TVIV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+TVTX,accepted,
+TWLV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+UG,accepted,
+ULBI,accepted,
+UNB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+UNTY,skipped,ValueError: Missing issuer/sector or financial services exclusion
+URGN,accepted,
+USAR,accepted,
+USCB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+USIO,accepted,
+VCEL,accepted,
+VCYT,accepted,
+VERA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+VERX,accepted,
+VHCP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VIRC,accepted,
+VITL,accepted,
+VLOS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VNDA,accepted,
+VNME,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VRM,skipped,ValueError: Missing issuer/sector or financial services exclusion
+VRXA,skipped,ValueError: Missing financial statement currency
+VWAV,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+WATR,skipped,ValueError: Missing financial statement currency
+WEST,accepted,
+WINA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+WLCO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+WLDN,accepted,
+WLFC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+WQEY,accepted,
+WVE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+WW,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+XCH,accepted,
+XENE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+XGN,accepted,
+XIII,skipped,ValueError: Missing issuer/sector or financial services exclusion
+XLAB,accepted,
+XNCR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+XNDU,accepted,
+XRPN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+XSLL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+XTER,skipped,ValueError: Missing issuer/sector or financial services exclusion
+YDES,accepted,
+YICC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+YXT,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ZNTL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ZSQR,skipped,ValueError: Revenue and assets must be positive
+ABAT,accepted,
+ABEO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ABLV,accepted,
+ABTC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ABTS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ABVC,skipped,ValueError: Revenue and assets must be positive
+ACB,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ACCL,accepted,
+ACET,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ACFN,accepted,
+ACIC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ACNB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ACOG,accepted,
+ACON,accepted,
+ACXP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ADGM,skipped,ValueError: Revenue and assets must be positive
+ADSE,accepted,
+ADUR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ADVB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AEC,skipped,ValueError: Revenue and assets must be positive
+AEHL,accepted,
+AEHR,accepted,
+AEI,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AEMD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AENT,accepted,
+AERT,accepted,
+AEYE,accepted,
+AFRI,accepted,
+AGCC,accepted,
+AGEN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AGPU,accepted,
+AHCO,accepted,
+AHMA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AIBZ,skipped,ValueError: Two consecutive annual balance sheets unavailable
+AIFA,accepted,
+AIFF,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AIIO,accepted,
+AIIR,accepted,
+AIOK,skipped,ValueError: Missing financial statement currency
+AIOS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AIRG,accepted,
+AIRJ,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AIRT,accepted,
+ALGS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ALLR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ALM,accepted,
+ALMU,accepted,
+ALOY,skipped,ValueError: Two consecutive annual balance sheets unavailable
+ALP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ALRS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ALTI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ALTO,accepted,
+AMCI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AMIX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AMOD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AMPG,accepted,
+AMPL,accepted,
+AMRO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ANGH,accepted,
+ANIX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ANNA,accepted,
+ANPA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+APAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+APC,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+APLM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+APPS,accepted,
+APUR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+APVO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+APWC,accepted,
+AQMS,skipped,ValueError: Revenue and assets must be positive
+ARAI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ARAY,accepted,
+ARBB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ARKO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ARQQ,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ARTL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ARTW,accepted,
+ASBP,accepted,
+ASLE,accepted,
+ASPI,accepted,
+ASTC,accepted,
+ASTH,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ASTI,skipped,ValueError: Market cap or quote currency missing
+ASUR,accepted,
+ATCX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ATER,accepted,
+ATEX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ATGL,accepted,
+ATLO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ATLX,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ATOM,accepted,
+ATOS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ATPC,accepted,
+ATTT,accepted,
+ATXG,accepted,
+ATYR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AUC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AURE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AVAT,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AVTX,accepted,
+AVX,accepted,
+AVZO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+AXG,skipped,ValueError: Missing issuer/sector or financial services exclusion
+AXGN,accepted,
+AXNX,accepted,
+AYTU,accepted,
+AZ,accepted,
+AZI,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+AZIO,accepted,
+AZR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BAFN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BANL,accepted,
+BBCP,accepted,
+BCAL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BCTX,skipped,ValueError: Two consecutive annual balance sheets unavailable
+BDAI,accepted,
+BFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BGDE,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BGLC,accepted,
+BGM,accepted,
+BHRB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BIAF,accepted,
+BIVI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BIYA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+BJDX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BKYI,accepted,
+BLIV,accepted,
+BMGL,accepted,
+BMHL,accepted,
+BMM,skipped,ValueError: Revenue and assets must be positive
+BMMX,skipped,ValueError: Revenue and assets must be positive
+BMR,accepted,
+BMRA,accepted,
+BNAI,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BNC,skipped,ValueError: Two consecutive annual balance sheets unavailable
+BNGO,accepted,
+BNKK,accepted,
+BNTC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BODI,accepted,
+BOF,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+BOLT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BON,accepted,
+BOSC,accepted,
+BOTJ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BPAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BRBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BRNX,accepted,
+BSBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BSEM,accepted,
+BSIN,accepted,
+BTBD,accepted,
+BTCS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BTDR,accepted,
+BTLN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+BTOC,accepted,
+BULL,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+BUUU,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BVC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+BVFL,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BWB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BWEN,accepted,
+BYAH,accepted,
+BYFC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+BYRN,accepted,
+BZFD,accepted,
+CAAS,accepted,
+CABR,accepted,
+CALC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CAPS,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CBAT,accepted,
+CBIO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CBUS,accepted,
+CCG,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CDIO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CDRO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CDT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CDTG,accepted,
+CELC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CELH,accepted,
+CENN,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CETX,accepted,
+CETY,accepted,
+CFBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CGEN,accepted,
+CGTL,accepted,
+CHCI,accepted,
+CHGA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CHNR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CHR,accepted,
+CHRN,accepted,
+CHSN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CHWM,skipped,ValueError: Two consecutive annual balance sheets unavailable
+CIIT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CING,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CISS,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CIVB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CLDX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CLIK,accepted,
+CLIR,accepted,
+CLNN,accepted,
+CLPT,accepted,
+CLRB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CLSK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CLST,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CLWT,accepted,
+CLYD,skipped,ValueError: Market cap or quote currency missing
+CMCT,accepted,
+CMND,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CMTV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CNET,accepted,
+CNSP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CNSY,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CNTN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CNVS,accepted,
+CNXU,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+COCH,accepted,
+COCP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CODA,accepted,
+CODX,accepted,
+COFS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CORT,accepted,
+COSM,accepted,
+COYA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CPBI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CPOP,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CPSH,accepted,
+CRBP,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CRDL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CRE,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+CREX,accepted,
+CRMN,accepted,
+CRVO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CRWS,accepted,
+CSBR,accepted,
+CTNT,accepted,
+CTRM,accepted,
+CTW,accepted,
+CUE,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CULP,accepted,
+CUPR,accepted,
+CURI,accepted,
+CURX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CV,accepted,
+CVKD,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+CVV,accepted,
+CWBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CXAI,accepted,
+CXDO,accepted,
+CYPH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CYRX,accepted,
+CZFS,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CZNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+CZZL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DAIO,accepted,
+DBGI,accepted,
+DCOY,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DCTH,accepted,
+DCX,skipped,ValueError: Revenue and assets must be positive
+DERM,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+DETX,accepted,
+DFDV,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DFSC,accepted,
+DGNX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DGXX,accepted,
+DJCO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+DKI,accepted,
+DLHC,accepted,
+DLPN,accepted,
+DLXY,accepted,
+DMAC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DMRA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DNTH,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DOMH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DPRO,accepted,
+DPU,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DRIO,accepted,
+DRK,accepted,
+DRTS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DRUG,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DSY,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DTCX,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DTI,accepted,
+DTIL,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DTSQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DTSQR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+DTST,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+DUKR,accepted,
+DUOT,accepted,
+DWTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DXR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+DXST,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ECBK,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ECOR,accepted,
+EDBL,accepted,
+EDHL,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+EDRY,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+EDSA,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EDTK,accepted,
+EEIQ,accepted,
+EFOI,accepted,
+EFSI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+EFTY,accepted,
+EGAN,accepted,
+EGBN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+EHGO,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EHLD,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+EJH,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ELAB,accepted,
+ELDN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ELE,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ELMT,accepted,
+ELOG,accepted,
+ELOX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ELPW,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ELTK,accepted,
+ELTX,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ELVA,accepted,
+ELVR,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ELWT,accepted,
+ENGN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ENGS,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ENLV,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ENTX,accepted,
+ENVB,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EOCN,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EOSE,accepted,
+EPOW,accepted,
+EPSM,accepted,
+EQ,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+ERNA,skipped,ValueError: Revenue and assets must be positive
+ESEA,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+ESOA,accepted,
+ESQ,skipped,ValueError: Missing issuer/sector or financial services exclusion
+ESTA,accepted,
+ESYN,accepted,
+ETS,accepted,
+EUDA,accepted,
+EVLV,accepted,
+EXOZ,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+EXYN,accepted,
+EZGO,accepted,
+FABC,skipped,ValueError: Revenue and assets must be positive
+FATN,accepted,
+FBGL,accepted,
+FBIO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+FBLA,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FCAP,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FCCO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FCDH,accepted,
+FCHL,accepted,
+FCUV,accepted,
+FDSB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FDVS,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+FEMY,accepted,
+FENC,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FFR,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FFTT,accepted,
+FGI,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+FGL,accepted,
+FIEE,accepted,
+FKWL,accepted,
+FLL,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+FLNT,accepted,
+FLYE,accepted,
+FMAO,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FMNB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FNRN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FNWD,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FOFO,accepted,
+FRAF,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FRGT,accepted,
+FRHC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FRMM,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FRNM,accepted,
+FSBW,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FTEK,accepted,
+FTFT,accepted,
+FTH,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+FTLF,accepted,
+FUFU,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FUSB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FVCB,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FVN,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FVNNR,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FWAC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FWDI,skipped,ValueError: Missing issuer/sector or financial services exclusion
+FXHO,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+FXNC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GALT,skipped,ValueError: Missing one or more Class 9 inputs at matched annual dates
+GAME,accepted,
+GBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GBFH,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GCBC,skipped,ValueError: Missing issuer/sector or financial services exclusion
+GCL,skipped,ValueError: Reported gross profit does not reconcile with revenue less COGS
+GDHG,accepted,
+GDYN,accepted,
