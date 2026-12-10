@@ -1,35 +1,62 @@
-name: Recover missing Yahoo Finance EPS
+name: Verify and publish remaining Yahoo Finance data
 on:
   push:
     branches: [yahoo-finance-recovery]
 permissions:
   contents: write
+concurrency:
+  group: yahoo-finance-followup
 jobs:
   recovery:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: recovery-tools
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: app
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install pandas requests lxml
-      - name: Recover and verify Yahoo Finance annual EPS
-        run: python recover_yahoo_eps.py
-      - name: Upload recovery audit
+      - run: pip install pandas numpy requests lxml yfinance
+      - name: Retry missing annual EPS and verify yields
+        working-directory: app
+        env:
+          YAHOO_RECOVERY_RETRY_WORKLIST: ../recovery-tools/retry_symbols.txt
+          PYTHONPATH: .
+        run: |
+          python ../recovery-tools/recover_yahoo_eps.py
+          python ../recovery-tools/check_yields.py
+          cat yahoo_eps_recovery_summary.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify period-matched inputs for the six screening ratios
+        working-directory: app
+        env:
+          PYTHONPATH: .
+        run: python ../recovery-tools/check_ratios.py
+      - name: Store data and audit files
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: yahoo-eps-recovery
+          name: yahoo-finance-followup
           path: |
-            annual_eps_history.csv
-            yahoo_eps_recovery_audit.csv
-            yahoo_eps_recovery_summary.txt
-      - name: Publish verified EPS and write job summary
+            app/annual_eps_history.csv
+            app/earnings_yield_snapshot.csv
+            app/three_year_earnings_yield_snapshot.csv
+            app/filing_ratio_inputs.csv
+            app/yahoo*csv
+            app/yahoo_eps_recovery_summary.txt
+      - name: Publish verified changes to the app
+        working-directory: app
         run: |
-          cat yahoo_eps_recovery_summary.txt >> "$GITHUB_STEP_SUMMARY"
-          if git diff --quiet -- annual_eps_history.csv; then exit 0; fi
+          git add annual_eps_history.csv earnings_yield_snapshot.csv three_year_earnings_yield_snapshot.csv filing_ratio_inputs.csv
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add annual_eps_history.csv
-          git commit -m 'Recover verified annual diluted EPS from Yahoo Finance'
-          git push origin HEAD:refs/heads/yahoo-finance-recovery-results
+          git commit -m 'Publish verified Yahoo Finance recovery follow-up'
+          if ! git push origin HEAD:refs/heads/main; then
+            git push origin "HEAD:refs/heads/yahoo-finance-recovery-results-${GITHUB_RUN_ID}"
+            echo 'Main changed during recovery. The results were saved on a separate branch.' >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -8,6 +8,7 @@ from urllib.parse import quote
 from lxml import html
 import pandas as pd
 import requests
+import os
 
 ROOT = Path.cwd()
 BASE = ROOT / "annual_eps_history.csv"
@@ -33,7 +34,7 @@ def collect(company):
     existing = DATES.get(ticker, [])
     try:
         for attempt in range(2):
-            response = requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US"}, timeout=10)
+            response = requests.get(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "en-US", "Accept-Encoding": "gzip, deflate"}, timeout=10)
             if response.status_code not in (429, 502, 503, 504):
                 break
             sleep(1 + attempt)
@@ -70,9 +71,13 @@ def collect(company):
 def main():
     work = [company for company in COMPANIES.itertuples(index=False)
             if len(DATES.get(company.ticker, [])) < 5 or any(company.ticker in group for group in GAPS.values())]
+    retry_path = os.getenv("YAHOO_RECOVERY_RETRY_WORKLIST")
+    if retry_path:
+        retry = set(Path(retry_path).read_text().splitlines())
+        work = [company for company in work if company.ticker in retry]
     print(f"Checking {len(work)} Yahoo Finance annual statements", flush=True)
     all_additions, checked = [], []
-    with ThreadPoolExecutor(max_workers=8) as pool:
+    with ThreadPoolExecutor(max_workers=5) as pool:
         for ticker, additions, status in pool.map(collect, work):
             checked.append({"ticker": ticker, "annual_eps_recovered": len(additions), "source_status": status})
             all_additions.extend(additions)
