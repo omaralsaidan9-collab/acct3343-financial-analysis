@@ -13,6 +13,11 @@ import yfinance as yf
 ROOT = Path(__file__).resolve().parent
 SEC_HEADERS = {"User-Agent": "Alsaidan Research academic equity screener"}
 SNAPSHOT = ROOT / "earnings_yield_snapshot.csv"
+THREE_YEAR_SNAPSHOT = ROOT / "three_year_earnings_yield_snapshot.csv"
+THREE_YEAR_FIELDS = [
+    "average_eps", "price", "price_date", "currency", "fiscal_years",
+    "status", "normalized_earnings_yield", "eps_source", "last_fiscal_end",
+]
 WATCHLIST = ROOT / "watchlist.sqlite3"
 ANNUAL_EPS = ROOT / "annual_eps_history.csv"
 TRAILING_EPS = ROOT / "trailing_eps_snapshot.csv"
@@ -38,6 +43,12 @@ def load_earnings_snapshot():
     if SNAPSHOT.is_file():
         return pd.read_csv(SNAPSHOT).set_index("ticker")
     return pd.DataFrame(columns=["average_eps", "price", "price_date", "fiscal_years", "status", "normalized_earnings_yield"])
+
+
+def load_three_year_earnings_snapshot(file_stamp=None):
+    if THREE_YEAR_SNAPSHOT.is_file():
+        return pd.read_csv(THREE_YEAR_SNAPSHOT).set_index("ticker")
+    return pd.DataFrame(columns=THREE_YEAR_FIELDS)
 
 
 def load_reported_eps():
@@ -109,6 +120,76 @@ def calculate_earnings_yield(earnings, history, currency):
         return result
     result.update(average_eps=average, price=float(prices.iloc[-1]), price_date=price_date.date().isoformat(),
                   status="Available", normalized_earnings_yield=average / prices.iloc[-1])
+    return result
+
+
+def calculate_three_year_yield(earnings, history, quote_currency, latest_expected=None, cutoff=None):
+    """Compare three annual diluted EPS observations with a completed close."""
+    fields = ["end", "filed", "val", "currency", "source"]
+    earnings = earnings.reindex(columns=fields).copy()
+    for field in ("end", "filed"):
+        earnings[field] = pd.to_datetime(earnings[field], errors="coerce")
+    earnings["val"] = pd.to_numeric(earnings["val"], errors="coerce")
+    earnings = (earnings.loc[np.isfinite(earnings["val"])]
+                .dropna(subset=["end", "currency", "source"])
+                .sort_values(["end", "filed"]).drop_duplicates("end", keep="last").tail(3))
+    result = dict.fromkeys(THREE_YEAR_FIELDS)
+    result["fiscal_years"] = len(earnings)
+    if not earnings.empty:
+        result["last_fiscal_end"] = earnings.end.iloc[-1].date().isoformat()
+        result["eps_source"] = ", ".join(sorted(set(earnings.source)))
+    if not history.empty:
+        history = history.copy()
+        history.index = pd.DatetimeIndex(history.index).tz_localize(None).normalize()
+        history = history.sort_index()
+    price_date = None
+    if "Close" in history and not history.empty:
+        prices = pd.to_numeric(history["Close"], errors="coerce")
+        if cutoff is not None:
+            prices = prices.loc[:pd.Timestamp(cutoff)]
+        prices = prices[np.isfinite(prices) & prices.gt(0)]
+        if not prices.empty:
+            price_date = prices.index[-1]
+            result.update(price=float(prices.iloc[-1]), price_date=price_date.date().isoformat(), currency=quote_currency)
+    result["status"] = "Fewer than three consecutive annual diluted EPS values"
+    if len(earnings) != 3 or not earnings.end.diff().dropna().dt.days.between(350, 380).all():
+        return result
+    # The universe stores month-end dates for some last-weekday fiscal years.
+    if pd.notna(latest_expected) and earnings.end.iloc[-1] < pd.Timestamp(latest_expected) - pd.Timedelta(days=7):
+        result["status"] = "Latest fiscal-year EPS missing"
+        return result
+    if price_date is None or "Stock Splits" not in history:
+        result["status"] = "Closing price or split history unavailable"
+        return result
+    if not quote_currency or not earnings.currency.eq(quote_currency).all():
+        result["status"] = "EPS and quote currencies could not be matched"
+        return result
+    if cutoff is not None and pd.Timestamp(cutoff) - price_date > pd.Timedelta(days=7):
+        result["status"] = "Recent closing price unavailable"
+        return result
+    starts = earnings.filed.fillna(earnings.end)
+    if history.index.min() > starts.min() or starts.max() > price_date:
+        result["status"] = "Price and split history does not cover EPS dates"
+        return result
+    splits = history["Stock Splits"]
+    splits = splits[splits.gt(0) & splits.ne(1)]
+    if (splits.index > price_date).any():
+        result["status"] = "Waiting for a completed close after the latest split"
+        return result
+    adjusted = []
+    for item in earnings.itertuples():
+        if pd.isna(item.filed):
+            if (splits.index >= item.end).any():
+                result["status"] = "Split basis of statement EPS could not be verified"
+                return result
+            adjusted.append(item.val)
+        else:
+            if item.filed in splits.index:
+                result["status"] = "Split and EPS filing share a date; basis unclear"
+                return result
+            adjusted.append(item.val / splits.loc[splits.index > item.filed].prod())
+    average = float(np.mean(adjusted))
+    result.update(average_eps=average, status="Available", normalized_earnings_yield=average / result["price"])
     return result
 
 

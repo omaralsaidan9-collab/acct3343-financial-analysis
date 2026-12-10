@@ -11,7 +11,7 @@ import streamlit as st
 from course_signals import SIGNALS, calculate_signals, rank_signals, signal_inputs
 from advanced_research import (
     EXTRA_METRICS, PRESETS, insider_purchase_yield, load_earnings_snapshot, load_reported_eps, price_signals,
-    quote_earnings_yield, saved_tickers, update_watchlist,
+    THREE_YEAR_SNAPSHOT, load_three_year_earnings_snapshot, quote_earnings_yield, saved_tickers, update_watchlist,
 )
 
 st.set_page_config(
@@ -198,6 +198,8 @@ EXCLUDED_PRESENT = sorted(set(df["ticker"]) & set(EXCLUSION_REASONS))
 FINANCIAL_EXCLUDED_PRESENT = [t for t in EXCLUDED_PRESENT if t != "WDC"]
 df = df[~df["ticker"].isin(EXCLUSION_REASONS)].copy()
 earnings_snapshot = load_earnings_snapshot()
+three_year_stamp = THREE_YEAR_SNAPSHOT.stat().st_mtime_ns if THREE_YEAR_SNAPSHOT.is_file() else None
+three_year_earnings = st.cache_data(load_three_year_earnings_snapshot)(three_year_stamp)
 annual_eps_history, trailing_eps_snapshot = load_reported_eps()
 latest_reported_eps = annual_eps_history.sort_values("fiscal_end").drop_duplicates("ticker", keep="last").set_index("ticker")
 reported_eps_counts = annual_eps_history.groupby("ticker")["fiscal_end"].nunique()
@@ -363,6 +365,11 @@ def render_comparison(key):
             style[ticker] = "background-color: #e0f0e6; color: #17603e; font-weight: 700;" if winner is not None and number == winner else ""
         display[label] = row
         shades[label] = style
+    three_year_values = three_year_earnings["normalized_earnings_yield"].reindex(tickers)
+    display["Three-year normalized earnings yield"] = {
+        ticker: f"{value:.2%}" if pd.notna(value) else "—"
+        for ticker, value in three_year_values.items()
+    }
     eps = selected["five_year_average_eps"]
     display["Five-year average diluted EPS (USD)"] = {
         ticker: f"${value:,.2f}" if pd.notna(value) else "—" for ticker, value in eps.items()
@@ -981,7 +988,7 @@ with screener_tab:
     m3.metric("SELL candidates", f"{len(sell):,}", f"{rankable_sell:,} fully rankable before filters")
     m4.metric("Full core statements", f"{int((df.get('data_pull_status', pd.Series(dtype=object)) == 'pulled').sum()):,}/{len(df):,}", f"{partial} partial")
     strategy_tab, sector_screen_tab, compare_tab, ney_tab, top_tab, remaining_tab, conclusion_tab = st.tabs(
-        ["Strategy Lab", "Sector Screen", "Compare", "Five-year NEY", "Top candidates", "Remaining candidates", "Investment conclusions"],
+        ["Strategy Lab", "Sector Screen", "Compare", "Earnings yield", "Top candidates", "Remaining candidates", "Investment conclusions"],
         key="screener_view", on_change="rerun",
     )
 
@@ -1215,7 +1222,7 @@ with strategy_tab:
     if not sum(weights.values()):
         st.info("Set at least one signal weight above zero.")
     elif scores.empty:
-        st.info("The selected inputs have insufficient coverage. For valuation, check more stocks in Five-year NEY.")
+        st.info("The selected inputs have insufficient coverage. For five-year valuation coverage, check more stocks in Earnings yield.")
     else:
         ranks = scores.rank(method="average", pct=True)
         if groups is not None:
@@ -1262,54 +1269,81 @@ with strategy_tab:
             st.markdown(f"**{RATIO_DETAILS[key][0]}** · {ratio_help(key).split('. ', 1)[1]}")
 
 with ney_tab:
-    st.subheader("Five-year normalized earnings yield")
-    st.caption("Average annual diluted EPS over five consecutive fiscal years ÷ latest USD closing price. The price date is shown for each company.")
-    if st.session_state.get("ney_refresh_notice"):
-        st.caption(st.session_state["ney_refresh_notice"])
-    selected_ney = st.multiselect(
-        "Check more companies", base["ticker"].sort_values().tolist(), format_func=company_option,
-        max_selections=10, key="ney_check_tickers",
-    )
-    if st.button("Check five-year earnings", disabled=not selected_ney):
-        with st.spinner("Checking annual filings and closing prices…"):
-            refresh_ney(selected_ney)
-    neq = base[["ticker", "company_name", "sector", "five_year_average_eps", "earnings_yield_close"]].join(
-        universe_signals["normalized_earnings_yield"],
-    )
-    neq["Price date"] = neq["ticker"].map(earnings_snapshot["price_date"])
-    neq["Status"] = neq["ticker"].map(earnings_snapshot["status"]).fillna("Five-year history unchecked")
-    neq["Annual EPS years"] = neq["ticker"].map(reported_eps_counts).fillna(0).astype(int)
-    neq["Latest annual EPS"] = neq["ticker"].map(latest_reported_eps["eps"])
-    neq["EPS currency"] = neq["ticker"].map(latest_reported_eps["currency"])
-    neq["Trailing EPS (TTM)"] = neq["ticker"].map(trailing_eps_snapshot["trailing_eps"])
-    neq["Trailing EPS currency"] = neq["ticker"].map(trailing_eps_snapshot["currency"])
-    pending = neq["Status"].eq("Five-year history unchecked") & neq["Annual EPS years"].gt(0)
-    neq.loc[pending & neq["Annual EPS years"].eq(5), "Status"] = "Five EPS observations found; price and splits unchecked"
-    neq.loc[pending & neq["Annual EPS years"].lt(5), "Status"] = "Partial annual EPS history"
-    trailing_only = neq["Status"].eq("Five-year history unchecked") & neq["Trailing EPS (TTM)"].notna()
-    neq.loc[trailing_only, "Status"] = "Trailing EPS available; annual history unverified"
-    neq["Sector median"] = neq["sector"].map(sector_ney_medians)
-    reported_count = (neq["Latest annual EPS"].notna() | neq["Trailing EPS (TTM)"].notna()).sum()
-    st.caption(
-        f"{reported_count:,} of {len(neq):,} filtered companies have reported EPS. "
-        f"{neq['normalized_earnings_yield'].notna().sum():,} have a verified five-year yield."
-    )
-    show_missing = st.checkbox("Include companies with partial or unchecked yields", value=True)
-    minimum = st.number_input("Minimum NEY (%)", value=None, placeholder="Any yield", step=0.5)
-    yields = neq["normalized_earnings_yield"]
-    if minimum is not None:
-        neq = neq.loc[yields.ge(minimum / 100) | (show_missing & yields.isna())]
-    elif not show_missing:
-        neq = neq.loc[yields.notna()]
-    st.dataframe(neq.sort_values("normalized_earnings_yield", ascending=False, na_position="last"),
-                 hide_index=True, width="stretch", column_config={
-        "five_year_average_eps": st.column_config.NumberColumn("Average annual EPS (USD)", format="dollar"),
-        "earnings_yield_close": st.column_config.NumberColumn("Closing price (USD)", format="dollar"),
-        "normalized_earnings_yield": st.column_config.NumberColumn("Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield")),
-        "Sector median": st.column_config.NumberColumn("Sector median NEY", format="percent"),
-        "Latest annual EPS": st.column_config.NumberColumn(format="%.2f"),
-        "Trailing EPS (TTM)": st.column_config.NumberColumn(format="%.2f"),
-    })
+    window = st.radio("Fiscal years", ["Three years", "Five years"], horizontal=True, key="ney_window")
+    if window == "Three years":
+        st.subheader("Three-year normalized earnings yield")
+        st.caption("Average diluted EPS over three consecutive fiscal years, on the same share basis and in the same currency as the closing price, divided by that price.")
+        table = base[["ticker", "company_name", "sector"]].join(three_year_earnings, on="ticker")
+        table["status"] = table["status"].fillna("Awaiting EPS and market data")
+        yields = table["normalized_earnings_yield"]
+        st.caption(f"{yields.notna().sum():,} of {len(table):,} filtered companies have a verified three-year yield.")
+        include_missing = st.checkbox("Include companies with unavailable yields", value=True, key="ney_three_include_missing")
+        threshold = st.number_input("Minimum three-year yield (%)", value=None, placeholder="Any yield", step=0.5)
+        eligible = yields.notna() if threshold is None else yields.ge(threshold / 100)
+        table = table.loc[eligible | (include_missing & yields.isna())]
+        st.dataframe(
+            table.sort_values("normalized_earnings_yield", ascending=False),
+            hide_index=True, width="stretch", column_config={
+                "average_eps": st.column_config.NumberColumn("Average diluted EPS", format="%.2f"),
+                "price": st.column_config.NumberColumn("Closing price", format="%.2f"),
+                "price_date": "Closing date",
+                "currency": "Currency",
+                "fiscal_years": "Annual EPS observations",
+                "status": "Status",
+                "normalized_earnings_yield": st.column_config.NumberColumn("Three-year NEY", format="percent"),
+                "eps_source": "EPS source",
+                "last_fiscal_end": "Latest fiscal year end",
+            },
+        )
+    else:
+        st.subheader("Five-year normalized earnings yield")
+        st.caption("Average annual diluted EPS over five consecutive fiscal years ÷ latest USD closing price. The price date is shown for each company.")
+        if st.session_state.get("ney_refresh_notice"):
+            st.caption(st.session_state["ney_refresh_notice"])
+        selected_ney = st.multiselect(
+            "Check more companies", base["ticker"].sort_values().tolist(), format_func=company_option,
+            max_selections=10, key="ney_check_tickers",
+        )
+        if st.button("Check five-year earnings", disabled=not selected_ney):
+            with st.spinner("Checking annual filings and closing prices…"):
+                refresh_ney(selected_ney)
+        neq = base[["ticker", "company_name", "sector", "five_year_average_eps", "earnings_yield_close"]].join(
+            universe_signals["normalized_earnings_yield"],
+        )
+        neq["Price date"] = neq["ticker"].map(earnings_snapshot["price_date"])
+        neq["Status"] = neq["ticker"].map(earnings_snapshot["status"]).fillna("Five-year history unchecked")
+        neq["Annual EPS years"] = neq["ticker"].map(reported_eps_counts).fillna(0).astype(int)
+        neq["Latest annual EPS"] = neq["ticker"].map(latest_reported_eps["eps"])
+        neq["EPS currency"] = neq["ticker"].map(latest_reported_eps["currency"])
+        neq["Trailing EPS (TTM)"] = neq["ticker"].map(trailing_eps_snapshot["trailing_eps"])
+        neq["Trailing EPS currency"] = neq["ticker"].map(trailing_eps_snapshot["currency"])
+        pending = neq["Status"].eq("Five-year history unchecked") & neq["Annual EPS years"].gt(0)
+        neq.loc[pending & neq["Annual EPS years"].eq(5), "Status"] = "Five EPS observations found; price and splits unchecked"
+        neq.loc[pending & neq["Annual EPS years"].lt(5), "Status"] = "Partial annual EPS history"
+        trailing_only = neq["Status"].eq("Five-year history unchecked") & neq["Trailing EPS (TTM)"].notna()
+        neq.loc[trailing_only, "Status"] = "Trailing EPS available; annual history unverified"
+        neq["Sector median"] = neq["sector"].map(sector_ney_medians)
+        reported_count = (neq["Latest annual EPS"].notna() | neq["Trailing EPS (TTM)"].notna()).sum()
+        st.caption(
+            f"{reported_count:,} of {len(neq):,} filtered companies have reported EPS. "
+            f"{neq['normalized_earnings_yield'].notna().sum():,} have a verified five-year yield."
+        )
+        show_missing = st.checkbox("Include companies with partial or unchecked yields", value=True)
+        minimum = st.number_input("Minimum NEY (%)", value=None, placeholder="Any yield", step=0.5)
+        yields = neq["normalized_earnings_yield"]
+        if minimum is not None:
+            neq = neq.loc[yields.ge(minimum / 100) | (show_missing & yields.isna())]
+        elif not show_missing:
+            neq = neq.loc[yields.notna()]
+        st.dataframe(neq.sort_values("normalized_earnings_yield", ascending=False, na_position="last"),
+                     hide_index=True, width="stretch", column_config={
+            "five_year_average_eps": st.column_config.NumberColumn("Average annual EPS (USD)", format="dollar"),
+            "earnings_yield_close": st.column_config.NumberColumn("Closing price (USD)", format="dollar"),
+            "normalized_earnings_yield": st.column_config.NumberColumn("Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield")),
+            "Sector median": st.column_config.NumberColumn("Sector median NEY", format="percent"),
+            "Latest annual EPS": st.column_config.NumberColumn(format="%.2f"),
+            "Trailing EPS (TTM)": st.column_config.NumberColumn(format="%.2f"),
+        })
 
 with top_tab:
     st.caption("Composite (%) is the average of three peer-relative ranks, not a return forecast. Rankings update with your filters.")
@@ -1411,6 +1445,18 @@ with company_tab:
         if st.button("Check current price and five-year EPS", key="profile_ney_refresh"):
             with st.spinner("Checking annual filings and closing price…"):
                 refresh_ney([selected])
+        if selected in three_year_earnings.index:
+            record = three_year_earnings.loc[selected]
+            yield_three = record["normalized_earnings_yield"]
+            three_yield_col, three_eps_col = st.columns(2)
+            three_yield_col.metric("Three-year normalized earnings yield",
+                                   f"{yield_three:.2%}" if pd.notna(yield_three) else "Unavailable")
+            if pd.notna(yield_three):
+                three_eps_col.metric("Three-year average diluted EPS",
+                                     f"{record['average_eps']:,.2f} {record['currency']}")
+                st.caption(f"Closing price {record['price']:,.2f} {record['currency']} · {record['price_date']} · {record['eps_source']}")
+            else:
+                st.caption(record["status"])
         with st.expander("Reported EPS history", expanded=pd.isna(neyield)):
             annual = annual_eps_history.loc[annual_eps_history["ticker"].eq(selected)].sort_values("fiscal_end", ascending=False)
             if not annual.empty:
