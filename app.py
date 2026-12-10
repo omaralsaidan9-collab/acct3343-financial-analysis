@@ -9,7 +9,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
-from course_signals import SIGNALS, calculate_signals, rank_signals, signal_inputs
+from course_signals import SIGNALS, apply_verified_ratio_inputs, calculate_signals, rank_signals, recalculate_course_ratios, signal_inputs
 from advanced_research import (
     EXTRA_METRICS, PRESETS, insider_purchase_yield, load_earnings_snapshot, load_reported_eps, price_signals,
     THREE_YEAR_SNAPSHOT, load_three_year_earnings_snapshot, quote_earnings_yield, saved_tickers, update_watchlist,
@@ -27,6 +27,8 @@ DATA_ROOT = next(
 )
 DATA_PATH = DATA_ROOT / "universe.csv"
 PERIOD_DATES_PATH = DATA_ROOT / "period_dates.csv"
+RATIO_INPUTS_PATH = ROOT / "ratio_recovered_inputs.csv"
+FX_RATES_PATH = ROOT / "ratio_fx_reference.csv"
 
 st.markdown("""
 <style>
@@ -139,7 +141,7 @@ st.markdown("""
 
 @st.cache_data
 
-def load_data(path, period_dates_file_stamp=None):
+def load_data(path, period_dates_file_stamp=None, corrections_file_stamps=None):
     d = pd.read_csv(path)
     d["ticker"] = d["ticker"].astype(str).str.upper().str.strip()
     dates_path = Path(path).with_name("period_dates.csv")
@@ -147,17 +149,15 @@ def load_data(path, period_dates_file_stamp=None):
         dates = pd.read_csv(dates_path, usecols=["ticker", "y0_period_end", "y1_period_end", "y2_period_end"])
         dates["ticker"] = dates["ticker"].astype(str).str.upper().str.strip()
         d = d.merge(dates, on="ticker", how="left", validate="one_to_one")
-    numeric = ["market_cap_usd", "GPA", "Book_to_Market", "STA", "SNOA", "Altman_Z", "F_SCORE", "BUY_score", "SELL_score",
-               "revenue_y0", "cogs_y0", "total_assets_y0"]
-    for c in numeric:
-        if c in d:
-            d[c] = pd.to_numeric(d[c], errors="coerce")
-    # Apply the course GPA formula directly so it stays consistent with the slides.
-    required_gpa = ["revenue_y0", "cogs_y0", "total_assets_y0"]
-    if all(c in d for c in required_gpa):
-        valid = d[required_gpa].notna().all(axis=1) & d["total_assets_y0"].ne(0)
-        d["GPA"] = np.nan
-        d.loc[valid, "GPA"] = (d.loc[valid, "revenue_y0"] - d.loc[valid, "cogs_y0"]) / d.loc[valid, "total_assets_y0"]
+    if RATIO_INPUTS_PATH.is_file() and "y0_period_end" in d:
+        recovered = pd.read_csv(RATIO_INPUTS_PATH).set_index("ticker")
+        if not recovered.index.is_unique:
+            raise ValueError("Duplicate ticker in supplemental financial statement inputs")
+        d = apply_verified_ratio_inputs(d, recovered)
+    rates = pd.read_csv(FX_RATES_PATH, dtype={"capture_date": str}).set_index(
+        ["capture_date", "currency"],
+    ) if FX_RATES_PATH.is_file() else None
+    d = recalculate_course_ratios(d, rates)
     # Keep the saved full-sample composites in sync with the course inputs.
     buy_cols, sell_cols = ["GPA", "Book_to_Market", "F_SCORE"], ["STA", "SNOA", "Altman_Z"]
     if all(c in d for c in buy_cols):
@@ -179,7 +179,8 @@ if not DATA_PATH.exists():
     st.stop()
 
 date_file_stamp = PERIOD_DATES_PATH.stat().st_mtime_ns if PERIOD_DATES_PATH.exists() else None
-df = load_data(str(DATA_PATH), date_file_stamp)
+corrections_stamps = tuple(p.stat().st_mtime_ns if p.is_file() else None for p in (RATIO_INPUTS_PATH, FX_RATES_PATH))
+df = load_data(str(DATA_PATH), date_file_stamp, corrections_stamps)
 # Exclude WDC from the complete sample, plus financial-services businesses that
 # Yahoo classified outside its Financial Services sector label.
 SOURCE_UNIVERSE_COUNT = len(df)
@@ -212,6 +213,7 @@ if earnings_overrides:
     earnings_snapshot = pd.concat([earnings_snapshot.loc[~earnings_snapshot.index.isin(updated.index)], updated])
 for column, field in [("five_year_average_eps", "average_eps"), ("earnings_yield_close", "price")]:
     df[column] = df["ticker"].map(earnings_snapshot[field])
+df["earnings_yield_currency"] = df["ticker"].map(earnings_snapshot["currency"])
 recommendation_universe = df
 universe_signals = calculate_signals(recommendation_universe)
 sector_yields = universe_signals["normalized_earnings_yield"].groupby(recommendation_universe["sector"])
@@ -268,8 +270,8 @@ def ratio_help(key, median=None):
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def fetch_company_ney(ticker, currency):
-    return quote_earnings_yield(ticker, sec_ids.get(ticker), currency)
+def fetch_company_ney(ticker, currency, latest_expected):
+    return quote_earnings_yield(ticker, sec_ids.get(ticker), currency, latest_expected)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -299,7 +301,7 @@ def refresh_ney(tickers):
     listings = recommendation_universe.set_index("ticker")
     overrides = st.session_state.setdefault("earnings_overrides", {})
     for ticker in tickers:
-        result = fetch_company_ney(ticker, listings.at[ticker, "currency"])
+        result = fetch_company_ney(ticker, listings.at[ticker, "currency"], listings.at[ticker, "y0_period_end"])
         known = ticker in earnings_snapshot.index and earnings_snapshot.at[ticker, "status"] == "Available"
         if result["status"] == "Available" or not known:
             overrides[ticker] = result
@@ -372,8 +374,10 @@ def render_comparison(key):
         for ticker, value in three_year_values.items()
     }
     eps = selected["five_year_average_eps"]
-    display["Five-year average diluted EPS (USD)"] = {
-        ticker: f"${value:,.2f}" if pd.notna(value) else "—" for ticker, value in eps.items()
+    price_currencies = earnings_snapshot["currency"].reindex(tickers)
+    display["Five-year average diluted EPS"] = {
+        ticker: f"{value:,.2f} {price_currencies.at[ticker]}" if pd.notna(value) else "—"
+        for ticker, value in eps.items()
     }
     display["Latest reported annual diluted EPS"] = {
         ticker: f"{latest_reported_eps.at[ticker, 'eps']:,.2f} {latest_reported_eps.at[ticker, 'currency']}"
@@ -401,7 +405,7 @@ def render_comparison(key):
             )
         )
     if st.button("Refresh five-year EPS for selected stocks", key=f"{key}_ney"):
-        with st.spinner("Checking annual filings and closing prices…"):
+        with st.spinner("Checking reported EPS and share prices…"):
             refresh_ney(tickers)
     st.download_button("Download comparison CSV", table.to_csv(index_label="Metric"),
                        "alsaidan-comparison.csv", "text/csv", key=f"{key}_csv")
@@ -921,27 +925,25 @@ def company_calculation_rows(row):
     gpa = safe_div(gp0, assets0)
     sta = safe_div(ni0 - cfo0, assets0) if ni0 is not None and cfo0 is not None else None
     cash = value(row, "cash_y0")
-    st_debt, lt_debt = value(row, "short_term_debt_y0"), value(row, "long_term_debt_y0")
-    minority, preferred = value(row, "minority_interest_y0"), value(row, "preferred_stock_y0")
-    common_equity = value(row, "common_equity_y0")
-    if preferred is None:
-        preferred = 0.0  # Course slide: preferred stock is zero if absent.
+    total_debt = value(row, "SNOA_debt")
+    consolidated = value(row, "SNOA_equity")
     op_assets = assets0 - cash if assets0 is not None and cash is not None else None
-    op_liabs = (assets0 - st_debt - lt_debt - minority - preferred - common_equity
-                if all(x is not None for x in [assets0, st_debt, lt_debt, minority, common_equity]) else None)
+    op_liabs = (assets0 - total_debt - consolidated
+                if all(x is not None for x in [assets0, total_debt, consolidated]) else None)
     snoa = safe_div(op_assets - op_liabs, assets0) if op_assets is not None and op_liabs is not None else None
     x1, x2, x3, x4, x5 = [value(row, f"Altman_X{i}") for i in range(1, 6)]
     z = (0.012*x1 + 0.014*x2 + 0.033*x3 + 0.006*x4 + 0.999*x5
          if all(x is not None for x in [x1, x2, x3, x4, x5]) else None)
-    equity, market_cap = value(row, "common_equity_y0"), value(row, "market_cap_usd")
+    equity, market_cap = value(row, "common_equity_y0"), value(row, "ratio_market_equity")
     currency = row.get("financial_currency")
     currency = str(currency) if currency is not None and pd.notna(currency) and str(currency).strip() else "unknown"
     saved = lambda col: value(row, col)
+    bm = safe_div(equity, market_cap)
     return [
         {"Measure":"GPA", "Course formula":"(Revenue − COGS) ÷ Total Assets", "Substitution / inputs":f"({fmt_input(rev0)} − {fmt_input(cogs0)}) ÷ {fmt_input(assets0)}", "Recalculated":"—" if gpa is None else f"{gpa:.6f}", "Exported value":"—" if saved("GPA") is None else f"{saved('GPA'):.6f}"},
-        {"Measure":"Book-to-Market", "Course formula":"Book Value of Common Equity ÷ Market Capitalization", "Substitution / inputs":f"Book equity {fmt_input(equity)} ({currency}) ÷ market cap ${fmt_input(market_cap)} USD, translated to {currency} in source calculation", "Recalculated":"FX rate not retained", "Exported value":"—" if saved("Book_to_Market") is None else f"{saved('Book_to_Market'):.6f}"},
+        {"Measure":"Book-to-Market", "Course formula":"Book Value of Common Equity ÷ Market Capitalization", "Substitution / inputs":f"Book equity {fmt_input(equity)} ({currency}) ÷ market cap {fmt_input(market_cap)} ({currency})", "Recalculated":"—" if bm is None else f"{bm:.6f}", "Exported value":"—" if saved("Book_to_Market") is None else f"{saved('Book_to_Market'):.6f}"},
         {"Measure":"STA", "Course formula":"(Net Income − Operating Cash Flow) ÷ Total Assets", "Substitution / inputs":f"({fmt_input(ni0)} − {fmt_input(cfo0)}) ÷ {fmt_input(assets0)}", "Recalculated":"—" if sta is None else f"{sta:.6f}", "Exported value":"—" if saved("STA") is None else f"{saved('STA'):.6f}"},
-        {"Measure":"SNOA", "Course formula":"(Operating Assets − Operating Liabilities) ÷ Total Assets", "Substitution / inputs":f"Operating assets {fmt_input(op_assets)}; operating liabilities {fmt_input(op_liabs)}; assets {fmt_input(assets0)}; preferred stock absent is treated as 0", "Recalculated":"—" if snoa is None else f"{snoa:.6f}", "Exported value":"—" if saved("SNOA") is None else f"{saved('SNOA'):.6f}"},
+        {"Measure":"SNOA", "Course formula":"(Operating Assets − Operating Liabilities) ÷ Total Assets", "Substitution / inputs":f"Operating assets {fmt_input(op_assets)}; operating liabilities {fmt_input(op_liabs)}; assets {fmt_input(assets0)}; consolidated equity {fmt_input(consolidated)}", "Recalculated":"—" if snoa is None else f"{snoa:.6f}", "Exported value":"—" if saved("SNOA") is None else f"{saved('SNOA'):.6f}"},
         {"Measure":"Altman Z", "Course formula":"0.012X1 + 0.014X2 + 0.033X3 + 0.006X4 + 0.999X5", "Substitution / inputs":f"X1={fmt_input(x1)}, X2={fmt_input(x2)}, X3={fmt_input(x3)}, X4={fmt_input(x4)} (market equity uses {currency} conversion), X5={fmt_input(x5)}", "Recalculated":"—" if z is None else f"{z:.6f}", "Exported value":"—" if saved("Altman_Z") is None else f"{saved('Altman_Z'):.6f}"},
     ]
 
@@ -969,7 +971,7 @@ def f_score_breakdown(row):
     add("F_leverage_decreased", "Leverage Decreased", "LT debt y0 / assets y0 < LT debt y1 / assets y1", lev0, lev1, operator.lt)
     cr0, cr1 = safe_div(v("current_assets"), v("current_liabilities")), safe_div(v("current_assets",1), v("current_liabilities",1))
     add("F_current_ratio_increased", "Current Ratio Increased", "Current ratio y0 > current ratio y1", cr0, cr1, operator.gt)
-    issue = v("net_common_stock_issuance")
+    issue = value(row, "F_issuance_used")
     issue_calc, issue_saved = (None if issue is None else int(issue <= 0)), value(row,"F_no_net_equity_issue")
     issue_check = "Unavailable" if issue_calc is None or issue_saved is None else ("Matches" if issue_calc == issue_saved else "Mismatch")
     rows.append({"Signal":"No Net Equity Issue", "Course check":"Net common stock issuance y0 ≤ 0", "Compared values":"Missing required input" if issue is None else fmt_input(issue), "Recalculated":"Unavailable" if issue_calc is None else str(issue_calc), "Exported flag":"Unavailable" if issue_saved is None else str(int(issue_saved)), "Check":issue_check})
@@ -1276,14 +1278,15 @@ with strategy_tab:
             else ["Higher rank", "Lower rank"],
             default="Neutral",
         )
-        ranked = base.loc[scores.index, ["ticker", "company_name", "sector", "five_year_average_eps"]].assign(
+        ranked = base.loc[scores.index, ["ticker", "company_name", "sector", "five_year_average_eps", "earnings_yield_currency"]].assign(
             Score=scores, Peer_percentile=ranks, Screen=classification,
             normalized_earnings_yield=signals["normalized_earnings_yield"],
         ).sort_values("Score", ascending=False)
         st.dataframe(ranked, hide_index=True, width="stretch", column_config={
             "Score": st.column_config.NumberColumn("Strategy score", format="percent"),
             "Peer_percentile": st.column_config.NumberColumn("Peer percentile", format="percent"),
-            "five_year_average_eps": st.column_config.NumberColumn("Five-year EPS (USD)", format="dollar"),
+            "five_year_average_eps": st.column_config.NumberColumn("Five-year EPS", format="%.2f"),
+            "earnings_yield_currency": "EPS currency",
             "normalized_earnings_yield": st.column_config.NumberColumn("Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield")),
         })
         export = ranked.join(signals.drop(columns="normalized_earnings_yield"))
@@ -1340,7 +1343,7 @@ with ney_tab:
         )
     else:
         st.subheader("Five-year normalized earnings yield")
-        st.caption("Average annual diluted EPS over five consecutive fiscal years ÷ latest USD closing price. The price date is shown for each company.")
+        st.caption("Average annual diluted EPS over five consecutive fiscal years ÷ latest verified share price in the same currency. Each company shows the price date and currency.")
         if st.session_state.get("ney_refresh_notice"):
             st.caption(st.session_state["ney_refresh_notice"])
         selected_ney = st.multiselect(
@@ -1348,12 +1351,13 @@ with ney_tab:
             max_selections=10, key="ney_check_tickers",
         )
         if st.button("Check five-year earnings", disabled=not selected_ney):
-            with st.spinner("Checking annual filings and closing prices…"):
+            with st.spinner("Checking reported EPS and share prices…"):
                 refresh_ney(selected_ney)
         neq = base[["ticker", "company_name", "sector", "five_year_average_eps", "earnings_yield_close"]].join(
             universe_signals["normalized_earnings_yield"],
         )
         neq["Price date"] = neq["ticker"].map(earnings_snapshot["price_date"])
+        neq["Price currency"] = neq["ticker"].map(earnings_snapshot["currency"])
         neq["Status"] = neq["ticker"].map(earnings_snapshot["status"]).fillna("Five-year history unchecked")
         neq["Annual EPS years"] = neq["ticker"].map(reported_eps_counts).fillna(0).astype(int)
         neq["Latest annual EPS"] = neq["ticker"].map(latest_reported_eps["eps"])
@@ -1380,8 +1384,8 @@ with ney_tab:
             neq = neq.loc[yields.notna()]
         st.dataframe(neq.sort_values("normalized_earnings_yield", ascending=False, na_position="last"),
                      hide_index=True, width="stretch", column_config={
-            "five_year_average_eps": st.column_config.NumberColumn("Average annual EPS (USD)", format="dollar"),
-            "earnings_yield_close": st.column_config.NumberColumn("Closing price (USD)", format="dollar"),
+            "five_year_average_eps": st.column_config.NumberColumn("Average annual EPS", format="%.2f"),
+            "earnings_yield_close": st.column_config.NumberColumn("Share price", format="%.2f"),
             "normalized_earnings_yield": st.column_config.NumberColumn("Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield")),
             "Sector median": st.column_config.NumberColumn("Sector median NEY", format="percent"),
             "Latest annual EPS": st.column_config.NumberColumn(format="%.2f"),
@@ -1473,12 +1477,13 @@ with company_tab:
         ny.metric("Five-year normalized earnings yield", f"{neyield:.2%}" if pd.notna(neyield) else "Unavailable",
                   help=ratio_help("normalized_earnings_yield", ne_sector))
         average_eps = row["five_year_average_eps"]
-        avg.metric("Five-year average diluted EPS (USD)", f"${average_eps:,.2f}" if pd.notna(average_eps) else "—")
+        avg.metric("Five-year average diluted EPS",
+                   f"{average_eps:,.2f} {row['earnings_yield_currency']}" if pd.notna(average_eps) else "—")
         median.metric("Sector median NEY", f"{ne_sector:.2%}" if pd.notna(ne_sector) else "—")
         if selected in earnings_snapshot.index:
             record = earnings_snapshot.loc[selected]
             if pd.notna(neyield):
-                st.caption(f"Closing share price ${record['price']:,.2f} USD · {record['price_date']}.")
+                st.caption(f"Share price {record['price']:,.2f} {record['currency']} · {record['price_date']}.")
             else:
                 years = record.get("fiscal_years", 0)
                 coverage = f" ({int(years)}/5 years)" if pd.notna(years) else ""
@@ -1486,7 +1491,7 @@ with company_tab:
         else:
             st.caption("Five-year EPS history has not been checked for this company.")
         if st.button("Check current price and five-year EPS", key="profile_ney_refresh"):
-            with st.spinner("Checking annual filings and closing price…"):
+            with st.spinner("Checking reported EPS and share price…"):
                 refresh_ney([selected])
         if selected in three_year_earnings.index:
             record = three_year_earnings.loc[selected]
@@ -1503,8 +1508,8 @@ with company_tab:
         with st.expander("Reported EPS history", expanded=pd.isna(neyield)):
             annual = annual_eps_history.loc[annual_eps_history["ticker"].eq(selected)].sort_values("fiscal_end", ascending=False)
             if not annual.empty:
-                st.dataframe(annual[["fiscal_end", "eps", "currency"]], hide_index=True, width="stretch", column_config={
-                    "fiscal_end": "Fiscal year ended", "eps": st.column_config.NumberColumn("Annual diluted EPS as filed", format="%.2f"),
+                st.dataframe(annual[["fiscal_end", "eps", "currency", "source"]], hide_index=True, width="stretch", column_config={
+                    "fiscal_end": "Fiscal year ended", "eps": st.column_config.NumberColumn("Reported annual diluted EPS", format="%.2f"),
                     "currency": "Currency",
                 })
                 st.caption(f"{len(annual)} annual EPS values found in SEC filings.")
@@ -1762,11 +1767,12 @@ with method_tab:
         st.markdown(
             "**Piotroski F-score** checks positive ROA, positive operating cash flow scaled by assets, improving ROA, "
             "cash flow above ROA, declining long-term debt relative to assets, improving current ratio, no net equity issuance, "
-            "improving gross margin, and improving asset turnover."
+            "improving gross margin, and improving asset turnover. The app uses a positive change for the ROA test. "
+            "The Class 5 slide prints a different threshold without specifying its units."
         )
         st.markdown(
             "**SNOA** uses operating assets equal to assets less cash. Operating liabilities subtract short- and long-term debt, "
-            "minority interest, preferred stock, and common equity from assets. The course treats absent preferred stock as zero."
+            "consolidated equity from assets. Consolidated equity comes from assets less reported liabilities or the complete reported equity components. Conflicting inputs remain blank."
         )
         st.markdown(
             "**Altman Z** uses the course equation `0.012X₁ + 0.014X₂ + 0.033X₃ + 0.006X₄ + 0.999X₅`. "
@@ -1790,6 +1796,9 @@ with coverage_tab:
         "Altman Z": recommendation_universe["Altman_Z"],
         "Reported annual or trailing EPS": recommendation_universe["ticker"].where(
             recommendation_universe["ticker"].isin(latest_reported_eps.index.union(trailing_eps_snapshot.index))
+        ),
+        "Five annual EPS observations": recommendation_universe["ticker"].where(
+            recommendation_universe["ticker"].map(reported_eps_counts).ge(5)
         ),
         "Five-year earnings yield": universe_signals["normalized_earnings_yield"],
     }
@@ -1825,12 +1834,12 @@ with coverage_tab:
         st.caption("Fiscal dates are the annual period ends reported by Yahoo Finance. Companies can have different year-end dates.")
     with st.expander("Sources and data limits"):
         st.markdown(
-            "**Five-year earnings yield.** Five consecutive annual USD diluted EPS observations from SEC filings, "
-            "adjusted for splits after the reporting filings, divided by the latest available Yahoo Finance USD close. "
+            "**Five-year earnings yield.** Five consecutive diluted annual EPS observations divided by the latest verified Yahoo Finance share price in the same currency. "
+            "Filing values are adjusted for intervening splits. Statement figures with an unverified split basis are left out of the yield. "
             "Sector medians use covered companies. [SEC EDGAR](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)"
         )
         st.markdown(
-            "**Reported EPS.** Annual figures are shown as filed, with their fiscal dates and reporting currency. "
+            "**Reported EPS.** Annual figures show fiscal dates, reporting currency, and source. "
             "Where annual filings are unavailable, the app can show Yahoo Finance’s reported trailing-twelve-month EPS separately."
         )
         st.markdown(
@@ -1844,4 +1853,4 @@ with coverage_tab:
             "[State Street sector ETFs](https://www.ssga.com/us/en/individual/capabilities/equities/sector-investing/select-sector-etfs) · "
             "[Vanguard sector ETFs](https://investor.vanguard.com/investment-products/list/etfs?assetclass=sector_specialty&filters=open&managementstyle=index)"
         )
-        st.caption("The original export did not retain the exchange rate used in book-to-market and Altman X4.")
+        st.caption("Book-to-market and Altman X4 use market capitalization in the statement currency. Non-USD conversions use the applicable ECB reference rate. Ratios requiring an unavailable rate remain blank.")

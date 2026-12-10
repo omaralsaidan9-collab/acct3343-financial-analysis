@@ -32,7 +32,7 @@ PRESETS = {
 }
 
 EXTRA_METRICS = {
-    "normalized_earnings_yield": ("Five-year normalized earnings yield", "Mean of five annual diluted EPS values ÷ latest closing share price. Higher means more historical earnings per dollar of price.", True),
+    "normalized_earnings_yield": ("Five-year normalized earnings yield", "Mean of five annual diluted EPS values ÷ latest verified share price. Higher means more historical earnings per dollar of price.", True),
     "book_to_market": ("Book-to-market", "Common equity ÷ market capitalization in the same currency. Higher means more book equity per dollar of price.", True),
     "momentum": ("12–1 month momentum", "Adjusted return from 12 months ago to one month ago. Higher means stronger prior performance.", True),
     "volatility": ("Annualized volatility", "Standard deviation of daily adjusted returns over the last year × √252. Lower means smaller historical price swings.", False),
@@ -41,8 +41,11 @@ EXTRA_METRICS = {
 
 def load_earnings_snapshot():
     if SNAPSHOT.is_file():
-        return pd.read_csv(SNAPSHOT).set_index("ticker")
-    return pd.DataFrame(columns=["average_eps", "price", "price_date", "fiscal_years", "status", "normalized_earnings_yield"])
+        data = pd.read_csv(SNAPSHOT).set_index("ticker")
+        if "currency" not in data:
+            data["currency"] = "USD"
+        return data.reindex(columns=THREE_YEAR_FIELDS)
+    return pd.DataFrame(columns=THREE_YEAR_FIELDS)
 
 
 def load_three_year_earnings_snapshot(file_stamp=None):
@@ -59,7 +62,7 @@ def load_reported_eps():
     return annual, trailing.set_index("ticker")
 
 
-def sec_annual_eps(cik):
+def sec_annual_eps(cik, currency="USD"):
     response = requests.get(
         f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json",
         headers=SEC_HEADERS, timeout=10,
@@ -68,8 +71,9 @@ def sec_annual_eps(cik):
     facts = response.json().get("facts", {})
     entries = []
     for concept in (facts.get("us-gaap", {}).get("EarningsPerShareDiluted", {}),
+                    facts.get("us-gaap", {}).get("EarningsPerShareBasicAndDiluted", {}),
                     facts.get("ifrs-full", {}).get("DilutedEarningsLossPerShare", {})):
-        entries.extend(concept.get("units", {}).get("USD/shares", []))
+        entries.extend(concept.get("units", {}).get(f"{currency}/shares", []))
     return annual_eps_rows(entries)
 
 
@@ -88,43 +92,8 @@ def annual_eps_rows(entries):
     return data.sort_values(["end", "filed"]).drop_duplicates("end", keep="last").tail(5)
 
 
-def calculate_earnings_yield(earnings, history, currency):
-    result = {"average_eps": None, "price": None, "price_date": None, "fiscal_years": len(earnings),
-              "status": "Fewer than five consecutive annual EPS values", "normalized_earnings_yield": None}
-    if currency != "USD":
-        result["status"] = "USD EPS and USD share price required"
-        return result
-    if len(earnings) != 5 or not earnings.end.diff().dropna().dt.days.between(350, 380).all():
-        return result
-    if not {"Close", "Stock Splits"}.issubset(history):
-        result["status"] = "Closing price or split history unavailable"
-        return result
-    history = history.copy()
-    history.index = pd.DatetimeIndex(history.index).tz_localize(None)
-    prices = history["Close"].dropna().sort_index()
-    if prices.empty or not np.isfinite(prices.iloc[-1]) or prices.iloc[-1] <= 0:
-        result["status"] = "Closing price unavailable"
-        return result
-    price_date = prices.index[-1]
-    if earnings.filed.max().normalize() > price_date.normalize() or history.index.min() > earnings.filed.min():
-        result["status"] = "Price history does not cover the required filings and split dates"
-        return result
-    splits = history["Stock Splits"]
-    eps = [
-        item.val / splits.loc[(splits.index > item.filed) & (splits.index <= price_date) & splits.gt(0)].prod()
-        for item in earnings.itertuples()
-    ]
-    average = float(np.mean(eps))
-    if not np.isfinite(average):
-        result["status"] = "Invalid diluted EPS"
-        return result
-    result.update(average_eps=average, price=float(prices.iloc[-1]), price_date=price_date.date().isoformat(),
-                  status="Available", normalized_earnings_yield=average / prices.iloc[-1])
-    return result
-
-
-def calculate_three_year_yield(earnings, history, quote_currency, latest_expected=None, cutoff=None):
-    """Compare three annual diluted EPS observations with a completed close."""
+def calculate_earnings_yield(earnings, history, quote_currency, latest_expected=None, cutoff=None, *, years=5):
+    """Compare consecutive annual diluted EPS with a currency-matched share price."""
     fields = ["end", "filed", "val", "currency", "source"]
     earnings = earnings.reindex(columns=fields).copy()
     for field in ("end", "filed"):
@@ -132,7 +101,7 @@ def calculate_three_year_yield(earnings, history, quote_currency, latest_expecte
     earnings["val"] = pd.to_numeric(earnings["val"], errors="coerce")
     earnings = (earnings.loc[np.isfinite(earnings["val"])]
                 .dropna(subset=["end", "currency", "source"])
-                .sort_values(["end", "filed"]).drop_duplicates("end", keep="last").tail(3))
+                .sort_values(["end", "filed"]).drop_duplicates("end", keep="last").tail(years))
     result = dict.fromkeys(THREE_YEAR_FIELDS)
     result["fiscal_years"] = len(earnings)
     if not earnings.empty:
@@ -151,8 +120,8 @@ def calculate_three_year_yield(earnings, history, quote_currency, latest_expecte
         if not prices.empty:
             price_date = prices.index[-1]
             result.update(price=float(prices.iloc[-1]), price_date=price_date.date().isoformat(), currency=quote_currency)
-    result["status"] = "Fewer than three consecutive annual diluted EPS values"
-    if len(earnings) != 3 or not earnings.end.diff().dropna().dt.days.between(350, 380).all():
+    result["status"] = f"Fewer than {years} consecutive annual diluted EPS values"
+    if len(earnings) != years or not earnings.end.diff().dropna().dt.days.between(350, 380).all():
         return result
     # The universe stores month-end dates for some last-weekday fiscal years.
     if pd.notna(latest_expected) and earnings.end.iloc[-1] < pd.Timestamp(latest_expected) - pd.Timedelta(days=7):
@@ -193,19 +162,36 @@ def calculate_three_year_yield(earnings, history, quote_currency, latest_expecte
     return result
 
 
-def quote_earnings_yield(ticker, cik, currency):
-    if not cik or currency != "USD":
-        return {"status": "Comparable SEC EPS and USD share price unavailable", "fiscal_years": 0}
+def calculate_three_year_yield(earnings, history, quote_currency, latest_expected=None, cutoff=None):
+    return calculate_earnings_yield(earnings, history, quote_currency, latest_expected, cutoff, years=3)
+
+
+def quote_earnings_yield(ticker, cik, currency, latest_expected=None):
+    annual, _ = load_reported_eps()
+    earnings = annual.loc[annual["ticker"].eq(ticker)].rename(columns={"fiscal_end": "end", "eps": "val"})
+    if cik and currency:
+        try:
+            filings = sec_annual_eps(cik, currency)
+            if not filings.empty:
+                filings = filings.assign(currency=currency, source="SEC annual filing")
+                earnings = pd.concat([earnings, filings], ignore_index=True)
+        except (requests.RequestException, ValueError, KeyError):
+            pass
+    earnings["end"] = pd.to_datetime(earnings["end"], errors="coerce")
+    if earnings["end"].nunique() < 5:
+        return calculate_earnings_yield(earnings, pd.DataFrame(), None, latest_expected)
     try:
-        earnings = sec_annual_eps(cik)
-        history = yf.Ticker(ticker).history(period="10y", auto_adjust=False, actions=True, timeout=10) if len(earnings) >= 5 else pd.DataFrame()
-        if not history.empty:
-            now = pd.Timestamp.now(tz="America/New_York")
-            close_date = now.date() if now.hour >= 16 else (now - pd.Timedelta(days=1)).date()
-            history = history.loc[history.index.date <= close_date]
-        return calculate_earnings_yield(earnings, history, currency)
+        quote = yf.Ticker(ticker)
+        history = quote.history(period="10y", auto_adjust=False, actions=True, timeout=10)
+        price_currency = quote.history_metadata.get("currency") if not history.empty else None
+        now = pd.Timestamp.now(tz="America/New_York")
+        # Yahoo's daily bar includes the latest regular-session price.
+        return calculate_earnings_yield(earnings, history, price_currency, latest_expected, now.date())
     except Exception:
-        return {"status": "EPS or price provider unavailable", "fiscal_years": 0}
+        result = calculate_earnings_yield(earnings, pd.DataFrame(), None, latest_expected)
+        if result["fiscal_years"] >= 5:
+            result["status"] = "Current share price or split history unavailable"
+        return result
 
 
 def price_signals(tickers):
