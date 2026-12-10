@@ -1,0 +1,13 @@
+[server]
+fileWatcherType = "none"
+
+[logger]
+level = "info"
+
+[theme]
+base = "light"
+primaryColor = "#a9472b"
+backgroundColor = "#f8f7f4"
+secondaryBackgroundColor = "#efede8"
+textColor = "#292622"
+font = "sans serif"
