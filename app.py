@@ -1,40 +1,156 @@
 from pathlib import Path
+from zipfile import ZipFile
+from html import escape
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+import json
 import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
+from course_signals import SIGNALS, calculate_signals, rank_signals, signal_inputs
+from advanced_research import (
+    EXTRA_METRICS, PRESETS, insider_purchase_yield, load_earnings_snapshot, load_reported_eps, price_signals,
+    quote_earnings_yield,
+)
 
-st.set_page_config(page_title="ACCT 3343 Financial Screen", page_icon="◈", layout="wide")
+st.set_page_config(
+    page_title="Alsaidan Research", page_icon="◈", layout="wide", initial_sidebar_state="collapsed",
+)
 
 ROOT = Path(__file__).resolve().parent
-DATA_PATH = ROOT / "universe.csv"
-PERIOD_DATES_PATH = ROOT / "period_dates.csv"
+@st.cache_resource
+def prepare_public_data(bundle):
+    names = (
+        "US Expansion/universe.csv", "US Expansion/period_dates.csv",
+        "issuer_countries.csv", "sec_issuer_ids.json", "annual_eps_history.csv",
+        "trailing_eps_snapshot.csv", "earnings_yield_snapshot.csv",
+    )
+    with ZipFile(bundle) as archive:
+        for name in names:
+            path = ROOT / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            with path.with_suffix(path.suffix + ".tmp").open("wb") as target:
+                target.write(archive.read(name))
+            path.with_suffix(path.suffix + ".tmp").replace(path)
+
+
+prepare_public_data(ROOT / "research_data.zip")
+DATA_ROOT = next(
+    (folder for folder in [ROOT / "US Expansion", ROOT / "TSX Expansion"]
+     if all((folder / name).is_file() for name in ("universe.csv", "period_dates.csv"))),
+    ROOT,
+)
+DATA_PATH = DATA_ROOT / "universe.csv"
+PERIOD_DATES_PATH = DATA_ROOT / "period_dates.csv"
 
 st.markdown("""
 <style>
-:root { color-scheme: dark; }
-.stApp { background: #0d1117; color: #e6edf3; }
-[data-testid="stSidebar"] { background: #111821; border-right: 1px solid #263241; }
-[data-testid="stMetric"] { background: #151e29; border: 1px solid #2a394a; padding: 14px 16px; border-radius: 12px; }
-.card { background: #151e29; border: 1px solid #2a394a; border-radius: 12px; padding: 18px 20px; margin: 8px 0 16px; }
-.buy-card { border-left: 5px solid #36c77b; }
-.sell-card { border-left: 5px solid #f06464; }
-.buy-title { color: #4bd18c !important; }
-.sell-title { color: #ff7373 !important; }
-.small-note { color: #c0ccd8; font-size: .9rem; }
-label, [data-testid="stWidgetLabel"] p { color: #d1dbe5 !important; }
-[data-testid="stCaptionContainer"] p { color: #bac7d4 !important; }
-[data-testid="stMetricLabel"] { color: #c2cfdb !important; }
-[data-testid="stMetricValue"] { color: #f0f4f8 !important; }
-h1, h2, h3 { color: #e8eef5; }
-[data-testid="stTabs"] button[role="tab"] { color: #d0dbe5; }
-[data-testid="stTabs"] button[role="tab"]:nth-of-type(1) { color: #4bd18c; }
-[data-testid="stTabs"] button[role="tab"]:nth-of-type(2) { color: #ff7373; }
-[data-testid="stTabs"] button[role="tab"][aria-selected="true"] { border-bottom-color: #6ea6d9; }
-[data-testid="stDataFrame"], [data-testid="stTable"] { border: 1px solid #2a394a; border-radius: 10px; }
-[data-testid="stExpander"] { background: #121a23; border: 1px solid #2a394a; border-radius: 10px; }
+:root {
+    color-scheme: light;
+    --northline-bg: #f8f7f4;
+    --northline-surface: #fffefa;
+    --northline-ink: #292622;
+    --northline-muted: #615b52;
+    --northline-border: #ded8ce;
+    --northline-accent: #a9472b;
+    --northline-buy: #17603e;
+    --northline-sell: #a52d35;
+}
+.stApp { background: var(--northline-bg); color: var(--northline-ink); }
+[data-testid="stMainBlockContainer"] { max-width: 97rem; padding-top: 4rem; }
+.research-header {
+    background: #f1ede6;
+    border: 1px solid var(--northline-border);
+    border-top: 3px solid var(--northline-accent);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+}
+.research-header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    margin: 0;
+    padding: 0;
+}
+.research-header p { margin: .5rem 0 0; color: var(--northline-muted); }
+.overview-intro {
+    background: #f7e9df;
+    border: 1px solid #ead2c3;
+    border-radius: 16px;
+    margin: 16px 0 12px;
+    padding: clamp(16px, 2.5vw, 28px);
+}
+.overview-intro h2 {
+    color: #43281d;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.75rem);
+    font-weight: 500;
+    margin: 0;
+    padding: 0;
+}
+.overview-intro p { color: #654638; margin: .65rem 0 0; max-width: 44rem; }
+.market-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 20px;
+    background: var(--northline-surface);
+    border: 1px solid var(--northline-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+}
+.market-strip-item { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.market-strip-item span { color: var(--northline-muted); }
+.market-strip-item .market-up { color: var(--northline-buy); }
+.market-strip-item .market-down { color: var(--northline-sell); }
+.market-strip-item time { color: var(--northline-muted); font-size: .8rem; }
+.calculation-card {
+    background: #f7e9df;
+    border: 1px solid #ead2c3;
+    border-left: 4px solid var(--northline-accent);
+    border-radius: 10px;
+    padding: 16px 20px;
+}
+.calculation-card strong { display: block; color: var(--northline-accent); font-size: 1.65rem; }
+.calculation-card p { margin: 4px 0 0; }
+.calculation-card .calculation-inputs { color: #49423b; font-variant-numeric: tabular-nums; }
+.method-step {
+    background: var(--northline-surface);
+    border: 1px solid var(--northline-border);
+    border-top: 3px solid var(--northline-accent);
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 132px;
+}
+.method-step h3 { margin: 0; padding: 0; font-size: 1rem; }
+.method-step p { margin: 8px 0 0; color: #49423b; }
+@media (max-width: 640px) { .market-strip { grid-template-columns: 1fr; } }
+[data-testid="stSidebar"] { background: #efede8; border-right: 1px solid var(--northline-border); }
+[data-testid="stMetric"], .card {
+    background: var(--northline-surface);
+    border: 1px solid var(--northline-border);
+    border-radius: 12px;
+}
+[data-testid="stMetric"] { padding: 14px 16px; }
+.card { padding: 18px 20px; margin: 8px 0 16px; }
+.buy-card { border-left: 4px solid var(--northline-buy); }
+.sell-card { border-left: 4px solid var(--northline-sell); }
+.buy-title { color: var(--northline-buy) !important; }
+.sell-title { color: var(--northline-sell) !important; }
+.small-note { color: var(--northline-muted); }
+[data-testid="stCaptionContainer"] { opacity: 1; }
+[data-testid="stCaptionContainer"] p { color: #49423b; }
+.small-note { font-size: .9rem; }
+.market-data-timestamp { color: #49423b; font-size: .875rem; font-weight: 500; }
+[data-testid="stTabs"] button[role="tab"][aria-selected="true"] { color: var(--northline-accent); }
+[data-testid="stDataFrame"], [data-testid="stTable"], [data-testid="stExpander"] {
+    border: 1px solid var(--northline-border);
+    border-radius: 10px;
+}
+[data-testid="stExpander"] { background: var(--northline-surface); }
 </style>
 """, unsafe_allow_html=True)
 
@@ -74,6 +190,7 @@ def load_data(path, period_dates_file_stamp=None):
             d.loc[valid, "SELL_score"] = risk.mean(axis=1)
     return d
 
+
 if not DATA_PATH.exists():
     st.error("universe.csv is missing. Put it in the same folder as app.py.")
     st.stop()
@@ -98,18 +215,237 @@ EXCLUSION_REASONS = {
 EXCLUDED_PRESENT = sorted(set(df["ticker"]) & set(EXCLUSION_REASONS))
 FINANCIAL_EXCLUDED_PRESENT = [t for t in EXCLUDED_PRESENT if t != "WDC"]
 df = df[~df["ticker"].isin(EXCLUSION_REASONS)].copy()
+earnings_snapshot = load_earnings_snapshot()
+annual_eps_history, trailing_eps_snapshot = load_reported_eps()
+latest_reported_eps = annual_eps_history.sort_values("fiscal_end").drop_duplicates("ticker", keep="last").set_index("ticker")
+reported_eps_counts = annual_eps_history.groupby("ticker")["fiscal_end"].nunique()
+sec_map_path = ROOT / "sec_issuer_ids.json"
+sec_ids = json.loads(sec_map_path.read_text()) if sec_map_path.is_file() else {}
+earnings_overrides = st.session_state.get("earnings_overrides", {})
+if earnings_overrides:
+    updated = pd.DataFrame.from_dict(earnings_overrides, orient="index")
+    earnings_snapshot = pd.concat([earnings_snapshot.loc[~earnings_snapshot.index.isin(updated.index)], updated])
+for column, field in [("five_year_average_eps", "average_eps"), ("earnings_yield_close", "price")]:
+    df[column] = df["ticker"].map(earnings_snapshot[field])
 recommendation_universe = df
+universe_signals = calculate_signals(recommendation_universe)
+sector_yields = universe_signals["normalized_earnings_yield"].groupby(recommendation_universe["sector"])
+sector_ney_medians = sector_yields.median().where(sector_yields.count().ge(5))
 
-captured = pd.to_datetime(recommendation_universe.get("captured_at_utc"), errors="coerce", utc=True).dropna()
+captured = pd.to_datetime(
+    recommendation_universe["captured_at_utc"], format="ISO8601", errors="coerce", utc=True,
+).dropna()
 as_of = captured.max().strftime("%b %d, %Y %H:%M UTC") if not captured.empty else "Not recorded"
+capture_label = "Latest universe capture" if DATA_ROOT != ROOT else "Universe capture"
 
-st.title("Financial Analysis Screen")
-st.caption("ACCT 3343 · Course-based BUY and SELL screens")
 st.markdown(
-    f"<div class='small-note'>Universe capture: {as_of} · Yahoo Finance annual statements · "
-    f"{SOURCE_UNIVERSE_COUNT:,} source listings; {len(df):,} retained after exclusions</div>",
+    "<header class='research-header'><h1>Alsaidan Research</h1>"
+    "<p>Equity screening and company research</p>"
+    f"<p>Yahoo Finance fundamentals · {capture_label} {escape(as_of)} · {len(df):,} of "
+    f"{SOURCE_UNIVERSE_COUNT:,} listings retained</p></header>",
     unsafe_allow_html=True,
 )
+
+overview_tab, screener_tab, company_tab, research_tab, market_tab, sources_tab = st.tabs(
+    ["Overview", "Screener", "Company Analysis", "Research Workspace", "Market Update", "Methodology"],
+    key="main_view", on_change="rerun",
+)
+
+company_names = recommendation_universe.set_index("ticker")["company_name"].fillna("").to_dict()
+
+RATIO_CONTEXT = {
+    "gpa": "Higher indicates more gross profit per dollar of assets.",
+    "sta": "Lower indicates earnings are backed more closely by operating cash flow.",
+    "roa": "Higher indicates more net income per dollar of beginning assets.",
+    "cfo": "Higher indicates more operating cash generated per dollar of beginning assets.",
+    "margin": "Shows gross profit retained per dollar of sales. Compare within the same industry.",
+    "liabilities": "Shows how much of the asset base is financed by liabilities. A higher ratio can mean less room to absorb losses.",
+    "asset_growth": "Shows how fast the balance sheet expanded or shrank. Interpret alongside profitability.",
+}
+RATIO_DETAILS = {
+    key: (signal.label, signal.formula + ". " + RATIO_CONTEXT.get(key, ""), signal.higher_is_better)
+    for key, signal in SIGNALS.items()
+}
+RATIO_DETAILS.update(EXTRA_METRICS)
+RATIO_DETAILS.update({
+    "F_SCORE": ("Piotroski F-score", "Sum of nine binary financial-strength checks. Higher scores indicate more checks passed.", True),
+    "SNOA": ("Scaled net operating assets", "(Operating assets − operating liabilities) ÷ assets. Higher means more capital is tied up in net operating assets.", False),
+    "Altman_Z": ("Altman Z", "Weighted combination of five profitability, liquidity, solvency and turnover inputs. Higher indicates lower modeled distress risk.", True),
+})
+
+
+def ratio_help(key, median=None):
+    label, description, _ = RATIO_DETAILS[key]
+    if median is not None and pd.notna(median):
+        benchmark = f"{median:.2f}" if key in {"F_SCORE", "Altman_Z"} else f"{median:.2%}"
+        return f"{label}. {description} Sector median: {benchmark}."
+    return f"{label}. {description}"
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_company_ney(ticker, currency):
+    return quote_earnings_yield(ticker, sec_ids.get(ticker), currency)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_price_signals(tickers):
+    return price_signals(tickers)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def fetch_insider_purchases(ticker, market_cap):
+    return insider_purchase_yield(ticker, market_cap)
+
+
+def open_company_lookup():
+    ticker = st.session_state.get("overview_company_lookup")
+    if ticker:
+        open_company(ticker)
+        st.session_state["overview_company_lookup"] = None
+
+
+def open_company(ticker):
+    st.session_state["lookup_ticker"] = ticker
+    st.session_state["company_analysis_ticker"] = ticker
+    st.session_state["main_view"] = "Company Analysis"
+
+
+def refresh_ney(tickers):
+    listings = recommendation_universe.set_index("ticker")
+    overrides = st.session_state.setdefault("earnings_overrides", {})
+    for ticker in tickers:
+        result = fetch_company_ney(ticker, listings.at[ticker, "currency"])
+        known = ticker in earnings_snapshot.index and earnings_snapshot.at[ticker, "status"] == "Available"
+        if result["status"] == "Available" or not known:
+            overrides[ticker] = result
+        else:
+            st.session_state["ney_refresh_notice"] = "Some live data was unavailable. The last verified values remain visible."
+    st.rerun()
+
+
+def company_option(ticker):
+    return f"{ticker} · {company_names[ticker]}"
+
+
+def render_watchlist(key):
+    st.caption("Saved for this browser session.")
+    saved = [ticker for ticker in st.session_state.get("public_watchlist", []) if ticker in company_names]
+    available = sorted(set(company_names) - set(saved))
+    add_col, save_col = st.columns([4, 1], vertical_alignment="bottom")
+    new_ticker = add_col.selectbox(
+        "Add to watchlist", available, index=None, format_func=company_option, key=f"{key}_add",
+    )
+    if save_col.button("Save", disabled=new_ticker is None, key=f"{key}_save", width="stretch"):
+        st.session_state["public_watchlist"] = sorted({*saved, new_ticker})
+        st.rerun()
+    if saved:
+        pick_col, open_col, remove_col = st.columns([4, 1, 1], vertical_alignment="bottom")
+        ticker = pick_col.selectbox("Saved companies", saved, format_func=company_option, key=f"{key}_pick")
+        open_col.button("Open", key=f"{key}_open", on_click=open_company, args=(ticker,), width="stretch")
+        if remove_col.button("Remove", key=f"{key}_remove", width="stretch"):
+            st.session_state["public_watchlist"] = [item for item in saved if item != ticker]
+            st.rerun()
+
+
+def render_comparison(key):
+    st.subheader("Compare companies")
+    tickers = st.multiselect(
+        "Choose two or three companies", sorted(company_names), max_selections=3,
+        key=f"{key}_tickers", format_func=company_option,
+    )
+    if len(tickers) < 2:
+        return
+    selected = recommendation_universe.set_index("ticker").loc[tickers]
+    signals = universe_signals.loc[recommendation_universe.index[recommendation_universe["ticker"].isin(tickers)]].copy()
+    signals.index = recommendation_universe.loc[signals.index, "ticker"]
+    metrics = signals.reindex(tickers).assign(
+        book_to_market=selected["Book_to_Market"], F_SCORE=selected["F_SCORE"],
+        SNOA=selected["SNOA"], Altman_Z=selected["Altman_Z"],
+    )
+    display = {}
+    shades = {}
+    for metric, (label, _, direction) in RATIO_DETAILS.items():
+        if metric not in metrics:
+            continue
+        values = metrics[metric]
+        row = {}
+        style = {}
+        comparable = values.dropna()
+        winner = None
+        if direction is not None and len(comparable) >= 2 and comparable.nunique() > 1:
+            winner = comparable.max() if direction else comparable.min()
+        for ticker, number in values.items():
+            row[ticker] = (
+                "—" if pd.isna(number) else f"{number:.0f}/9" if metric == "F_SCORE"
+                else f"{number:.2f}" if metric == "Altman_Z" else f"{number:.2%}"
+            )
+            style[ticker] = "background-color: #e0f0e6; color: #17603e; font-weight: 700;" if winner is not None and number == winner else ""
+        display[label] = row
+        shades[label] = style
+    eps = selected["five_year_average_eps"]
+    display["Five-year average diluted EPS (USD)"] = {
+        ticker: f"${value:,.2f}" if pd.notna(value) else "—" for ticker, value in eps.items()
+    }
+    display["Latest reported annual diluted EPS"] = {
+        ticker: f"{latest_reported_eps.at[ticker, 'eps']:,.2f} {latest_reported_eps.at[ticker, 'currency']}"
+        if ticker in latest_reported_eps.index else "—"
+        for ticker in tickers
+    }
+    display["Reported trailing EPS (TTM)"] = {
+        ticker: f"{trailing_eps_snapshot.at[ticker, 'trailing_eps']:,.2f} {trailing_eps_snapshot.at[ticker, 'currency']}"
+        if ticker in trailing_eps_snapshot.index else "—"
+        for ticker in tickers
+    }
+    table = pd.DataFrame.from_dict(display, orient="index")
+    style_grid = pd.DataFrame.from_dict(shades, orient="index").reindex(index=table.index, columns=table.columns).fillna("")
+    st.caption("Green marks the stronger available reading when the ratio has a ranking direction.")
+    st.dataframe(table.style.apply(lambda _: style_grid, axis=None), width="stretch")
+    explained = st.selectbox("Explain a comparison ratio", [key for key in RATIO_DETAILS if key in metrics],
+                             format_func=lambda metric: RATIO_DETAILS[metric][0], key=f"{key}_explain")
+    st.caption(ratio_help(explained))
+    unavailable = [ticker for ticker in tickers if pd.isna(metrics.at[ticker, "normalized_earnings_yield"])]
+    if unavailable:
+        st.caption(
+            "Five-year NEY coverage · " + " · ".join(
+                f"{ticker}: {earnings_snapshot.at[ticker, 'status'] if ticker in earnings_snapshot.index else 'Unchecked'}"
+                for ticker in unavailable
+            )
+        )
+    if st.button("Refresh five-year EPS for selected stocks", key=f"{key}_ney"):
+        with st.spinner("Checking annual filings and closing prices…"):
+            refresh_ney(tickers)
+    st.download_button("Download comparison CSV", table.to_csv(index_label="Metric"),
+                       "alsaidan-comparison.csv", "text/csv", key=f"{key}_csv")
+
+
+MARKET_INDEXES = {"^GSPC": "S&P 500", "^IXIC": "Nasdaq Composite", "^GSPTSE": "TSX Composite"}
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def market_index_closes():
+    import yfinance as yf
+
+    now = datetime.now(ZoneInfo("America/New_York"))
+    cutoff = now.date() if now.hour >= 16 else now.date() - timedelta(days=1)
+    try:
+        history = yf.download(
+            list(MARKET_INDEXES), period="1mo", interval="1d", auto_adjust=False,
+            progress=False, timeout=8,
+        )
+    except Exception:
+        return {}
+    if history.empty or "Close" not in history:
+        return {}
+    closes = history["Close"].sort_index()
+    closes = closes.loc[closes.index.date <= cutoff]
+    moves = {}
+    for ticker in MARKET_INDEXES:
+        if ticker not in closes:
+            continue
+        prices = closes[ticker].dropna()
+        if len(prices) >= 2 and prices.iloc[-2] > 0 and np.isfinite(prices.iloc[-2:]).all():
+            moves[ticker] = (float(prices.iloc[-1] / prices.iloc[-2] - 1), prices.index[-1].date())
+    return moves
 
 SECTOR_ETFS = {
     "Materials": "XLB", "Communication Services": "XLC", "Energy": "XLE",
@@ -117,6 +453,66 @@ SECTOR_ETFS = {
     "Consumer Staples": "XLP", "Real Estate": "XLRE", "Utilities": "XLU",
     "Health Care": "XLV", "Consumer Discretionary": "XLY",
 }
+
+SECTOR_ETF_LABELS = {
+    "Basic Materials": "Materials",
+    "Technology": "Information Technology",
+    "Consumer Defensive": "Consumer Staples",
+    "Healthcare": "Health Care",
+    "Consumer Cyclical": "Consumer Discretionary",
+    "Financial Services": "Financials",
+}
+VANGUARD_SECTOR_ETFS = {
+    "Materials": "VAW", "Communication Services": "VOX", "Energy": "VDE",
+    "Financials": "VFH", "Industrials": "VIS", "Information Technology": "VGT",
+    "Consumer Staples": "VDC", "Real Estate": "VNQ", "Utilities": "VPU",
+    "Health Care": "VHT", "Consumer Discretionary": "VCR",
+}
+
+
+def sector_fund_name(sector, ticker):
+    if ticker == SECTOR_ETFS.get(sector):
+        label = {
+            "Information Technology": "Technology", "Industrials": "Industrial", "Financials": "Financial",
+        }.get(sector, sector)
+        return f"{label} Select Sector SPDR ETF"
+    return f"Vanguard {sector} ETF"
+
+
+def open_sector(sector):
+    st.session_state["sector_screen"] = sector
+    st.session_state["screener_view"] = "Sector Screen"
+    st.session_state["main_view"] = "Screener"
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def sector_etf_closes(tickers, period):
+    import yfinance as yf
+
+    now = datetime.now(ZoneInfo("America/New_York"))
+    cutoff = now.date() if now.hour >= 16 else now.date() - timedelta(days=1)
+    try:
+        history = yf.download(
+            list(tickers), period=period, interval="1d", auto_adjust=True, progress=False, timeout=8,
+        )
+    except Exception:
+        return pd.DataFrame()
+    if history.empty or "Close" not in history:
+        return pd.DataFrame()
+    prices = history["Close"].sort_index()
+    if isinstance(prices, pd.Series):
+        prices = prices.to_frame(tickers[0])
+    prices = prices.loc[prices.index.date <= cutoff]
+    return prices.where(prices.gt(0) & np.isfinite(prices))
+
+
+def latest_etf_move(closes, ticker):
+    if ticker in closes:
+        prices = closes[ticker].dropna()
+        if len(prices) >= 2:
+            return prices.iloc[-1] / prices.iloc[-2] - 1, prices.index[-1]
+    return None
+
 
 def _yahoo_article(raw):
     """Normalize the Yahoo Search article formats returned by yfinance."""
@@ -220,56 +616,205 @@ def fetch_market_update():
         "news": articles[:2], "leader": leader, "sector_news": sector_articles[:2],
     }
 
-st.subheader("Market snapshot · Live Yahoo Finance update")
-try:
-    market_update = fetch_market_update()
-    st.session_state["last_market_update"] = market_update
-    update_is_fresh = True
-except Exception:
-    market_update = st.session_state.get("last_market_update")
-    update_is_fresh = False
-
-if not market_update:
-    st.info("Live market data from Yahoo Finance is temporarily unavailable. Refresh the page to try again.")
-else:
-    news_col, leader_col = st.columns(2)
-    with news_col:
-        st.markdown("#### Latest Yahoo Finance market coverage")
-        if market_update["news"]:
-            for article in market_update["news"]:
-                st.markdown(f"**{article['title']}**")
-                st.caption(" · ".join(x for x in [article["publisher"], article["published"]] if x))
-                if article["url"].startswith("https://"):
-                    st.caption(f"[Read market coverage]({article['url']})")
-        else:
-            st.write("Yahoo Finance returned no current market headlines.")
-    with leader_col:
-        st.markdown("#### Leading S&P 500 sector · year to date")
-        leader = market_update["leader"]
-        if leader:
-            st.markdown(f"**{leader['sector']}** · {leader['return_pct']:+.2f}% through {leader['last_close']} (ETF: {leader['ticker']})")
-            st.caption("Sector leadership is measured by the year-to-date adjusted-price return of S&P 500 sector ETFs. Related headlines provide context; they do not prove what caused the return.")
-            if market_update["sector_news"]:
-                for article in market_update["sector_news"]:
-                    st.markdown(f"**Related coverage:** {article['title']}")
-                    if article["url"].startswith("https://"):
-                        st.caption(f"[Read sector coverage]({article['url']})")
-            else:
-                st.write("No matching Yahoo Finance sector headline was returned, so no cause is inferred.")
-        else:
-            st.write("Sector performance is temporarily unavailable from Yahoo Finance.")
-    if update_is_fresh:
-        st.caption(f"Market data fetched {market_update['fetched_at']} · cached for up to 15 minutes")
-    else:
-        st.warning(f"Yahoo Finance could not refresh. Showing this session’s last successful update from {market_update['fetched_at']}.")
-
 # Sidebar controls rerun the app automatically whenever a value changes.
 st.sidebar.header("Screen filters")
 sectors = sorted(recommendation_universe["sector"].dropna().astype(str).unique().tolist())
 size_options = ["All sizes", "Large cap (≥ $10B)", "Mid cap ($2B–$10B)", "Small cap (< $2B)"]
+exchange_codes = recommendation_universe["exchange_code"].fillna("")
+nasdaq_listed = exchange_codes.isin(["NMS", "NGM", "NCM"])
+market = exchange_codes.map({
+    "TOR": "Canada", "NYQ": "US", "NMS": "US", "NGM": "US", "NCM": "US",
+    "ASE": "US", "PCX": "US", "BTS": "US", "BZX": "US",
+}).fillna("Other")
+market_options = sorted(market.unique())
+sector_counts = recommendation_universe["sector"].value_counts()
+country_path = ROOT / "issuer_countries.csv"
+issuer_countries = (
+    pd.read_csv(country_path).set_index("ticker")["country"].to_dict() if country_path.is_file() else {}
+)
+
+with overview_tab:
+    st.markdown(
+        '<section class="overview-intro"><h2>Find stocks worth a closer look</h2>'
+        '<p>Look up a company or explore a sector to get started.</p></section>',
+        unsafe_allow_html=True,
+    )
+    st.selectbox(
+        "Look up a company", sorted(company_names), index=None,
+        placeholder="Search by ticker or company name",
+        format_func=lambda ticker: f"{ticker} · {company_names[ticker]}",
+        key="overview_company_lookup", on_change=open_company_lookup,
+    )
+    with st.expander("Watchlist"):
+        render_watchlist("home_watchlist")
+    with st.spinner("Loading index closes…", show_time=False):
+        market_moves = market_index_closes() if overview_tab.open else {}
+    index_items = []
+    for ticker, label in MARKET_INDEXES.items():
+        change_text = "Unavailable"
+        close_date = ""
+        color_class = ""
+        if ticker in market_moves:
+            change, date = market_moves[ticker]
+            change_text = f"{change:+.2%}"
+            close_date = f'<time datetime="{date.isoformat()}">Close {date:%b %d}</time>'
+            color_class = "market-up" if change >= 0 else "market-down"
+        index_items.append(
+            f'<div class="market-strip-item"><strong>{escape(label)}</strong>'
+            f'<span class="{color_class}">{change_text}</span>{close_date}</div>'
+        )
+    st.markdown(
+        '<div class="market-strip" aria-label="Index moves at the latest close">'
+        + "".join(index_items) + "</div>",
+        unsafe_allow_html=True,
+    )
+    st.subheader("Explore a sector")
+    featured_sectors = sector_counts.head(7)
+    primary_etfs = {
+        sector: SECTOR_ETFS.get(SECTOR_ETF_LABELS.get(sector, sector)) for sector in featured_sectors.index
+    }
+    sector_closes = sector_etf_closes(
+        tuple(ticker for ticker in primary_etfs.values() if ticker), "5d",
+    ) if overview_tab.open else pd.DataFrame()
+    moves = {sector: latest_etf_move(sector_closes, ticker) for sector, ticker in primary_etfs.items()}
+    close_dates = {move[1].date() for move in moves.values() if move}
+    st.caption(
+        f"U.S. sector ETF moves at the {next(iter(close_dates)):%b %d} close."
+        if len(close_dates) == 1 else "U.S. sector ETF moves at the latest available close."
+    )
+    sector_buttons = st.columns(min(4, max(1, len(featured_sectors))))
+    for index, (sector, count) in enumerate(featured_sectors.items()):
+        ticker = primary_etfs[sector]
+        move = moves[sector]
+        label = sector
+        detail = f"{count:,} companies"
+        if move:
+            change, last_close = move
+            direction = "green" if change >= 0 else "red"
+            label += f" · :{direction}[{change:+.2%}]"
+            detail += f" · {ticker}, {last_close:%b %d} close"
+            if len(close_dates) > 1:
+                label += f" ({last_close:%b %d})"
+        sector_buttons[index % len(sector_buttons)].button(
+            label, key=f"overview_sector_{sector}", help=detail,
+            on_click=open_sector, args=(sector,), width="stretch",
+        )
+
+    with st.expander("Universe breakdown"):
+        eligible_count, sectors_count, yield_count = st.columns(3)
+        eligible_count.metric("Companies in the universe", f"{len(df):,}")
+        sectors_count.metric("Sectors represented", f"{len(sectors):,}")
+        yield_count.metric("With normalized earnings yield", f"{universe_signals['normalized_earnings_yield'].notna().sum():,}")
+        breakdown = st.radio("Break down by", ["Exchange", "Sector"], horizontal=True)
+        exchange_names = exchange_codes.map({
+            "TOR": "TSX", "NYQ": "NYSE", "NMS": "Nasdaq", "NGM": "Nasdaq", "NCM": "Nasdaq",
+        }).fillna("Other")
+        categories = exchange_names if breakdown == "Exchange" else df["sector"].fillna("Unclassified")
+        composition = categories.value_counts().rename_axis(breakdown).reset_index(name="Companies")
+        overview_chart = px.bar(
+            composition, x="Companies", y=breakdown, orientation="h", text="Companies",
+            color_discrete_sequence=["#a9472b"],
+        )
+        overview_chart.update_traces(texttemplate="%{x:,}", textposition="outside", cliponaxis=False)
+        overview_chart.update_yaxes(autorange="reversed", title=None)
+        overview_chart.update_xaxes(
+            gridcolor="#e4dfd6", range=[0, max(1, composition["Companies"].max() * 1.2)],
+        )
+        overview_chart.update_layout(
+            height=180 + 26 * len(composition), margin=dict(l=12, r=24, t=12, b=32),
+            paper_bgcolor="#f8f7f4", plot_bgcolor="#fffefa", font_color="#292622",
+        )
+        st.plotly_chart(overview_chart, width="stretch", config={"displayModeBar": False})
+
+if market_tab.open:
+    with market_tab:
+        st.subheader("Sector leaders and laggards")
+        periods = {"One month": "1mo", "Three months": "3mo"}
+        market_period = st.radio("Lookback", list(periods), index=1, horizontal=True)
+        market_closes = sector_etf_closes(tuple(SECTOR_ETFS.values()), periods[market_period])
+        sector_history = market_closes.dropna(axis=1, thresh=2).dropna()
+        if len(sector_history) >= 2 and len(sector_history.columns):
+            returns = sector_history.iloc[-1].div(sector_history.iloc[0]).sub(1).sort_values(ascending=False)
+            names = {ticker: sector for sector, ticker in SECTOR_ETFS.items()}
+            labels = [f"{names[ticker]} · {ticker}" for ticker in returns.index]
+            chart = go.Figure(go.Bar(
+                x=returns.to_list(), y=labels, orientation="h",
+                marker_color=["#17603e" if value > 0 else "#a52d35" if value < 0 else "#8b8176" for value in returns],
+                text=[f"{value:+.1%}" for value in returns], textposition="outside",
+                textfont=dict(color="#292622", size=14), cliponaxis=False,
+                hovertemplate="%{y}<br>%{x:+.2%}<extra></extra>",
+            ))
+            extent = max(0.02, float(returns.abs().max()))
+            chart.update_xaxes(
+                range=[min(0, returns.min()) - extent * .18, max(0, returns.max()) + extent * .18],
+                title="Adjusted return", tickformat=".0%", gridcolor="#ebe5da",
+                zeroline=True, zerolinecolor="#766c60", zerolinewidth=1.4,
+            )
+            chart.update_yaxes(autorange="reversed", categoryorder="array", categoryarray=labels, automargin=True)
+            chart.update_layout(
+                height=max(280, 45 * len(labels) + 55), bargap=.38,
+                margin=dict(l=12, r=20, t=16, b=45),
+                paper_bgcolor="#fffefa", plot_bgcolor="#fffefa", font_color="#292622",
+            )
+            with st.container(border=True):
+                st.plotly_chart(chart, width="stretch", config={"displayModeBar": False})
+                st.caption(
+                    f"U.S. sector ETF adjusted returns · {sector_history.index[0]:%b %d, %Y} "
+                    f"to {sector_history.index[-1]:%b %d, %Y} · {len(labels)} sectors"
+                )
+        else:
+            st.info("Sector ETF history is temporarily unavailable.")
+        st.subheader("Market headlines and year-to-date context")
+        try:
+            market_update = fetch_market_update()
+            st.session_state["last_market_update"] = market_update
+            update_is_fresh = True
+        except Exception:
+            market_update = st.session_state.get("last_market_update")
+            update_is_fresh = False
+
+        if not market_update:
+            st.info("Live market data from Yahoo Finance is temporarily unavailable. Refresh the page to try again.")
+        else:
+            news_col, leader_col = st.columns(2)
+            with news_col:
+                st.markdown("#### Latest Yahoo Finance market coverage")
+                if market_update["news"]:
+                    for article in market_update["news"]:
+                        st.markdown(f"**{article['title']}**")
+                        st.caption(" · ".join(x for x in [article["publisher"], article["published"]] if x))
+                        if article["url"].startswith("https://"):
+                            st.caption(f"[Read market coverage]({article['url']})")
+                else:
+                    st.write("Yahoo Finance returned no current market headlines.")
+            with leader_col:
+                st.markdown("#### Leading S&P 500 sector · year to date")
+                leader = market_update["leader"]
+                if leader:
+                    st.markdown(f"**{leader['sector']}** · {leader['return_pct']:+.2f}% through {leader['last_close']} (ETF: {leader['ticker']})")
+                    st.caption("Sector leadership is measured by the year-to-date adjusted-price return of S&P 500 sector ETFs. Related headlines provide context; they do not prove what caused the return.")
+                    if market_update["sector_news"]:
+                        for article in market_update["sector_news"]:
+                            st.markdown(f"**Related coverage:** {article['title']}")
+                            if article["url"].startswith("https://"):
+                                st.caption(f"[Read sector coverage]({article['url']})")
+                    else:
+                        st.write("No matching Yahoo Finance sector headline was returned, so no cause is inferred.")
+                else:
+                    st.write("Sector performance is temporarily unavailable from Yahoo Finance.")
+            if update_is_fresh:
+                st.markdown(
+                    f'<p class="market-data-timestamp">Market data fetched {escape(market_update["fetched_at"])}'
+                    ' · cached for up to 15 minutes</p>',
+                    unsafe_allow_html=True,
+                )
+            else:
+                st.warning(f"Yahoo Finance could not refresh. Showing this session’s last successful update from {market_update['fetched_at']}.")
 
 def reset_filters():
     st.session_state["selected_sectors"] = sectors
+    st.session_state["selected_markets"] = market_options
+    st.session_state["listing_group"] = "All listings"
     st.session_state["size_choice"] = size_options[0]
     st.session_state["score_buy"] = 0.70
     st.session_state["min_fscore"] = 6
@@ -283,9 +828,25 @@ def reset_filters():
 
 st.sidebar.button("Reset filters", on_click=reset_filters, use_container_width=True)
 selected_sectors = st.sidebar.multiselect("Sectors", sectors, default=sectors, key="selected_sectors")
+selected_markets = st.sidebar.multiselect(
+    "Listing markets", market_options, default=market_options, key="selected_markets",
+) if len(market_options) > 1 else market_options
 size_choice = st.sidebar.selectbox("Company size", size_options, key="size_choice")
 
-base = recommendation_universe[recommendation_universe["sector"].astype(str).isin(selected_sectors)].copy()
+eligible_listing = market.isin(selected_markets)
+if "sp500_ivv_holding" in recommendation_universe:
+    listing_group = st.sidebar.selectbox(
+        "Exchange or index", ["All listings", "Nasdaq", "S&P 500 (IVV holdings)"],
+        key="listing_group",
+        help="Nasdaq is an exchange. S&P 500 membership is approximated using IVV's published equity holdings.",
+    )
+    if listing_group == "Nasdaq":
+        eligible_listing &= nasdaq_listed
+    elif listing_group == "S&P 500 (IVV holdings)":
+        eligible_listing &= recommendation_universe["sp500_ivv_holding"].eq(True)
+base = recommendation_universe[
+    recommendation_universe["sector"].astype(str).isin(selected_sectors) & eligible_listing
+].copy()
 cap = base["market_cap_usd"]
 if size_choice == "Large cap (≥ $10B)":
     base = base[cap >= 10_000_000_000]
@@ -318,8 +879,8 @@ def value(row, name):
 
 def fmt_input(x):
     if x is None:
-        return "missing"
-    return f"{x:,.3f}" if abs(x) < 1_000 else f"{x:,.0f}"
+        return "—"
+    return f"{x:,.2f}"
 
 def safe_div(a, b):
     return a / b if a is not None and b not in (None, 0) else None
@@ -365,7 +926,7 @@ def f_score_breakdown(row):
         saved = value(row, name)
         check = "Unavailable" if calc is None or saved is None else ("Matches" if calc == saved else "Mismatch")
         rows.append({"Signal":label, "Course check":formula,
-                     "Compared values":"Missing required input" if left is None or right is None else f"{left:.6f} vs {right:.6f}",
+                     "Compared values":"Missing required input" if left is None or right is None else f"{left:,.4f} vs {right:,.4f}",
                      "Recalculated":"Unavailable" if calc is None else str(calc),
                      "Exported flag":"Unavailable" if saved is None else str(int(saved)), "Check":check})
     ta1, ta2 = v("total_assets", 1), v("total_assets", 2)
@@ -432,14 +993,16 @@ partial = int((df.get("data_pull_status", pd.Series(index=df.index, dtype=object
 rankable_buy = int(recommendation_universe[buy_inputs].notna().all(axis=1).sum())
 rankable_sell = int(recommendation_universe[sell_inputs].notna().all(axis=1).sum())
 
-m1, m2, m3, m4 = st.columns(4)
-m1.metric("Companies screened", f"{len(df):,}")
-m2.metric("BUY candidates", f"{len(buy):,}", f"{rankable_buy:,} fully rankable before filters")
-m3.metric("SELL candidates", f"{len(sell):,}", f"{rankable_sell:,} fully rankable before filters")
-m4.metric("Full core statements", f"{int((df.get('data_pull_status', pd.Series(dtype=object)) == 'pulled').sum()):,}/{len(df):,}", f"{partial} partial")
-
-
-top_tab, remaining_tab, company_tab, conclusion_tab, method_tab = st.tabs(["Top 5 candidates", "Remaining candidates", "Company analysis", "Investment conclusions", "Methodology"])
+with screener_tab:
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("Companies in filter", f"{len(base):,}", f"{len(df):,} in screening universe", delta_color="off")
+    m2.metric("BUY candidates", f"{len(buy):,}", f"{rankable_buy:,} fully rankable before filters")
+    m3.metric("SELL candidates", f"{len(sell):,}", f"{rankable_sell:,} fully rankable before filters")
+    m4.metric("Full core statements", f"{int((df.get('data_pull_status', pd.Series(dtype=object)) == 'pulled').sum()):,}/{len(df):,}", f"{partial} partial")
+    strategy_tab, sector_screen_tab, compare_tab, ney_tab, top_tab, remaining_tab, conclusion_tab = st.tabs(
+        ["Strategy Lab", "Sector Screen", "Compare", "Five-year NEY", "Top candidates", "Remaining candidates", "Investment conclusions"],
+        key="screener_view", on_change="rerun",
+    )
 
 buy_ranked = buy.copy()
 buy_ranked.insert(0, "Rank", range(1, len(buy_ranked) + 1))
@@ -460,6 +1023,313 @@ def sell_table(frame):
     view = view[["Rating", "Rank", "Composite (%)", "company_name", "ticker", "sector", "STA", "SNOA", "Altman_Z"]]
     return view.rename(columns={"company_name":"Company", "ticker":"Ticker", "sector":"Sector", "Altman_Z":"Altman Z"})
 
+
+SCREEN_RATIO_HELP = {
+    "GPA": st.column_config.NumberColumn(format="percent", help=ratio_help("gpa")),
+    "Book-to-Market": st.column_config.NumberColumn(format="percent", help=ratio_help("book_to_market")),
+    "F_SCORE": st.column_config.NumberColumn("F-score", help=ratio_help("F_SCORE")),
+    "STA": st.column_config.NumberColumn(format="percent", help=ratio_help("sta")),
+    "SNOA": st.column_config.NumberColumn(format="percent", help=ratio_help("SNOA")),
+    "Altman Z": st.column_config.NumberColumn(format="%.2f", help=ratio_help("Altman_Z")),
+}
+
+
+with sector_screen_tab:
+    sector = st.selectbox("Sector", sector_counts.index.tolist(), key="sector_screen")
+
+if sector_screen_tab.open and screener_tab.open:
+    with sector_screen_tab:
+        sector_rows = recommendation_universe.loc[recommendation_universe["sector"].eq(sector)]
+        st.subheader(f"{sector} · {len(sector_rows):,} companies")
+        st.caption("This screen includes every company in the selected sector from the app’s eligible universe.")
+
+        market_col, etf_col = st.columns([2, 3])
+        with market_col:
+            st.markdown("#### Market cap by company country")
+            countries = sector_rows["ticker"].map(issuer_countries)
+            reported = countries.notna()
+            weights = sector_rows["market_cap_usd"].where(sector_rows["market_cap_usd"].gt(0), 0)
+            country_caps = weights[reported].groupby(countries[reported]).sum().sort_values(ascending=False)
+            total_cap = weights.sum()
+            if total_cap > 0 and not country_caps.empty:
+                chart_caps = country_caps.head(5).copy()
+                remainder = country_caps.iloc[5:].sum()
+                unknown = weights[~reported].sum()
+                if remainder > 0:
+                    chart_caps.loc["Other countries"] = remainder
+                if unknown > 0:
+                    chart_caps.loc["Unknown"] = unknown
+                geography = chart_caps.div(total_cap).rename_axis("Country").reset_index(name="Share")
+                geo_chart = px.bar(
+                    geography, x="Share", y="Country", text="Share", orientation="h",
+                    color_discrete_sequence=["#a9472b"],
+                )
+                geo_chart.update_traces(texttemplate="%{x:.1%}", textposition="outside", cliponaxis=False)
+                geo_chart.update_xaxes(tickformat=".0%", range=[0, 1.18], title="Share of sector market cap")
+                geo_chart.update_yaxes(autorange="reversed", title=None)
+                geo_chart.update_layout(height=275, margin=dict(l=8, r=12, t=8, b=32))
+                st.plotly_chart(geo_chart, width="stretch", config={"displayModeBar": False})
+            else:
+                st.info("Country coverage is unavailable for this sector.")
+
+        with etf_col:
+            st.markdown("#### Sector ETF performance")
+            sector_name = SECTOR_ETF_LABELS.get(sector, sector)
+            fund_tickers = tuple(
+                fund[sector_name] for fund in (SECTOR_ETFS, VANGUARD_SECTOR_ETFS) if sector_name in fund
+            )
+            if fund_tickers:
+                closes = sector_etf_closes(fund_tickers, "3mo")
+                fund_columns = st.columns(len(fund_tickers))
+                chart_series = {}
+                close_dates = set()
+                for column, ticker in zip(fund_columns, fund_tickers):
+                    column.caption(f"{sector_fund_name(sector_name, ticker)} · **{ticker}**")
+                    move = latest_etf_move(closes, ticker)
+                    if move:
+                        change, last_close = move
+                        close_dates.add(last_close.date())
+                        column.metric(
+                            ticker, f"{change:+.2%}", label_visibility="collapsed",
+                        )
+                        chart_series[ticker] = closes[ticker].dropna()
+                    else:
+                        column.caption("Latest move unavailable")
+                if chart_series:
+                    if len(close_dates) == 1:
+                        st.caption(f"Daily moves at the {next(iter(close_dates)):%b %d} close.")
+                    else:
+                        st.caption("Daily moves at each fund’s latest close.")
+                    aligned = pd.concat(chart_series, axis=1, join="inner").sort_index()
+                    if len(aligned) >= 2:
+                        returns = aligned.div(aligned.iloc[0]).sub(1)
+                        trend = px.line(
+                            returns, labels={"index": "Session", "value": "Cumulative return", "variable": "ETF"},
+                            color_discrete_sequence=["#a9472b", "#57544f"],
+                        )
+                        trend.update_yaxes(tickformat=".0%")
+                        trend.update_xaxes(title=None)
+                        trend.update_layout(
+                            height=275, margin=dict(l=8, r=12, t=8, b=30),
+                            legend=dict(orientation="h", y=1.05, title_text=""),
+                        )
+                        st.plotly_chart(trend, width="stretch", config={"displayModeBar": False})
+                    else:
+                        st.info("The available ETF histories do not overlap enough for a comparison.")
+                else:
+                    st.info("Recent ETF prices are unavailable.")
+            else:
+                st.info("This sector has no mapped U.S. sector ETFs.")
+
+        st.markdown("#### All companies in this sector")
+        stocks = sector_rows[["ticker", "company_name", "exchange_name", "market_cap_usd", "GPA", "STA"]].join(
+            universe_signals["normalized_earnings_yield"]
+        ).sort_values("market_cap_usd", ascending=False, na_position="last")
+        stocks.insert(3, "country", stocks["ticker"].map(issuer_countries).fillna("Unknown"))
+        st.dataframe(stocks, hide_index=True, width="stretch", column_config={
+            "ticker": "Ticker", "company_name": "Company", "exchange_name": "Exchange", "country": "Reported country",
+            "market_cap_usd": st.column_config.NumberColumn("Market cap (USD)", format="dollar"),
+            "GPA": st.column_config.NumberColumn("Gross profit / assets", format="percent", help=ratio_help("gpa")),
+            "STA": st.column_config.NumberColumn("Scaled total accruals", format="percent", help=ratio_help("sta")),
+            "normalized_earnings_yield": st.column_config.NumberColumn(
+                "Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield", sector_ney_medians.get(sector)),
+            ),
+        })
+        with st.expander("Compare sector valuations"):
+            valuation = recommendation_universe[["sector", "Book_to_Market"]].join(
+                universe_signals["normalized_earnings_yield"]
+            )
+            sector_summary = valuation.groupby("sector").agg(
+                Listings=("sector", "size"), With_yield=("normalized_earnings_yield", "count"),
+                Book_to_market=("Book_to_Market", "median"), With_book_to_market=("Book_to_Market", "count"),
+            )
+            sector_summary["Median NEY"] = sector_ney_medians
+            measure = st.radio("Compare by", ["Five-year earnings yield", "Book-to-market"], horizontal=True)
+            comparison_col = "Median NEY" if measure == "Five-year earnings yield" else "Book_to_market"
+            st.caption(
+                "Higher median yields or book-to-market ratios indicate lower prices relative to the selected measure. "
+                "Sector medians use covered companies; five-year earnings yield requires at least five observations."
+            )
+            comparable = sector_summary.reset_index().dropna(subset=[comparison_col]).sort_values(comparison_col)
+            if not comparable.empty:
+                fig = px.bar(
+                    comparable, x=comparison_col, y="sector", orientation="h",
+                    color_discrete_sequence=["#a9472b"], hover_data=["With_yield", "With_book_to_market", "Listings"],
+                )
+                fig.update_xaxes(tickformat=".0%", title=measure)
+                fig.update_yaxes(title=None)
+                fig.update_layout(height=305, margin=dict(l=8, r=12, t=8, b=30))
+                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+            st.dataframe(sector_summary.sort_values(comparison_col, ascending=False), width="stretch", column_config={
+                "Median NEY": st.column_config.NumberColumn(format="percent", help=ratio_help("normalized_earnings_yield")),
+                "Book_to_market": st.column_config.NumberColumn("Median book-to-market", format="percent", help=ratio_help("book_to_market")),
+                "With_yield": "With five-year NEY", "With_book_to_market": "With book-to-market",
+            })
+
+with compare_tab:
+    render_comparison("screener_comparison")
+
+with strategy_tab:
+    st.subheader("Accounting signal ranker")
+    preset = st.selectbox("Investment strategy", ["Custom", *PRESETS], key="strategy_preset")
+    signals = universe_signals.loc[base.index].assign(book_to_market=base["Book_to_Market"])
+    directions = {key: details[2] for key, details in RATIO_DETAILS.items()}
+    directions["liabilities"] = False
+    if preset == "Custom":
+        controls = st.columns(5)
+        weights = {
+            key: column.number_input(
+                signal.label, min_value=0, max_value=100,
+                value=0 if key == "normalized_earnings_yield" else 25, step=5, key=f"weight_{key}",
+                help=ratio_help(key),
+            )
+            for (key, signal), column in zip(
+                ((key, signal) for key, signal in SIGNALS.items() if signal.higher_is_better is not None),
+                controls,
+            )
+        }
+    else:
+        weights = PRESETS[preset]
+        st.caption(" · ".join(f"{RATIO_DETAILS[key][0]} {weight}%" for key, weight in weights.items()))
+    if preset in {"Momentum", "Low Risk", "Insider Buying"}:
+        max_sample = 12 if preset == "Insider Buying" else 40
+        allowed = base.loc[base["currency"].eq("USD")] if preset == "Insider Buying" else base
+        sample = allowed.sort_values("market_cap_usd", ascending=False).head(max_sample)
+        requested = st.multiselect(
+            "Choose companies for fresh market data", allowed["ticker"].sort_values().tolist(),
+            max_selections=max_sample, format_func=company_option, key=f"market_sample_{preset}",
+            placeholder=f"Defaults to the {max_sample} largest companies in the current filter",
+        )
+        if requested:
+            sample = allowed.loc[allowed["ticker"].isin(requested)]
+        market_signal = "insider_purchase_yield" if preset == "Insider Buying" else ("momentum" if preset == "Momentum" else "volatility")
+        data_key = (preset, tuple(sample["ticker"]))
+        signals[market_signal] = np.nan
+        latest_market = st.session_state.get("strategy_market_results", {})
+        if st.button("Load market data", key=f"market_strategy_load_{preset}", disabled=sample.empty):
+            with st.spinner("Loading market data for the selected companies…"):
+                if preset == "Insider Buying":
+                    values = pd.Series({
+                        item.ticker: fetch_insider_purchases(item.ticker, item.market_cap_usd)
+                        for item in sample.itertuples()
+                    })
+                else:
+                    history = fetch_price_signals(tuple(sample["ticker"]))
+                    values = history.get(market_signal, pd.Series(dtype=float))
+                latest_market[data_key] = values
+                st.session_state["strategy_market_results"] = latest_market
+        if data_key in latest_market:
+            signals[market_signal] = base["ticker"].map(latest_market[data_key])
+        st.caption(
+            f"Market data scope: {len(sample)} companies. "
+            + ("Ranks reported open-market purchases within 90 days; blank means no verified positive purchase signal."
+               if preset == "Insider Buying" else "Only stocks with sufficient adjusted price history can rank.")
+        )
+    peer_choice, cutoff_choice = st.columns(2)
+    peer_scope = peer_choice.radio("Ranking peers", ["Filtered universe", "Within sector", "Within market"], horizontal=True)
+    cutoff = cutoff_choice.slider("Candidate tails (%)", 5, 25, 10, 5) / 100
+    groups = {"Within sector": base["sector"], "Within market": market.reindex(base.index)}.get(peer_scope)
+    percentiles, scores = rank_signals(signals, weights, groups, directions)
+    st.caption(f"{len(scores):,} of {len(base):,} filtered companies rank with the active weights.")
+    if not sum(weights.values()):
+        st.info("Set at least one signal weight above zero.")
+    elif scores.empty:
+        st.info("The selected inputs have insufficient coverage. For valuation, check more stocks in Five-year NEY.")
+    else:
+        ranks = scores.rank(method="average", pct=True)
+        if groups is not None:
+            ranks = scores.groupby(groups.reindex(scores.index)).rank(method="average", pct=True)
+        classification = np.select(
+            [ranks.gt(1 - cutoff), ranks.le(cutoff)],
+            ["Long candidate", "Short research candidate"] if len(scores) >= 5 and preset in {"Custom", "Quality", "Value", "Quantitative Value (QV)"}
+            else ["Higher rank", "Lower rank"],
+            default="Neutral",
+        )
+        ranked = base.loc[scores.index, ["ticker", "company_name", "sector", "five_year_average_eps"]].assign(
+            Score=scores, Peer_percentile=ranks, Screen=classification,
+            normalized_earnings_yield=signals["normalized_earnings_yield"],
+        ).sort_values("Score", ascending=False)
+        st.dataframe(ranked, hide_index=True, width="stretch", column_config={
+            "Score": st.column_config.NumberColumn("Strategy score", format="percent"),
+            "Peer_percentile": st.column_config.NumberColumn("Peer percentile", format="percent"),
+            "five_year_average_eps": st.column_config.NumberColumn("Five-year EPS (USD)", format="dollar"),
+            "normalized_earnings_yield": st.column_config.NumberColumn("Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield")),
+        })
+        export = ranked.join(signals.drop(columns="normalized_earnings_yield"))
+        st.download_button("Download ranked universe", export.to_csv(index=False), "alsaidan-signal-rankings.csv", "text/csv")
+        selected_index = st.selectbox(
+            "Inspect a ranked company", ranked.index.tolist(),
+            format_func=lambda index: company_option(ranked.at[index, "ticker"]),
+        )
+        result = ranked.loc[selected_index]
+        st.markdown(f"**{escape(result['ticker'])} · {result['Screen']}**")
+        evidence = []
+        for key, weight in weights.items():
+            if weight:
+                percentile = percentiles.at[selected_index, key]
+                evidence.append({
+                    "Signal": RATIO_DETAILS[key][0], "Weight": weight / sum(weights.values()),
+                    "Ratio": signals.at[selected_index, key], "Favorable percentile": percentile,
+                    "Score contribution": percentile * weight / sum(weights.values()),
+                })
+        st.dataframe(pd.DataFrame(evidence), hide_index=True, width="stretch", column_config={
+            label: st.column_config.NumberColumn(label, format="percent")
+            for label in ["Weight", "Ratio", "Favorable percentile", "Score contribution"]
+        })
+    with st.expander("Signal formulas and interpretation"):
+        for key in RATIO_DETAILS:
+            st.markdown(f"**{RATIO_DETAILS[key][0]}** · {ratio_help(key).split('. ', 1)[1]}")
+
+with ney_tab:
+    st.subheader("Five-year normalized earnings yield")
+    st.caption("Average annual diluted EPS over five consecutive fiscal years ÷ latest USD closing price. The price date is shown for each company.")
+    if st.session_state.get("ney_refresh_notice"):
+        st.caption(st.session_state["ney_refresh_notice"])
+    selected_ney = st.multiselect(
+        "Check more companies", base["ticker"].sort_values().tolist(), format_func=company_option,
+        max_selections=10, key="ney_check_tickers",
+    )
+    if st.button("Check five-year earnings", disabled=not selected_ney):
+        with st.spinner("Checking annual filings and closing prices…"):
+            refresh_ney(selected_ney)
+    neq = base[["ticker", "company_name", "sector", "five_year_average_eps", "earnings_yield_close"]].join(
+        universe_signals["normalized_earnings_yield"],
+    )
+    neq["Price date"] = neq["ticker"].map(earnings_snapshot["price_date"])
+    neq["Status"] = neq["ticker"].map(earnings_snapshot["status"]).fillna("Five-year history unchecked")
+    neq["Annual EPS years"] = neq["ticker"].map(reported_eps_counts).fillna(0).astype(int)
+    neq["Latest annual EPS"] = neq["ticker"].map(latest_reported_eps["eps"])
+    neq["EPS currency"] = neq["ticker"].map(latest_reported_eps["currency"])
+    neq["Trailing EPS (TTM)"] = neq["ticker"].map(trailing_eps_snapshot["trailing_eps"])
+    neq["Trailing EPS currency"] = neq["ticker"].map(trailing_eps_snapshot["currency"])
+    pending = neq["Status"].eq("Five-year history unchecked") & neq["Annual EPS years"].gt(0)
+    neq.loc[pending & neq["Annual EPS years"].eq(5), "Status"] = "Five EPS observations found; price and splits unchecked"
+    neq.loc[pending & neq["Annual EPS years"].lt(5), "Status"] = "Partial annual EPS history"
+    trailing_only = neq["Status"].eq("Five-year history unchecked") & neq["Trailing EPS (TTM)"].notna()
+    neq.loc[trailing_only, "Status"] = "Trailing EPS available; annual history unverified"
+    neq["Sector median"] = neq["sector"].map(sector_ney_medians)
+    reported_count = (neq["Latest annual EPS"].notna() | neq["Trailing EPS (TTM)"].notna()).sum()
+    st.caption(
+        f"{reported_count:,} of {len(neq):,} filtered companies have reported EPS. "
+        f"{neq['normalized_earnings_yield'].notna().sum():,} have a verified five-year yield."
+    )
+    show_missing = st.checkbox("Include companies with partial or unchecked yields", value=True)
+    minimum = st.number_input("Minimum NEY (%)", value=None, placeholder="Any yield", step=0.5)
+    yields = neq["normalized_earnings_yield"]
+    if minimum is not None:
+        neq = neq.loc[yields.ge(minimum / 100) | (show_missing & yields.isna())]
+    elif not show_missing:
+        neq = neq.loc[yields.notna()]
+    st.dataframe(neq.sort_values("normalized_earnings_yield", ascending=False, na_position="last"),
+                 hide_index=True, width="stretch", column_config={
+        "five_year_average_eps": st.column_config.NumberColumn("Average annual EPS (USD)", format="dollar"),
+        "earnings_yield_close": st.column_config.NumberColumn("Closing price (USD)", format="dollar"),
+        "normalized_earnings_yield": st.column_config.NumberColumn("Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield")),
+        "Sector median": st.column_config.NumberColumn("Sector median NEY", format="percent"),
+        "Latest annual EPS": st.column_config.NumberColumn(format="%.2f"),
+        "Trailing EPS (TTM)": st.column_config.NumberColumn(format="%.2f"),
+    })
+
 with top_tab:
     st.caption("Composite (%) is the average of three peer-relative ranks, not a return forecast. Rankings update with your filters.")
     buy_col, sell_col = st.columns(2)
@@ -470,7 +1340,7 @@ with top_tab:
             st.write("No companies meet the current BUY filters.")
         else:
             buy_view = buy_table(buy_ranked.head(5))
-            st.dataframe(buy_view.style.map(lambda _: "color: #4bd18c; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True)
+            st.dataframe(buy_view.style.map(lambda _: "color: #17603e; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
     with sell_col:
         st.markdown('<h2 class="sell-title">Top 5 SELL risk candidates</h2>', unsafe_allow_html=True)
         st.caption("SELL risk candidates meet your chosen number of risk criteria: high STA, high SNOA, and/or low Altman Z. This is not a valuation judgment.")
@@ -478,7 +1348,7 @@ with top_tab:
             st.write("No companies meet the current SELL filters.")
         else:
             sell_view = sell_table(sell_ranked.head(5))
-            st.dataframe(sell_view.style.map(lambda _: "color: #ff7373; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True)
+            st.dataframe(sell_view.style.map(lambda _: "color: #a52d35; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
 
 with remaining_tab:
     st.subheader("All remaining candidates")
@@ -490,32 +1360,115 @@ with remaining_tab:
         if buy_rest.empty:
             st.write("There are no additional BUY candidates under the current filters.")
         else:
-            st.dataframe(buy_table(buy_rest).style.map(lambda _: "color: #4bd18c; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True)
+            st.dataframe(buy_table(buy_rest).style.map(lambda _: "color: #17603e; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
     with sell_col:
         st.markdown('<h3 class="sell-title">Remaining SELL risk candidates</h3>', unsafe_allow_html=True)
         sell_rest = sell_ranked.iloc[5:]
         if sell_rest.empty:
             st.write("There are no additional SELL risk candidates under the current filters.")
         else:
-            st.dataframe(sell_table(sell_rest).style.map(lambda _: "color: #ff7373; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True)
+            st.dataframe(sell_table(sell_rest).style.map(lambda _: "color: #a52d35; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
 
 with company_tab:
     st.subheader("Individual company analysis")
     choices = base.sort_values("ticker")["ticker"].dropna().unique().tolist()
-    selected = st.selectbox("Select a company", choices) if choices else None
+    lookup_ticker = st.session_state.get("lookup_ticker")
+    if lookup_ticker in company_names and lookup_ticker not in choices:
+        choices = sorted([*choices, lookup_ticker])
+    selected = st.selectbox(
+        "Select a company", choices, key="company_analysis_ticker",
+        format_func=lambda ticker: f"{ticker} · {company_names[ticker]}",
+    ) if choices else None
     if selected:
-        row = base[base.ticker == selected].iloc[0]
+        filtered_row = base.loc[base["ticker"].eq(selected)]
+        in_screen = not filtered_row.empty
+        row = filtered_row.iloc[0] if in_screen else recommendation_universe.loc[
+            recommendation_universe["ticker"].eq(selected)
+        ].iloc[0]
         st.markdown(f"### {row.get('company_name', selected)} ({selected})")
-        k1,k2,k3,k4 = st.columns(4)
-        k1.metric("GPA", "—" if pd.isna(row.GPA) else f"{row.GPA:.3f}")
-        k2.metric("Book-to-Market", "—" if pd.isna(row.Book_to_Market) else f"{row.Book_to_Market:.3f}")
-        k3.metric("F_SCORE", "—" if pd.isna(row.F_SCORE) else f"{row.F_SCORE:.0f}/9")
-        k4.metric("Altman Z", "—" if pd.isna(row.Altman_Z) else f"{row.Altman_Z:.3f}")
-        k5,k6,k7,k8 = st.columns(4)
-        k5.metric("STA", "—" if pd.isna(row.STA) else f"{row.STA:.3f}")
-        k6.metric("SNOA", "—" if pd.isna(row.SNOA) else f"{row.SNOA:.3f}")
+        profile_metrics = universe_signals.assign(
+            book_to_market=recommendation_universe["Book_to_Market"],
+            F_SCORE=recommendation_universe["F_SCORE"], SNOA=recommendation_universe["SNOA"],
+            Altman_Z=recommendation_universe["Altman_Z"],
+        )
+        peers = profile_metrics.loc[recommendation_universe["sector"].eq(row["sector"])]
+        medians = peers.median().where(peers.count().ge(5))
+        profile_value = profile_metrics.loc[row.name]
+        k1, k2, k3, k4 = st.columns(4)
+        for panel, key in zip((k1, k2, k3, k4), ("gpa", "book_to_market", "F_SCORE", "Altman_Z")):
+            amount = profile_value[key]
+            formatted = (
+                "—" if pd.isna(amount) else f"{amount:.0f}/9" if key == "F_SCORE"
+                else f"{amount:.2f}" if key == "Altman_Z" else f"{amount:.2%}"
+            )
+            panel.metric(RATIO_DETAILS[key][0], formatted, help=ratio_help(key, medians[key]))
+        k5, k6, k7, k8 = st.columns(4)
+        for panel, key in zip((k5, k6), ("sta", "SNOA")):
+            amount = profile_value[key]
+            panel.metric(RATIO_DETAILS[key][0], f"{amount:.2%}" if pd.notna(amount) else "—",
+                         help=ratio_help(key, medians[key]))
         k7.metric("Market cap", "—" if pd.isna(row.market_cap_usd) else f"${row.market_cap_usd/1e9:,.1f}B")
-        k8.metric("Statement currency", str(row.get("financial_currency", "Unknown")) if pd.notna(row.get("financial_currency")) else "Unknown")
+        k8.metric("Statement currency", str(row["financial_currency"]) if pd.notna(row["financial_currency"]) else "Unknown")
+        neyield = profile_value["normalized_earnings_yield"]
+        ne_sector = medians["normalized_earnings_yield"]
+        ny, avg, median = st.columns(3)
+        ny.metric("Five-year normalized earnings yield", f"{neyield:.2%}" if pd.notna(neyield) else "Unavailable",
+                  help=ratio_help("normalized_earnings_yield", ne_sector))
+        average_eps = row["five_year_average_eps"]
+        avg.metric("Five-year average diluted EPS (USD)", f"${average_eps:,.2f}" if pd.notna(average_eps) else "—")
+        median.metric("Sector median NEY", f"{ne_sector:.2%}" if pd.notna(ne_sector) else "—")
+        if selected in earnings_snapshot.index:
+            record = earnings_snapshot.loc[selected]
+            if pd.notna(neyield):
+                st.caption(f"Closing share price ${record['price']:,.2f} USD · {record['price_date']}.")
+            else:
+                years = record.get("fiscal_years", 0)
+                coverage = f" ({int(years)}/5 years)" if pd.notna(years) else ""
+                st.caption(f"{record['status']}{coverage}.")
+        else:
+            st.caption("Five-year EPS history has not been checked for this company.")
+        if st.button("Check current price and five-year EPS", key="profile_ney_refresh"):
+            with st.spinner("Checking annual filings and closing price…"):
+                refresh_ney([selected])
+        with st.expander("Reported EPS history", expanded=pd.isna(neyield)):
+            annual = annual_eps_history.loc[annual_eps_history["ticker"].eq(selected)].sort_values("fiscal_end", ascending=False)
+            if not annual.empty:
+                st.dataframe(annual[["fiscal_end", "eps", "currency"]], hide_index=True, width="stretch", column_config={
+                    "fiscal_end": "Fiscal year ended", "eps": st.column_config.NumberColumn("Annual diluted EPS as filed", format="%.2f"),
+                    "currency": "Currency",
+                })
+                st.caption(f"{len(annual)} annual EPS values found in SEC filings.")
+            elif selected in trailing_eps_snapshot.index:
+                quote = trailing_eps_snapshot.loc[selected]
+                st.metric("Reported trailing EPS (TTM)", f"{quote['trailing_eps']:,.2f} {quote['currency']}")
+                st.caption(f"Yahoo Finance snapshot · {quote['captured_date']}.")
+            else:
+                st.caption("No reported annual or trailing EPS was found in the current data.")
+
+        st.subheader("Strengths and weaknesses")
+        st.caption(f"Compared with {row['sector']} peers in the dataset, using ratios with at least five reported values.")
+        findings = []
+        for key in ("gpa", "sta", "roa", "cfo", "liabilities", "normalized_earnings_yield", "F_SCORE", "Altman_Z"):
+            amount = profile_value[key]
+            sector_median = medians[key]
+            if pd.isna(amount) or pd.isna(sector_median):
+                continue
+            high = RATIO_DETAILS[key][2]
+            peer_values = peers[key].dropna()
+            better = peer_values.lt(amount) if high else peer_values.gt(amount)
+            percentile = (better.sum() + 0.5 * peer_values.eq(amount).sum()) / len(peer_values)
+            format_string = ".2f" if key in {"F_SCORE", "Altman_Z"} else ".2%"
+            findings.append((percentile, RATIO_DETAILS[key][0], format(amount, format_string), format(sector_median, format_string)))
+        strength_col, weakness_col = st.columns(2)
+        for panel, label, color, entries in [
+            (strength_col, "Strengths", "buy-title", sorted([f for f in findings if f[0] >= .75], reverse=True)),
+            (weakness_col, "Weaknesses to investigate", "sell-title", sorted([f for f in findings if f[0] <= .25])),
+        ]:
+            panel.markdown(f'<h4 class="{color}">{label}</h4>', unsafe_allow_html=True)
+            if not entries:
+                panel.caption("No available ratio is in this quartile.")
+            for _, name, amount, benchmark in entries[:3]:
+                panel.markdown(f"**{name}** · {amount} vs. sector median {benchmark}")
         st.markdown("#### Annual statement period ends")
         st.caption("y0 is the latest annual period in the export; y1 and y2 are the two preceding annual periods. Fiscal year-end dates vary by company.")
         period_dates = pd.DataFrame({
@@ -525,54 +1478,130 @@ with company_tab:
         period_dates["Fiscal period end"] = period_dates["Fiscal period end"].fillna("Not reported by Yahoo")
         st.dataframe(period_dates, width="stretch", hide_index=True)
         with st.expander("Calculation breakdown for this company", expanded=True):
-            st.caption("These tables show the course formulas, this company's inputs, recalculated results where the exported data permits an independent check, and the saved dataset values. Missing inputs remain unavailable.")
-            st.markdown("**Six course measures**")
-            measure_rows = pd.DataFrame(company_calculation_rows(row))
-            def measure_check(item):
-                a, b = item["Recalculated"], item["Exported value"]
-                if a == "—": return "Missing input"
-                if a == "FX rate not retained": return "FX rate not retained"
-                if b == "—": return "No saved value"
-                return "Matches" if abs(float(a)-float(b)) <= 0.000001 else "Mismatch"
-            measure_rows["Check"] = measure_rows.apply(measure_check, axis=1)
-            st.dataframe(measure_rows, width="stretch", hide_index=True)
-            if (measure_rows["Check"] == "Mismatch").any():
-                st.warning("At least one independently recalculated measure differs from its saved value. Review the exported inputs before relying on the result.")
-            st.caption("Book-to-Market and Altman X4 convert USD market capitalization to the statement currency. The original export did not save the exchange rate, so those two currency conversions cannot be independently reconstructed from this file. No rate has been estimated or substituted here.")
+            ratios_view, score_view, ranking_view = st.tabs(["Ratios", "F-score checks", "BUY / SELL scores"])
 
-            st.markdown("**F_SCORE: nine signal checks**")
-            st.caption("Each signal is 1 when its rule is met and 0 otherwise. ROA and cash flow use beginning-of-year total assets. The check compares a fresh calculation from the exported inputs with the saved signal.")
-            f_rows = pd.DataFrame(f_score_breakdown(row))
-            st.dataframe(f_rows, width="stretch", hide_index=True)
-            f_total = value(row, "F_SCORE")
-            if f_total is not None:
-                st.write(f"**F_SCORE total:** {int(f_total)}/9, the sum of all nine saved binary signals.")
-            if (f_rows["Check"] == "Mismatch").any():
-                st.warning("At least one F_SCORE signal differs when recalculated from the exported inputs. Review the source fields before relying on the total.")
+            with ratios_view:
+                measures = {item["Measure"]: item for item in company_calculation_rows(row)}
+                measure = st.selectbox("Ratio to inspect", list(measures), key="company_ratio")
+                details = measures[measure]
+                recalculated = details["Recalculated"]
+                exported = details["Exported value"]
+                can_recalculate = recalculated not in ("—", "FX rate not retained")
 
-            st.markdown("**BUY and SELL composite contributions under the current filters**")
-            buy_peers = base.loc[base[buy_inputs].notna().all(axis=1)]
-            sell_peers = base.loc[base[sell_inputs].notna().all(axis=1)]
-            comp_rows = []
-            if row[buy_inputs].notna().all():
-                for col, label in [("GPA", "GPA"), ("Book_to_Market", "Book-to-Market"), ("F_SCORE", "F_SCORE")]:
-                    pct = buy_peers[col].rank(pct=True, method="average").get(row.name, np.nan)
-                    comp_rows.append({"Composite":"BUY", "Measure":label, "Raw value":f"{row[col]:.6f}", "Percentile contribution":f"{pct:.1%}"})
-                comp_rows.append({"Composite":"BUY", "Measure":"Average BUY composite", "Raw value":"—", "Percentile contribution":f"{row['BUY_score_live']:.1%}"})
-            if row[sell_inputs].notna().all():
-                for col, label, high_good in [("STA","STA",True),("SNOA","SNOA",True),("Altman_Z","Altman Z risk (low Z is higher risk)",False)]:
-                    rank = sell_peers[col].rank(pct=True, method="average").get(row.name, np.nan)
-                    pct = rank if high_good else 1.0-rank
-                    comp_rows.append({"Composite":"SELL risk", "Measure":label, "Raw value":f"{row[col]:.6f}", "Percentile contribution":f"{pct:.1%}"})
-                comp_rows.append({"Composite":"SELL risk", "Measure":"Average SELL risk score", "Raw value":"—", "Percentile contribution":f"{row['SELL_score_live']:.1%}"})
-            if comp_rows:
-                st.dataframe(pd.DataFrame(comp_rows), width="stretch", hide_index=True)
-                st.caption("Each composite averages three within-peer-set percentile contributions. The peer set follows the current sector and size filters and includes only companies with all three required inputs.")
-            else:
-                st.write("This company is missing at least one input needed to calculate a BUY or SELL composite.")
-        raw = [c for c in row.index if c.endswith("_y0") or c.startswith("F_")]
-        with st.expander("Raw exported y0 inputs and saved F_SCORE flags"):
-            st.dataframe(row[raw].rename("Value").to_frame(), width="stretch")
+                def format_ratio(number):
+                    return f"{float(number):,.2f}" if measure == "Altman Z" else f"{float(number):.2%}"
+
+                if can_recalculate:
+                    result = format_ratio(recalculated)
+                elif exported != "—":
+                    result = format_ratio(exported)
+                else:
+                    result = "Unavailable"
+                st.markdown(
+                    '<div class="calculation-card">'
+                    f'<strong>{escape(result)}</strong>'
+                    f'<p>{escape(details["Course formula"])}</p>'
+                    f'<p class="calculation-inputs">{escape(details["Substitution / inputs"])}</p></div>',
+                    unsafe_allow_html=True,
+                )
+                if can_recalculate and exported != "—" and abs(float(recalculated) - float(exported)) > 0.000001:
+                    st.warning(f"The saved value is {format_ratio(exported)}. It differs from the recalculation.")
+                elif not can_recalculate and exported != "—":
+                    st.caption("Saved value shown. The source does not include every input needed to verify it.")
+
+            with score_view:
+                flags = pd.DataFrame(f_score_breakdown(row))
+                f_total = value(row, "F_SCORE")
+                if f_total is not None:
+                    st.metric("Piotroski F-score", f"{int(f_total)}/9")
+                flags["Result"] = flags["Recalculated"].map({"1": "Pass", "0": "Fail"}).fillna("Unavailable")
+                flags.loc[flags["Check"].eq("Mismatch"), "Result"] = "Check discrepancy"
+                result_colors = {"Pass": "#17603e", "Fail": "#a52d35", "Check discrepancy": "#a9472b"}
+                display_flags = flags[["Signal", "Result", "Course check"]]
+                st.dataframe(
+                    display_flags.style.map(
+                        lambda result: f"color: {result_colors[result]}; font-weight: 700;"
+                        if result in result_colors else "", subset=["Result"],
+                    ),
+                    width="stretch", hide_index=True,
+                )
+                if flags["Check"].eq("Mismatch").any():
+                    st.warning("A recalculated signal differs from its saved flag.")
+                with st.expander("Show F-score inputs and saved flags"):
+                    st.dataframe(
+                        flags[["Signal", "Compared values", "Exported flag"]], width="stretch", hide_index=True,
+                    )
+
+            with ranking_view:
+                if not in_screen:
+                    st.caption("This company is outside the current screener filters.")
+                else:
+                    st.caption("Each score averages three percentile ranks among companies in the current filter.")
+                    buy_panel, sell_panel = st.columns(2)
+                    composites = [
+                        (buy_panel, "BUY", "buy-title", "BUY_score_live", buy_inputs, ["GPA", "Book-to-Market", "F-score"]),
+                        (sell_panel, "SELL risk", "sell-title", "SELL_score_live", sell_inputs, ["STA", "SNOA", "Altman Z risk"]),
+                    ]
+                    for panel, name, color, score_key, inputs, labels in composites:
+                        with panel:
+                            score = row[score_key]
+                            result = f"{score:.1%}" if pd.notna(score) else "Unavailable"
+                            st.markdown(f'<h4 class="{color}">{name} · {result}</h4>', unsafe_allow_html=True)
+                            if pd.isna(score):
+                                st.caption("At least one input is missing.")
+                                continue
+                            peers = base.loc[base[inputs].notna().all(axis=1), inputs]
+                            ranks = peers.rank(pct=True, method="average").loc[row.name]
+                            if name == "SELL risk":
+                                ranks.loc["Altman_Z"] = 1 - ranks["Altman_Z"]
+                            contributions = pd.DataFrame({"Measure": labels, "Peer percentile": ranks.to_numpy()})
+                            st.dataframe(
+                                contributions, hide_index=True, width="stretch",
+                                column_config={"Peer percentile": st.column_config.ProgressColumn(
+                                    "Peer percentile", format="percent", min_value=0, max_value=1,
+                                )},
+                            )
+
+        with st.expander("Raw financial inputs and saved F-score flags"):
+            raw_inputs, raw_flags = st.tabs(["Latest annual inputs", "Saved F-score flags"])
+            with raw_inputs:
+                st.caption(f"Statement currency · {row.get('financial_currency') if pd.notna(row.get('financial_currency')) else 'Unknown'}")
+                friendly = {
+                    "cogs": "Cost of goods sold",
+                    "ebit": "EBIT",
+                }
+                exported_inputs = []
+                for column in row.index:
+                    if column.endswith("_y0"):
+                        name = column.removesuffix("_y0")
+                        exported_inputs.append({
+                            "Financial input": friendly.get(name, name.replace("_", " ").capitalize()),
+                            "Reported value": fmt_input(value(row, column)),
+                        })
+                st.dataframe(pd.DataFrame(exported_inputs), width="stretch", hide_index=True)
+            with raw_flags:
+                saved_flags = []
+                for column in row.index:
+                    if column.startswith("F_") and column != "F_SCORE":
+                        flag = value(row, column)
+                        saved_flags.append({
+                            "Signal": column.removeprefix("F_").replace("_", " ").capitalize()
+                            .replace("roa", "ROA").replace("cfo", "CFO"),
+                            "Flag": str(int(flag)) if flag in (0, 1) else "—",
+                        })
+                st.dataframe(pd.DataFrame(saved_flags), width="stretch", hide_index=True)
+
+with research_tab:
+    st.subheader("Research workspace")
+    st.caption("Search by ticker or company name across the full screening universe.")
+    with st.expander("Watchlist"):
+        render_watchlist("research_watchlist")
+    render_comparison("research_comparison")
+
+    st.subheader("Export screening results")
+    buy_export, sell_export = st.columns(2)
+    buy_export.download_button("Download BUY screen", buy_ranked.to_csv(index=False), "alsaidan-buy.csv", "text/csv")
+    sell_export.download_button("Download SELL screen", sell_ranked.to_csv(index=False), "alsaidan-sell-risk.csv", "text/csv")
 
 with conclusion_tab:
     st.subheader("Written investment conclusions")
@@ -629,102 +1658,120 @@ with conclusion_tab:
                 + f" The flagged measures point to possible earnings-quality or financial-distress concerns. Based on this screen, I would review {top_sell['ticker']} more closely before making an investment decision. This result does not establish that its shares are overvalued or, by itself, mean that investors should sell them."
             )
 
+with sources_tab:
+    method_tab, coverage_tab = st.tabs(["How screening works", "Data coverage"])
+
 with method_tab:
-    st.subheader("Course methodology")
-    st.markdown("""
-**BUY screen**
+    st.subheader("How a company gets ranked")
+    steps = [
+        ("Choose a peer group", "Filter by sector, market, or company size. Strategy Lab can also rank within a sector or market."),
+        ("Calculate the signals", "Each active signal needs reported inputs. A company with a missing input drops out of that ranking."),
+        ("Rank and apply cutoffs", "Convert each signal to a peer percentile, then average the percentiles using your weights."),
+    ]
+    for column, (title, description) in zip(st.columns(3), steps):
+        column.markdown(
+            f'<section class="method-step"><h3>{escape(title)}</h3><p>{escape(description)}</p></section>',
+            unsafe_allow_html=True,
+        )
 
-- **Gross Profitability (GPA):** (Revenue − Cost of Goods Sold) ÷ Total Assets. Higher values indicate more gross profit generated per asset dollar.
-- **Book-to-Market (B/M):** Book Value of Common Equity ÷ Market Capitalization. Higher values indicate more book equity relative to market value; this is a value measure, not a guarantee of undervaluation.
-- **F_SCORE:** Nine binary signals from the course slides: positive ROA, positive operating cash flow/assets, improving ROA, CFO greater than ROA, declining long-term-debt/assets, improving current ratio, no net equity offering, improving gross margin, and improving asset turnover. A complete score ranges from 0 to 9.
-- **BUY composite:** Average of the within-peer-set percentile ranks for GPA, B/M, and F_SCORE. All three measures must be available.
+    st.subheader("Course screens")
+    buy_method, sell_method = st.columns(2)
+    with buy_method:
+        st.markdown('<h4 class="buy-title">BUY</h4>', unsafe_allow_html=True)
+        st.markdown("**Gross profitability · Book-to-market · Piotroski F-score**")
+        st.caption("The three percentile ranks carry equal weight. A company also needs to pass your minimum score and ratio thresholds.")
+    with sell_method:
+        st.markdown('<h4 class="sell-title">SELL risk</h4>', unsafe_allow_html=True)
+        st.markdown("**High accruals · High net operating assets · Low Altman Z**")
+        st.caption("The three risk percentiles carry equal weight. A company also needs to meet your minimum score and required number of red flags.")
 
-**SELL screen**
+    st.subheader("Ratio reference")
+    ratio = st.selectbox("Choose a ratio", list(RATIO_DETAILS), format_func=lambda key: RATIO_DETAILS[key][0], key="method_ratio")
+    st.info(ratio_help(ratio))
+    with st.expander("Course calculation details and exclusions"):
+        st.markdown(
+            "**Piotroski F-score** checks positive ROA, positive operating cash flow scaled by assets, improving ROA, "
+            "cash flow above ROA, declining long-term debt relative to assets, improving current ratio, no net equity issuance, "
+            "improving gross margin, and improving asset turnover."
+        )
+        st.markdown(
+            "**SNOA** uses operating assets equal to assets less cash. Operating liabilities subtract short- and long-term debt, "
+            "minority interest, preferred stock, and common equity from assets. The course treats absent preferred stock as zero."
+        )
+        st.markdown(
+            "**Altman Z** uses the course equation `0.012X₁ + 0.014X₂ + 0.033X₃ + 0.006X₄ + 0.999X₅`. "
+            "The inputs are working capital/assets, retained earnings/assets, EBIT/assets, market equity/total liabilities, "
+            "and sales/assets. The course distress threshold is **1.81**."
+        )
+        excluded = ", ".join(FINANCIAL_EXCLUDED_PRESENT)
+        st.markdown(
+            "**Universe exclusions** include the course’s pitch company (WDC) and financial businesses classified "
+            f"outside Financial Services ({excluded or 'none in this snapshot'})."
+        )
 
-- **Scaled Total Accruals (STA):** (Net Income − Operating Cash Flow) ÷ Total Assets. Higher values indicate earnings less supported by operating cash flow. This follows the course slide formula.
-- **Scaled Net Operating Assets (SNOA):** (Operating Assets − Operating Liabilities) ÷ Total Assets. Operating assets = Total Assets − Cash. Operating liabilities = Total Assets − short-term debt − long-term debt − minority interest − preferred stock − common equity. Preferred stock is treated as zero only when the course slide allows it to be absent; other missing inputs remain missing.
-- **Altman Z:** 0.012X1 + 0.014X2 + 0.033X3 + 0.006X4 + 0.999X5. X1 = Working Capital/Assets; X2 = Retained Earnings/Assets; X3 = EBIT/Assets; X4 = Market Equity/Book Total Liabilities; X5 = Sales/Assets. The course materials give 1.81 as the distress cutoff.
-- **SELL red flags:** STA above its threshold, SNOA above its threshold, and Altman Z below its cutoff. The SELL composite separately ranks high STA, high SNOA, and low Altman Z risk percentiles. Companies need all three indicators to receive a composite rank.
-- **Universe exclusions:** WDC is excluded because it is the 60 Second Pitch company. FIS, FISV, GPN, BR, CHYM, XYZ, FICO, NLY, and AGNC are also excluded because their business activities are in payments/financial services, digital banking, credit scoring, or mortgage lending even though Yahoo's sector labels place them outside “Financial Services.”
-
-
-    """)
-
-# Sample sector mix is independent of the interactive recommendation filters.
-st.subheader(f"Sector mix of the eligible sample ({len(df):,} companies)")
-excluded_summary = ", ".join(FINANCIAL_EXCLUDED_PRESENT) if FINANCIAL_EXCLUDED_PRESENT else "none identified in this source file"
-st.caption(f"Share of the retained sample by sector; WDC and confirmed financial-services businesses are excluded. Manual financial-business exclusions in this file: {excluded_summary}. The source screen had {SOURCE_UNIVERSE_COUNT:,} listings; this chart uses {len(df):,} retained companies.")
-sector_mix = (
-    df.assign(sector_label=df["sector"].fillna("Not classified").astype(str).replace("", "Not classified"))
-      .groupby("sector_label", as_index=False)
-      .size()
-      .rename(columns={"sector_label": "Sector", "size": "Companies"})
-)
-sector_mix["Share of sample (%)"] = sector_mix["Companies"] / len(df) * 100
-sector_mix = sector_mix.sort_values("Share of sample (%)", ascending=True)
-sector_fig = px.bar(
-    sector_mix,
-    x="Share of sample (%)",
-    y="Sector",
-    orientation="h",
-    text="Share of sample (%)",
-    hover_data={"Companies": True, "Share of sample (%)": ":.1f", "Sector": False},
-    color_discrete_sequence=["#48b5a2"],
-    title="Company count by sector as a percentage of the eligible sample",
-)
-sector_fig.update_traces(texttemplate="%{x:.1f}%", textposition="outside", cliponaxis=False)
-sector_fig.update_layout(paper_bgcolor="#0d1117", plot_bgcolor="#111821", font_color="#e6edf3", height=480, showlegend=False)
-sector_fig.update_xaxes(gridcolor="#273444", ticksuffix="%", range=[0, sector_mix["Share of sample (%)"].max() * 1.18 if not sector_mix.empty else 1])
-sector_fig.update_yaxes(gridcolor="#273444")
-st.plotly_chart(sector_fig, width="stretch")
-
-# This chart responds to sector and size filters.
-st.subheader("Filtered universe overview")
-plot_df = base.dropna(subset=["GPA", "Book_to_Market", "F_SCORE"]).copy()
-if not plot_df.empty:
-    fig = px.scatter(plot_df, x="Book_to_Market", y="GPA", color="F_SCORE", hover_name="ticker", hover_data=["company_name","sector"], color_continuous_scale=["#8eb9b5","#173b60"], title="Profitability and book-to-market")
-    fig.update_layout(paper_bgcolor="#0d1117", plot_bgcolor="#111821", font_color="#e6edf3", height=430)
-    fig.update_xaxes(gridcolor="#273444", zerolinecolor="#3a4a5d")
-    fig.update_yaxes(gridcolor="#273444", zerolinecolor="#3a4a5d")
-    st.plotly_chart(fig, width="stretch")
-else:
-    st.write("No rows have all three BUY inputs under the current sector and size filters.")
-
-st.subheader("Data coverage and source notes")
-st.caption("Counts show how many companies have the reported inputs needed to calculate each measure. Availability varies by measure because company statements do not always include every required item; missing values are left blank.")
-coverage = pd.DataFrame({"Measure":["GPA","Book-to-Market","STA","SNOA","Altman Z","Complete F_SCORE","BUY composite","SELL composite"],"Available companies":[int(recommendation_universe[c].notna().sum()) for c in ["GPA","Book_to_Market","STA","SNOA","Altman_Z","F_SCORE","BUY_score","SELL_score"]]})
-st.dataframe(coverage, hide_index=True, width="stretch")
-
-st.markdown("**Verified annual statement period-end dates**")
-st.caption("y0 is the latest annual period in the export; y1 and y2 are the two preceding annual periods. Dates come from Yahoo Finance annual balance-sheet periods; where an exported total-assets match was unavailable, the date was taken from Yahoo’s returned annual-period list. Fiscal year ends vary by company.")
-period_coverage = pd.DataFrame({
-    "Annual period": ["Latest (y0)", "Prior (y1)", "Two years prior (y2)"],
-    "Companies with a verified date": [
-        int(recommendation_universe.get("y0_period_end", pd.Series(index=recommendation_universe.index, dtype=object)).notna().sum()),
-        int(recommendation_universe.get("y1_period_end", pd.Series(index=recommendation_universe.index, dtype=object)).notna().sum()),
-        int(recommendation_universe.get("y2_period_end", pd.Series(index=recommendation_universe.index, dtype=object)).notna().sum()),
-    ],
-})
-period_coverage["Coverage"] = period_coverage["Companies with a verified date"].map(lambda n: f"{n:,}/{len(recommendation_universe):,}")
-st.dataframe(period_coverage, hide_index=True, width="stretch")
-date_cols = ["y0_period_end", "y1_period_end", "y2_period_end"]
-if all(c in recommendation_universe for c in date_cols):
-    all_three_dates = int(recommendation_universe[date_cols].notna().all(axis=1).sum())
-    no_y2_date = int(recommendation_universe["y2_period_end"].isna().sum())
-    st.caption(f"Yahoo Finance lists all three annual dates for {all_three_dates:,} of {len(recommendation_universe):,} retained companies. {no_y2_date:,} have no y2 date in Yahoo’s returned period list. No adjacent company dates were copied or estimated.")
-else:
-    st.caption("Annual period dates are shown where the Yahoo Finance period-date file contains them.")
-
-measure_descriptions = [
-    ("Gross Profitability (GPA)", "**Formula:** (Revenue − Cost of Goods Sold) ÷ Total Assets. It measures gross profit generated per dollar of assets; higher values score better in the BUY screen."),
-    ("Book-to-Market (B/M)", "**Formula:** Book Value of Common Equity ÷ Market Capitalization. It compares accounting equity with the market value of the company; higher values can indicate a value stock, but do not prove undervaluation. For non-USD statement currencies, the source calculation converted USD market capitalization to local currency; the original exchange rate was not retained, so that conversion cannot be independently reproduced from this export."),
-    ("F_SCORE", "**Formula:** A sum of nine binary signals covering profitability, cash flow, improving returns, leverage, liquidity, equity issuance, gross margin, and asset turnover. Scores range from 0 to 9; higher scores indicate stronger financial performance."),
-    ("Scaled Total Accruals (STA)", "**Formula:** (Net Income − Operating Cash Flow) ÷ Total Assets. Higher values mean a larger share of reported earnings is not supported by operating cash flow, which can flag earnings-quality risk."),
-    ("Scaled Net Operating Assets (SNOA)", "**Formula:** (Operating Assets − Operating Liabilities) ÷ Total Assets. Higher values indicate more net operating assets accumulated relative to the asset base; this is used as an accounting-quality warning signal."),
-    ("Altman Z-Score", "**Formula:** 0.012X1 + 0.014X2 + 0.033X3 + 0.006X4 + 0.999X5. It combines working capital, retained earnings, EBIT, market equity, liabilities, sales, and assets to screen for distress risk. The course materials use 1.81 as the distress cutoff; interpret it cautiously across industries. X4 uses the same local-currency conversion as Book-to-Market; the original FX rate was not retained in the export."),
-]
-for title, description in measure_descriptions:
-    with st.expander(title):
-        st.markdown(description)
-
-
+with coverage_tab:
+    st.subheader("What the data supports")
+    coverage_measures = {
+        "Gross profitability": recommendation_universe["GPA"],
+        "Book-to-market": recommendation_universe["Book_to_Market"],
+        "Piotroski F-score": recommendation_universe["F_SCORE"],
+        "Scaled total accruals": recommendation_universe["STA"],
+        "Scaled net operating assets": recommendation_universe["SNOA"],
+        "Altman Z": recommendation_universe["Altman_Z"],
+        "Reported annual or trailing EPS": recommendation_universe["ticker"].where(
+            recommendation_universe["ticker"].isin(latest_reported_eps.index.union(trailing_eps_snapshot.index))
+        ),
+        "Five-year earnings yield": universe_signals["normalized_earnings_yield"],
+    }
+    coverage = pd.DataFrame([
+        {"Signal": label, "Companies": int(series.notna().sum())}
+        for label, series in coverage_measures.items()
+    ]).sort_values("Companies", ascending=False)
+    if len(recommendation_universe):
+        coverage["Coverage"] = coverage["Companies"] / len(recommendation_universe)
+        coverage["Label"] = coverage.apply(lambda row: f"{row['Companies']:,} ({row['Coverage']:.0%})", axis=1)
+        cover_chart = px.bar(
+            coverage, x="Coverage", y="Signal", orientation="h", text="Label",
+            color_discrete_sequence=["#a9472b"], hover_data={"Label": False, "Companies": True, "Coverage": ":.1%"},
+        )
+        cover_chart.update_traces(textposition="outside", cliponaxis=False)
+        cover_chart.update_yaxes(autorange="reversed", title=None, automargin=True)
+        cover_chart.update_xaxes(tickformat=".0%", range=[0, 1.25], title="Share of eligible companies", gridcolor="#ebe5da")
+        cover_chart.update_layout(height=330, margin=dict(l=10, r=18, t=10, b=36),
+                                  paper_bgcolor="#fffefa", plot_bgcolor="#fffefa", font_color="#292622")
+        st.plotly_chart(cover_chart, width="stretch", config={"displayModeBar": False})
+    st.caption(f"Availability across {len(recommendation_universe):,} eligible companies. Missing values remain blank.")
+    with st.expander("Fiscal-period coverage"):
+        period_fields = {
+            "Latest fiscal year (y0)": "y0_period_end",
+            "Prior fiscal year (y1)": "y1_period_end",
+            "Two fiscal years prior (y2)": "y2_period_end",
+        }
+        period_counts = [
+            {"Fiscal period": label, "Companies with a date": int(recommendation_universe[column].notna().sum())}
+            for label, column in period_fields.items() if column in recommendation_universe
+        ]
+        st.dataframe(pd.DataFrame(period_counts), hide_index=True, width="stretch")
+        st.caption("Fiscal dates are the annual period ends reported by Yahoo Finance. Companies can have different year-end dates.")
+    with st.expander("Sources and data limits"):
+        st.markdown(
+            "**Five-year earnings yield.** Five consecutive annual USD diluted EPS observations from SEC filings, "
+            "adjusted for splits after the reporting filings, divided by the latest available Yahoo Finance USD close. "
+            "Sector medians use covered companies. [SEC EDGAR](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data)"
+        )
+        st.markdown(
+            "**Reported EPS.** Annual figures are shown as filed, with their fiscal dates and reporting currency. "
+            "Where annual filings are unavailable, the app can show Yahoo Finance’s reported trailing-twelve-month EPS separately."
+        )
+        st.markdown(
+            "**Company geography.** Sector Explorer uses the reported country or headquarters and weights results by USD market cap. "
+            "Unmatched companies are grouped as Unknown. "
+            "[Nasdaq Stock Screener](https://www.nasdaq.com/market-activity/stocks/screener) · "
+            "[TMX issuer directory](https://www.tsx.com/en/listings/current-market-statistics)"
+        )
+        st.markdown(
+            "**Sector ETFs.** Adjusted daily closes are from Yahoo Finance. The funds track different U.S. sector indexes. "
+            "[State Street sector ETFs](https://www.ssga.com/us/en/individual/capabilities/equities/sector-investing/select-sector-etfs) · "
+            "[Vanguard sector ETFs](https://investor.vanguard.com/investment-products/list/etfs?assetclass=sector_specialty&filters=open&managementstyle=index)"
+        )
+        st.caption("The original export did not retain the exchange rate used in book-to-market and Altman X4.")
