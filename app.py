@@ -1035,8 +1035,8 @@ with screener_tab:
     m2.metric("BUY candidates", f"{len(buy):,}", f"{rankable_buy:,} fully rankable before filters")
     m3.metric("SELL candidates", f"{len(sell):,}", f"{rankable_sell:,} fully rankable before filters")
     m4.metric("Full core statements", f"{int((df.get('data_pull_status', pd.Series(dtype=object)) == 'pulled').sum()):,}/{len(df):,}", f"{partial} partial")
-    strategy_tab, sector_screen_tab, compare_tab, ney_tab, top_tab, remaining_tab, conclusion_tab = st.tabs(
-        ["Strategy Lab", "Sector Screen", "Compare", "Earnings yield", "Top candidates", "Remaining candidates", "Investment conclusions"],
+    strategy_tab, candidate_search_tab, sector_screen_tab, compare_tab, ney_tab, top_tab, remaining_tab, conclusion_tab = st.tabs(
+        ["Strategy Lab", "BUY / SELL", "Sector Screen", "Compare", "Earnings yield", "Top candidates", "Remaining candidates", "Investment conclusions"],
         key="screener_view", on_change="rerun",
     )
 
@@ -1068,6 +1068,47 @@ SCREEN_RATIO_HELP = {
     "SNOA": st.column_config.NumberColumn(format="percent", help=ratio_help("SNOA")),
     "Altman Z": st.column_config.NumberColumn(format="%.2f", help=ratio_help("Altman_Z")),
 }
+
+
+def render_candidate_table(frame, side):
+    table = buy_table(frame) if side == "BUY" else sell_table(frame)
+    color = "#17603e" if side == "BUY" else "#a52d35"
+    styled = table.style.map(lambda _: f"color: {color}; font-weight: 700;", subset=["Rating", "Composite (%)"])
+    st.dataframe(styled, width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
+
+
+def search_candidates(frame, query, sector):
+    if sector is not None:
+        frame = frame.loc[sector_labels.reindex(frame.index).eq(sector)]
+    query = query.strip()
+    if not query:
+        return frame
+    ticker_matches = frame["ticker"].str.contains(query, case=False, regex=False, na=False)
+    name_matches = frame["company_name"].str.contains(query, case=False, regex=False, na=False)
+    return frame.loc[ticker_matches | name_matches]
+
+
+if screener_tab.open and candidate_search_tab.open:
+    with candidate_search_tab:
+        candidate_sector = st.selectbox(
+            "Candidate sector", [None, *sorted(sector_labels.loc[base.index].unique())],
+            format_func=lambda sector: "All filtered sectors" if sector is None else sector,
+            key="candidate_search_sector",
+            help="Limits the results to this sector. To rank companies against sector peers, use Sectors in Screen filters.",
+        )
+        buy_search_tab, sell_search_tab = st.tabs(["BUY", "SELL risk"])
+        for panel, side, candidates in [(buy_search_tab, "BUY", buy_ranked), (sell_search_tab, "SELL", sell_ranked)]:
+            with panel:
+                query = st.text_input(
+                    f"Search {side} candidates", placeholder="Ticker or company name",
+                    key=f"{side.lower()}_candidate_search",
+                )
+                results = search_candidates(candidates, query, candidate_sector)
+                if results.empty:
+                    st.info(f"No {side} candidates match. Try a different search or adjust your filters.")
+                else:
+                    st.caption(f"{len(results):,} matching {side} candidates. Ranks follow the current screen.")
+                    render_candidate_table(results, side)
 
 
 with sector_screen_tab:
@@ -1402,42 +1443,44 @@ with ney_tab:
 
 with top_tab:
     st.caption("Composite (%) is the average of three peer-relative ranks, not a return forecast. Rankings update with your filters.")
+    top_count = st.radio(
+        "Candidates per list", [5, 10, 25], format_func=lambda count: f"Top {count}",
+        horizontal=True, key="top_candidate_count",
+    )
     buy_col, sell_col = st.columns(2)
     with buy_col:
-        st.markdown('<h2 class="buy-title">Top 5 BUY candidates</h2>', unsafe_allow_html=True)
+        st.markdown(f'<h2 class="buy-title">Top {top_count} BUY candidates</h2>', unsafe_allow_html=True)
         st.caption("BUY candidates meet your filters and rank well on gross profitability, book-to-market, and operating cash flow relative to opening assets.")
         if buy.empty:
             st.write("No companies meet the current BUY filters.")
         else:
-            buy_view = buy_table(buy_ranked.head(5))
-            st.dataframe(buy_view.style.map(lambda _: "color: #17603e; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
+            render_candidate_table(buy_ranked.head(top_count), "BUY")
     with sell_col:
-        st.markdown('<h2 class="sell-title">Top 5 SELL risk candidates</h2>', unsafe_allow_html=True)
+        st.markdown(f'<h2 class="sell-title">Top {top_count} SELL risk candidates</h2>', unsafe_allow_html=True)
         st.caption("SELL risk candidates meet your chosen number of risk criteria: high STA, high SNOA, and/or low Altman Z. This is not a valuation judgment.")
         if sell.empty:
             st.write("No companies meet the current SELL filters.")
         else:
-            sell_view = sell_table(sell_ranked.head(5))
-            st.dataframe(sell_view.style.map(lambda _: "color: #a52d35; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
+            render_candidate_table(sell_ranked.head(top_count), "SELL")
 
 with remaining_tab:
     st.subheader("All remaining candidates")
-    st.caption("Ranks 6 onward are listed here. The first five in each ranking appear on the Top 5 candidates tab. Composite (%) is the average of three peer-relative percentile ranks, not a probability of return or a forecast.")
+    st.caption(f"Ranks {top_count + 1} onward, based on the list size selected in Top candidates.")
     buy_col, sell_col = st.columns(2)
     with buy_col:
         st.markdown('<h3 class="buy-title">Remaining BUY candidates</h3>', unsafe_allow_html=True)
-        buy_rest = buy_ranked.iloc[5:]
+        buy_rest = buy_ranked.iloc[top_count:]
         if buy_rest.empty:
             st.write("There are no additional BUY candidates under the current filters.")
         else:
-            st.dataframe(buy_table(buy_rest).style.map(lambda _: "color: #17603e; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
+            render_candidate_table(buy_rest, "BUY")
     with sell_col:
         st.markdown('<h3 class="sell-title">Remaining SELL risk candidates</h3>', unsafe_allow_html=True)
-        sell_rest = sell_ranked.iloc[5:]
+        sell_rest = sell_ranked.iloc[top_count:]
         if sell_rest.empty:
             st.write("There are no additional SELL risk candidates under the current filters.")
         else:
-            st.dataframe(sell_table(sell_rest).style.map(lambda _: "color: #a52d35; font-weight: 700;", subset=["Rating", "Composite (%)"]), width="stretch", hide_index=True, column_config=SCREEN_RATIO_HELP)
+            render_candidate_table(sell_rest, "SELL")
 
 with company_tab:
     st.subheader("Individual company analysis")
