@@ -1,0 +1,134 @@
+.explorer {
+    --accent: #7de0ef;
+    --foreground: #eaf6f7;
+    --muted: #a4bdc8;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, .95fr);
+    gap: clamp(1rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1rem, 3.5vw, 2.75rem);
+    color: var(--foreground);
+    background: radial-gradient(ellipse at 22% 46%, #122c40 0%, #0a1a2a 47%, #091623 83%);
+    border: 1px solid #2a495b;
+    border-radius: 16px;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+.visual {
+    min-width: 0;
+    width: 100%;
+    max-width: 35rem;
+    margin: 0 auto;
+}
+.radar {
+    position: relative;
+    aspect-ratio: 1;
+    margin: 0 auto;
+}
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: manipulation;
+}
+.universe-total {
+    position: absolute;
+    top: 57.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.universe-total strong {
+    display: block;
+    color: #f5fcff;
+    font-size: clamp(1.1rem, 4vw, 2.5rem);
+    font-weight: 650;
+    line-height: 1.02;
+    font-variant-numeric: tabular-nums;
+}
+.universe-total span {
+    color: var(--muted);
+    font-size: clamp(.66rem, 1.4vw, .84rem);
+}
+.readout {
+    min-height: 1.5em;
+    margin: .45rem 0 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: .84rem;
+    font-variant-numeric: tabular-nums;
+}
+.legend h3 {
+    margin: 0 0 .4rem;
+    padding: 0;
+    color: var(--foreground);
+    font-size: .96rem;
+    font-weight: 650;
+}
+.legend h3 span {
+    margin-left: .4rem;
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 450;
+}
+.legend section + section { margin-top: 1.05rem; }
+.legend-list {
+    display: grid;
+    gap: .2rem;
+}
+.legend-list button {
+    display: grid;
+    grid-template-columns: .5rem minmax(0, 1fr) auto auto;
+    column-gap: .55rem;
+    align-items: center;
+    width: 100%;
+    min-height: 2rem;
+    margin: 0;
+    padding: .29rem .55rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: #152a3a98;
+    color: var(--foreground);
+    text-align: left;
+    font: inherit;
+    font-size: .85rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+}
+.legend-list button.is-highlighted,
+.legend-list button:hover { background: #24465a; border-color: #497587; }
+.legend-list button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.swatch {
+    width: .44rem;
+    height: .44rem;
+    border-radius: 50%;
+}
+.count, .share {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.share { min-width: 3.4rem; text-align: end; color: var(--foreground); }
+@media (max-width: 760px) {
+    .explorer { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+    .visual { max-width: 28rem; }
+    .legend {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: .9rem;
+    }
+    .legend section + section { margin-top: 0; }
+}
+@media (max-width: 520px) {
+    .legend { grid-template-columns: minmax(0, 1fr); }
+    .legend-list button { min-height: 2.65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .legend-list button { transition: none; }
+}

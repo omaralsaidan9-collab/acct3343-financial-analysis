@@ -635,20 +635,46 @@ def fetch_market_update():
 
 # Sidebar controls rerun the app automatically whenever a value changes.
 st.sidebar.header("Screen filters")
-sectors = sorted(recommendation_universe["sector"].dropna().astype(str).unique().tolist())
+sector_labels = recommendation_universe["sector"].fillna("Unclassified")
+sectors = sorted(sector_labels.unique().tolist())
 size_options = ["All sizes", "Large cap (≥ $10B)", "Mid cap ($2B–$10B)", "Small cap (< $2B)"]
 exchange_codes = recommendation_universe["exchange_code"].fillna("")
-nasdaq_listed = exchange_codes.isin(["NMS", "NGM", "NCM"])
+exchange_labels = exchange_codes.map({
+    "TOR": "TSX", "NYQ": "NYSE", "NMS": "Nasdaq", "NGM": "Nasdaq", "NCM": "Nasdaq",
+    "ASE": "NYSE American", "PCX": "NYSE Arca", "BTS": "Cboe BZX", "BZX": "Cboe BZX",
+}).fillna(recommendation_universe["exchange_name"].fillna("Other"))
 market = exchange_codes.map({
     "TOR": "Canada", "NYQ": "US", "NMS": "US", "NGM": "US", "NCM": "US",
     "ASE": "US", "PCX": "US", "BTS": "US", "BZX": "US",
 }).fillna("Other")
 market_options = sorted(market.unique())
-sector_counts = recommendation_universe["sector"].value_counts()
+sector_counts = sector_labels.value_counts()
+exchange_counts = exchange_labels.value_counts()
 country_path = ROOT / "issuer_countries.csv"
 issuer_countries = (
     pd.read_csv(country_path).set_index("ticker")["country"].to_dict() if country_path.is_file() else {}
 )
+
+
+def open_universe_slice():
+    selection = st.session_state.get("universe_explorer", {}).get("selection")
+    if not isinstance(selection, dict):
+        return
+    kind, label = selection.get("kind"), selection.get("label")
+    if kind == "exchange" and isinstance(label, str) and label in exchange_counts:
+        st.session_state["listing_group"] = label
+        st.session_state["selected_sectors"] = sectors
+        st.session_state["screener_view"] = "Strategy Lab"
+    elif kind == "sector" and isinstance(label, str) and label in sector_counts:
+        st.session_state["listing_group"] = "All listings"
+        st.session_state["selected_sectors"] = [label]
+        open_sector(label)
+    else:
+        return
+    st.session_state["selected_markets"] = market_options
+    st.session_state["size_choice"] = size_options[0]
+    st.session_state["main_view"] = "Screener"
+
 
 with overview_tab:
     st.markdown(
@@ -697,6 +723,23 @@ with overview_tab:
         + "".join(index_items) + "</div>",
         unsafe_allow_html=True,
     )
+    if overview_tab.open and not recommendation_universe.empty:
+        st.subheader("Universe Explorer")
+        assets = ROOT / "universe_explorer"
+        render_universe_explorer = st.components.v2.component(
+            "universe_explorer",
+            css=(assets / "explorer.css").read_text(encoding="utf-8"),
+            js=(assets / "explorer.js").read_text(encoding="utf-8"),
+        )
+        render_universe_explorer(
+            key="universe_explorer",
+            data={
+                "total": len(recommendation_universe),
+                "exchanges": [{"label": label, "count": int(count)} for label, count in exchange_counts.items()],
+                "sectors": [{"label": label, "count": int(count)} for label, count in sector_counts.items()],
+            },
+            on_selection_change=open_universe_slice,
+        )
     st.subheader("Explore a sector")
     quotes = {ticker: quotes[ticker] for ticker in overview_funds if ticker in quotes}
     fallback_funds = tuple(ticker for ticker in overview_funds if ticker not in quotes)
@@ -741,32 +784,6 @@ with overview_tab:
             label, key=f"overview_sector_{sector}", help=detail,
             on_click=open_sector, args=(sector,), width="stretch",
         )
-
-    with st.expander("Universe breakdown"):
-        eligible_count, sectors_count, yield_count = st.columns(3)
-        eligible_count.metric("Companies in the universe", f"{len(df):,}")
-        sectors_count.metric("Sectors represented", f"{len(sectors):,}")
-        yield_count.metric("With normalized earnings yield", f"{universe_signals['normalized_earnings_yield'].notna().sum():,}")
-        breakdown = st.radio("Break down by", ["Exchange", "Sector"], horizontal=True)
-        exchange_names = exchange_codes.map({
-            "TOR": "TSX", "NYQ": "NYSE", "NMS": "Nasdaq", "NGM": "Nasdaq", "NCM": "Nasdaq",
-        }).fillna("Other")
-        categories = exchange_names if breakdown == "Exchange" else df["sector"].fillna("Unclassified")
-        composition = categories.value_counts().rename_axis(breakdown).reset_index(name="Companies")
-        overview_chart = px.bar(
-            composition, x="Companies", y=breakdown, orientation="h", text="Companies",
-            color_discrete_sequence=["#a9472b"],
-        )
-        overview_chart.update_traces(texttemplate="%{x:,}", textposition="outside", cliponaxis=False)
-        overview_chart.update_yaxes(autorange="reversed", title=None)
-        overview_chart.update_xaxes(
-            gridcolor="#e4dfd6", range=[0, max(1, composition["Companies"].max() * 1.2)],
-        )
-        overview_chart.update_layout(
-            height=180 + 26 * len(composition), margin=dict(l=12, r=24, t=12, b=32),
-            paper_bgcolor="#f8f7f4", plot_bgcolor="#fffefa", font_color="#292622",
-        )
-        st.plotly_chart(overview_chart, width="stretch", config={"displayModeBar": False})
 
 if market_tab.open:
     with market_tab:
@@ -876,18 +893,19 @@ selected_markets = st.sidebar.multiselect(
 size_choice = st.sidebar.selectbox("Company size", size_options, key="size_choice")
 
 eligible_listing = market.isin(selected_markets)
+listing_options = ["All listings", *exchange_counts.index]
 if "sp500_ivv_holding" in recommendation_universe:
-    listing_group = st.sidebar.selectbox(
-        "Exchange or index", ["All listings", "Nasdaq", "S&P 500 (IVV holdings)"],
-        key="listing_group",
-        help="Nasdaq is an exchange. S&P 500 membership is approximated using IVV's published equity holdings.",
-    )
-    if listing_group == "Nasdaq":
-        eligible_listing &= nasdaq_listed
-    elif listing_group == "S&P 500 (IVV holdings)":
-        eligible_listing &= recommendation_universe["sp500_ivv_holding"].eq(True)
+    listing_options.append("S&P 500 (IVV holdings)")
+listing_group = st.sidebar.selectbox(
+    "Exchange or index", listing_options, key="listing_group",
+    help="S&P 500 membership is approximated using IVV's published equity holdings.",
+)
+if listing_group in exchange_counts:
+    eligible_listing &= exchange_labels.eq(listing_group)
+elif listing_group == "S&P 500 (IVV holdings)":
+    eligible_listing &= recommendation_universe["sp500_ivv_holding"].eq(True)
 base = recommendation_universe[
-    recommendation_universe["sector"].astype(str).isin(selected_sectors) & eligible_listing
+    sector_labels.isin(selected_sectors) & eligible_listing
 ].copy()
 cap = base["market_cap_usd"]
 if size_choice == "Large cap (≥ $10B)":
@@ -1057,7 +1075,7 @@ with sector_screen_tab:
 
 if sector_screen_tab.open and screener_tab.open:
     with sector_screen_tab:
-        sector_rows = recommendation_universe.loc[recommendation_universe["sector"].eq(sector)]
+        sector_rows = recommendation_universe.loc[sector_labels.eq(sector)]
         st.subheader(f"{sector} · {len(sector_rows):,} companies")
         st.caption("This screen includes every company in the selected sector from the app’s eligible universe.")
 
