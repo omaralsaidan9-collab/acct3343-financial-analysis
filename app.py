@@ -657,6 +657,32 @@ market = exchange_codes.map({
 market_options = sorted(market.unique())
 sector_counts = sector_labels.value_counts()
 exchange_counts = exchange_labels.value_counts()
+
+# Explorer uses the full universe and the current screener threshold settings,
+# rather than the selected subgroup, so comparisons share one ranking baseline.
+def explorer_groups(labels, counts):
+    u = recommendation_universe
+    s = st.session_state
+    buy_mask = (
+        u["BUY_score"].ge(s.get("score_buy", .70))
+        & u["cfo"].ge(s.get("min_cfo_to_opening_assets_pct", 0) / 100)
+        & u["GPA"].ge(s.get("gpa_min", 0.0))
+        & u["Book_to_Market"].ge(s.get("bm_min", 0.0))
+    )
+    flags = (
+        u["STA"].gt(s.get("sta_cut", .10)).astype(int)
+        + u["SNOA"].gt(s.get("snoa_cut", .50)).astype(int)
+        + u["Altman_Z"].lt(s.get("z_cut", 1.81)).astype(int)
+    )
+    sell_mask = u["SELL_score"].ge(s.get("score_sell", .70)) & flags.ge(s.get("flags_required", 2))
+    buys = buy_mask.groupby(labels).sum().reindex(counts.index, fill_value=0)
+    sells = sell_mask.groupby(labels).sum().reindex(counts.index, fill_value=0)
+    ranks = buys.rank(method="min", ascending=False).astype(int)
+    return [
+        {"label": label, "count": int(count), "buys": int(buys[label]),
+         "sells": int(sells[label]), "buyRank": int(ranks[label]), "rankTotal": len(counts)}
+        for label, count in counts.items()
+    ]
 country_path = ROOT / "issuer_countries.csv"
 issuer_countries = (
     pd.read_csv(country_path).set_index("ticker")["country"].to_dict() if country_path.is_file() else {}
@@ -742,8 +768,8 @@ with overview_tab:
             key="universe_explorer",
             data={
                 "total": len(recommendation_universe),
-                "exchanges": [{"label": label, "count": int(count)} for label, count in exchange_counts.items()],
-                "sectors": [{"label": label, "count": int(count)} for label, count in sector_counts.items()],
+                "exchanges": explorer_groups(exchange_labels, exchange_counts),
+                "sectors": explorer_groups(sector_labels, sector_counts),
             },
             on_selection_change=open_universe_slice,
         )
