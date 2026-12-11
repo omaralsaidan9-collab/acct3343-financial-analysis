@@ -50,6 +50,86 @@ function ringSegments(groups, palette, kind, total, radius, thickness) {
     });
 }
 
+// Keep labels inside their own arc; use compact names for narrow segments.
+const SHORT_LABELS = {
+    "Communication Services": "Comm. Svcs", "Consumer Cyclical": "Cyclical",
+    "Consumer Defensive": "Defensive", "Consumer Discretionary": "Discretionary",
+    "Consumer Staples": "Staples", "Financial Services": "Financials",
+    "Basic Materials": "Materials", "Information Technology": "Tech",
+    "Technology": "Tech", "Real Estate": "Real Estate",
+    "NYSE American": "NYSE Am.", "NYSE Arca": "Arca", "Cboe BZX": "BZX",
+};
+
+function drawSegmentLabel(ctx, segment, size) {
+    const radius = size * segment.radius;
+    const midpoint = START + (segment.start + segment.end) / 2;
+    const available = radius * (segment.end - segment.start) - 5;
+    const maxFont = Math.min(12, Math.max(9, size * .026));
+    const candidates = [...new Set([segment.label, SHORT_LABELS[segment.label]].filter(Boolean))];
+    let label = null;
+    let fontSize = maxFont;
+    for (const candidate of candidates) {
+        for (let font = maxFont; font >= 8; font -= .5) {
+            ctx.font = `650 ${font}px system-ui, sans-serif`;
+            if (ctx.measureText(candidate).width <= available) {
+                label = candidate;
+                fontSize = font;
+                break;
+            }
+        }
+        if (label) break;
+    }
+    // Extremely small proportional slices cannot hold readable text.
+    // Their full names remain available in the clickable legend and hover readout.
+    if (!label) {
+        // Narrow wedges can fit a short label across the band rather than along it.
+        const across = size * segment.thickness - 5;
+        const compact = SHORT_LABELS[segment.label] || segment.label;
+        const initials = compact.split(/[\s.]+/).filter(Boolean).map(word => word[0]).join("");
+        for (const candidate of [...new Set([compact, initials])]) {
+            ctx.font = "650 8px system-ui, sans-serif";
+            if (available < 8 || ctx.measureText(candidate).width > across) continue;
+            ctx.save();
+            ctx.translate(radius * Math.cos(midpoint), radius * Math.sin(midpoint));
+            ctx.rotate(midpoint + (Math.cos(midpoint) < 0 ? Math.PI : 0));
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#241b17";
+            ctx.strokeStyle = "rgba(255, 250, 243, .8)";
+            ctx.lineWidth = 2;
+            ctx.strokeText(candidate, 0, 0);
+            ctx.fillText(candidate, 0, 0);
+            ctx.restore();
+            break;
+        }
+        return;
+    }
+    ctx.save();
+    ctx.font = `650 ${fontSize}px system-ui, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#241b17";
+    ctx.strokeStyle = "rgba(255, 250, 243, .8)";
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = "round";
+    const reverse = Math.sin(midpoint) > 0;
+    const direction = reverse ? -1 : 1;
+    const letters = Array.from(label);
+    const widths = letters.map(letter => ctx.measureText(letter).width);
+    let offset = -widths.reduce((sum, width) => sum + width, 0) / 2;
+    letters.forEach((letter, index) => {
+        const angle = midpoint + direction * (offset + widths[index] / 2) / radius;
+        ctx.save();
+        ctx.translate(radius * Math.cos(angle), radius * Math.sin(angle));
+        ctx.rotate(angle + direction * Math.PI / 2);
+        ctx.strokeText(letter, 0, 0);
+        ctx.fillText(letter, 0, 0);
+        ctx.restore();
+        offset += widths[index];
+    });
+    ctx.restore();
+}
+
 function drawBrain(ctx, size) {
     ctx.save();
     ctx.translate(0, -size * .083);
@@ -153,6 +233,7 @@ export default function mount({ data, parentElement, setTriggerValue }) {
                 }
             }
             ctx.globalAlpha = 1;
+            for (const segment of ring) drawSegmentLabel(ctx, segment, size);
         }
         drawBrain(ctx, size);
     }
