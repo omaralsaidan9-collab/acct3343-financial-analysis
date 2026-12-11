@@ -344,21 +344,13 @@ def render_watchlist(key):
             st.rerun()
 
 
-def render_comparison(key):
-    st.subheader("Compare companies")
-    tickers = st.multiselect(
-        "Choose two or three companies", sorted(company_names), max_selections=3,
-        key=f"{key}_tickers", format_func=company_option,
+def comparison_ratios(rows):
+    return universe_signals.loc[rows.index].assign(
+        book_to_market=rows["Book_to_Market"], SNOA=rows["SNOA"], Altman_Z=rows["Altman_Z"],
     )
-    if len(tickers) < 2:
-        return
-    selected = recommendation_universe.set_index("ticker").loc[tickers]
-    signals = universe_signals.loc[recommendation_universe.index[recommendation_universe["ticker"].isin(tickers)]].copy()
-    signals.index = recommendation_universe.loc[signals.index, "ticker"]
-    metrics = signals.reindex(tickers).assign(
-        book_to_market=selected["Book_to_Market"],
-        SNOA=selected["SNOA"], Altman_Z=selected["Altman_Z"],
-    )
+
+
+def comparison_rows(metrics):
     display = {}
     shades = {}
     for metric, (label, _, direction) in RATIO_DETAILS.items():
@@ -378,6 +370,21 @@ def render_comparison(key):
             style[ticker] = "background-color: #e0f0e6; color: #17603e; font-weight: 700;" if winner is not None and number == winner else ""
         display[label] = row
         shades[label] = style
+    return display, shades
+
+
+def render_comparison(key):
+    st.subheader("Compare companies")
+    tickers = st.multiselect(
+        "Choose two or three companies", sorted(company_names), max_selections=3,
+        key=f"{key}_tickers", format_func=company_option,
+    )
+    if len(tickers) < 2:
+        return
+    rows = recommendation_universe.loc[recommendation_universe["ticker"].isin(tickers)]
+    selected = rows.set_index("ticker").loc[tickers]
+    metrics = comparison_ratios(rows).set_axis(rows["ticker"]).reindex(tickers)
+    display, shades = comparison_rows(metrics)
     three_year_values = three_year_earnings["normalized_earnings_yield"].reindex(tickers)
     display["Three-year normalized earnings yield"] = {
         ticker: f"{value:.2%}" if pd.notna(value) else "—"
@@ -1246,8 +1253,124 @@ if sector_screen_tab.open and screener_tab.open:
                 "With_yield": "With five-year NEY", "With_book_to_market": "With book-to-market",
             })
 
+def render_sector_comparison(distribution):
+    available = distribution.index.tolist()
+    selected = st.multiselect(
+        "Sectors to compare", available, default=available[:2], max_selections=3,
+        key="sector_comparison_sectors",
+        help="Compare up to three sectors using the companies in the current screen.",
+    )
+    if len(selected) < 2:
+        st.info("Select at least two sectors to compare their ratios.")
+        return
+    ratios = comparison_ratios(base)
+    groups = sector_labels.loc[base.index]
+    medians = ratios.groupby(groups).median().reindex(selected)
+    display, shades = comparison_rows(medians)
+    counts = distribution.loc[selected, "Companies"]
+    rows = {"Companies in filter": {name: f"{count:,}" for name, count in counts.items()}, **display}
+    table = pd.DataFrame.from_dict(rows, orient="index")
+    style_grid = pd.DataFrame.from_dict(shades, orient="index").reindex_like(table).fillna("")
+    st.caption("Sector medians use companies with a value for each ratio. Green marks the stronger median where the ratio has a ranking direction.")
+    st.dataframe(table.style.apply(lambda _: style_grid, axis=None), width="stretch")
+    yield_counts = ratios["normalized_earnings_yield"].groupby(groups).count().reindex(selected)
+    st.caption("Verified five-year yield coverage · " + " · ".join(
+        f"{name} {yield_counts.at[name]:,}/{counts.at[name]:,}" for name in selected
+    ))
+
+
+def open_distribution_sector():
+    chart = st.session_state.get("sector_candidate_chart", {})
+    points = chart.get("selection", {}).get("points", [])
+    if points:
+        selected = points[-1].get("y")
+        if isinstance(selected, str):
+            st.session_state["sector_candidate_drilldown"] = selected
+
+
+def render_sector_distribution(distribution):
+    st.subheader("BUY and SELL distribution by sector")
+    st.caption("Percentages use the number of filtered companies in each sector. Select a bar to see its candidates.")
+    buy_leader, sell_leader = st.columns(2)
+    chart = go.Figure()
+    for side, panel, colors in [
+        ("BUY", buy_leader, ("#17603e", "#82b39a")),
+        ("SELL risk", sell_leader, ("#a52d35", "#d59298")),
+    ]:
+        counts = distribution[side]
+        shares = counts.div(distribution["Companies"])
+        highest = counts.max()
+        leading_sectors = counts.index[counts.eq(highest)].tolist() if highest > 0 else []
+        panel.metric(
+            f"Most {side} candidates", f"{highest:,}",
+            ", ".join(leading_sectors) if leading_sectors else None,
+            delta_color="off",
+        )
+        chart.add_bar(
+            name=side, x=counts, y=counts.index, orientation="h",
+            marker_color=[colors[0] if sector in leading_sectors else colors[1] for sector in counts.index],
+            text=[f"{count:,} ({share:.1%})" for count, share in zip(counts, shares)],
+            textposition="outside", cliponaxis=False,
+            customdata=np.column_stack((shares, distribution["Companies"])),
+            hovertemplate=(
+                f"<b>%{{y}}</b><br>{side}: %{{x:,}} of %{{customdata[1]:,.0f}} companies"
+                "<br>%{customdata[0]:.1%} of sector<extra></extra>"
+            ),
+        )
+    chart.update_layout(
+        barmode="group", bargap=.28, height=max(235, 100 + 48 * len(distribution)),
+        clickmode="event+select", dragmode=False,
+        margin=dict(l=10, r=22, t=12, b=48),
+        legend=dict(orientation="h", y=1.08),
+        paper_bgcolor="#fffefa", plot_bgcolor="#fffefa",
+    )
+    peak = distribution[["BUY", "SELL risk"]].to_numpy().max()
+    chart.update_xaxes(title="Candidates", range=[0, max(1, peak * 1.36)], fixedrange=True, gridcolor="#ebe5da")
+    chart.update_yaxes(title=None, autorange="reversed", fixedrange=True, automargin=True)
+    st.plotly_chart(
+        chart, width="stretch", key="sector_candidate_chart", on_select=open_distribution_sector,
+        selection_mode="points", config={"displayModeBar": False},
+    )
+
+    options = distribution.index.tolist()
+    if st.session_state.get("sector_candidate_drilldown") not in options:
+        st.session_state["sector_candidate_drilldown"] = None
+    picked = st.selectbox(
+        "Explore candidates by sector", [None, *options], key="sector_candidate_drilldown",
+        format_func=lambda sector: "Choose a sector" if sector is None else sector,
+    )
+    if picked is None:
+        return
+    st.subheader(f"{picked} candidates")
+    buy_panel, sell_panel = st.tabs(["BUY", "SELL risk"])
+    for panel, side, ranked in [(buy_panel, "BUY", buy_ranked), (sell_panel, "SELL risk", sell_ranked)]:
+        with panel:
+            candidates = search_candidates(ranked, "", picked)
+            share = len(candidates) / distribution.at[picked, "Companies"]
+            if candidates.empty:
+                st.info(f"No {side} candidates in {picked} under the current filters.")
+            else:
+                st.caption(f"{len(candidates):,} {side} candidates · {share:.1%} of filtered {picked} companies")
+                render_candidate_table(candidates, side)
+
+
 with compare_tab:
-    render_comparison("screener_comparison")
+    compare_companies_tab, compare_sectors_tab = st.tabs(
+        ["Compare Companies", "Compare Sectors"], key="compare_mode", on_change="rerun",
+    )
+    with compare_companies_tab:
+        render_comparison("screener_comparison")
+    if screener_tab.open and compare_tab.open and compare_sectors_tab.open:
+        with compare_sectors_tab:
+            if base.empty:
+                st.info("No companies match the current screen filters.")
+            else:
+                distribution = sector_labels.loc[base.index].value_counts().rename("Companies").to_frame()
+                for side, candidates in [("BUY", buy_ranked), ("SELL risk", sell_ranked)]:
+                    counts = sector_labels.loc[candidates.index].value_counts()
+                    distribution[side] = counts.reindex(distribution.index, fill_value=0)
+                render_sector_comparison(distribution)
+                render_sector_distribution(distribution)
 
 with strategy_tab:
     st.subheader("Accounting signal ranker")
