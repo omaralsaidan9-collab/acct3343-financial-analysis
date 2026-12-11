@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 
-SCREENING_RATIO_COLUMNS = ("GPA", "Book_to_Market", "F_SCORE", "STA", "SNOA", "Altman_Z")
+SCREENING_RATIO_COLUMNS = ("GPA", "Book_to_Market", "cfo", "STA", "SNOA", "Altman_Z")
 
 
 @dataclass(frozen=True)
@@ -230,6 +230,7 @@ def recalculate_course_ratios(frame, fx_rates=None):
     adjacent = [(dates[i] - dates[i + 1]).dt.days.between(350, 380) for i in range(2)]
     roa = [divide(income[i], assets[i + 1]).where(adjacent[i]) for i in range(2)]
     cfo = divide(flow, assets[1]).where(adjacent[0])
+    d["cfo"] = cfo.where(np.isfinite(cfo))
     leverage = [divide(long_debt, assets[0]), divide(number("long_term_debt_y1"), assets[1])]
     current = [divide(current_assets[i], current_liabs[i]) for i in range(2)]
     margin = [divide(revenue[i] - cost[i], revenue[i]) for i in range(2)]

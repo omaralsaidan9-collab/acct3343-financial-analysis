@@ -164,8 +164,9 @@ def load_data(path, period_dates_file_stamp=None, corrections_file_stamps=None):
         ["capture_date", "currency"],
     ) if FX_RATES_PATH.is_file() else None
     d = recalculate_course_ratios(d, rates)
+    d = d.drop(columns=[column for column in d.columns if column.startswith("F_")])
     # Keep the saved full-sample composites in sync with the course inputs.
-    buy_cols, sell_cols = ["GPA", "Book_to_Market", "F_SCORE"], ["STA", "SNOA", "Altman_Z"]
+    buy_cols, sell_cols = ["GPA", "Book_to_Market", "cfo"], ["STA", "SNOA", "Altman_Z"]
     if all(c in d for c in buy_cols):
         valid = d[buy_cols].notna().all(axis=1)
         d["BUY_score"] = np.nan
@@ -266,7 +267,6 @@ RATIO_DETAILS = {
 }
 RATIO_DETAILS.update(EXTRA_METRICS)
 RATIO_DETAILS.update({
-    "F_SCORE": ("Piotroski F-score", "Sum of nine binary financial-strength checks. Higher scores indicate more checks passed.", True),
     "SNOA": ("Scaled net operating assets", "(Operating assets − operating liabilities) ÷ assets. Higher means more capital is tied up in net operating assets.", False),
     "Altman_Z": ("Altman Z", "Weighted combination of five profitability, liquidity, solvency and turnover inputs. Higher indicates lower modeled distress risk.", True),
 })
@@ -275,7 +275,7 @@ RATIO_DETAILS.update({
 def ratio_help(key, median=None):
     label, description, _ = RATIO_DETAILS[key]
     if median is not None and pd.notna(median):
-        benchmark = f"{median:.2f}" if key in {"F_SCORE", "Altman_Z"} else f"{median:.2%}"
+        benchmark = f"{median:.2f}" if key == "Altman_Z" else f"{median:.2%}"
         return f"{label}. {description} Sector median: {benchmark}."
     return f"{label}. {description}"
 
@@ -356,7 +356,7 @@ def render_comparison(key):
     signals = universe_signals.loc[recommendation_universe.index[recommendation_universe["ticker"].isin(tickers)]].copy()
     signals.index = recommendation_universe.loc[signals.index, "ticker"]
     metrics = signals.reindex(tickers).assign(
-        book_to_market=selected["Book_to_Market"], F_SCORE=selected["F_SCORE"],
+        book_to_market=selected["Book_to_Market"],
         SNOA=selected["SNOA"], Altman_Z=selected["Altman_Z"],
     )
     display = {}
@@ -373,8 +373,7 @@ def render_comparison(key):
             winner = comparable.max() if direction else comparable.min()
         for ticker, number in values.items():
             row[ticker] = (
-                "—" if pd.isna(number) else f"{number:.0f}/9" if metric == "F_SCORE"
-                else f"{number:.2f}" if metric == "Altman_Z" else f"{number:.2%}"
+                "—" if pd.isna(number) else f"{number:.2f}" if metric == "Altman_Z" else f"{number:.2%}"
             )
             style[ticker] = "background-color: #e0f0e6; color: #17603e; font-weight: 700;" if winner is not None and number == winner else ""
         display[label] = row
@@ -860,7 +859,7 @@ def reset_filters():
     st.session_state["listing_group"] = "All listings"
     st.session_state["size_choice"] = size_options[0]
     st.session_state["score_buy"] = 0.70
-    st.session_state["min_fscore"] = 6
+    st.session_state["min_cfo_to_opening_assets_pct"] = 0
     st.session_state["gpa_min"] = 0.0
     st.session_state["bm_min"] = 0.0
     st.session_state["score_sell"] = 0.70
@@ -899,7 +898,7 @@ elif size_choice == "Small cap (< $2B)":
     base = base[cap < 2_000_000_000]
 
 # Peer-relative composite scores recalculate on sector and size selections.
-buy_inputs = ["GPA", "Book_to_Market", "F_SCORE"]
+buy_inputs = ["GPA", "Book_to_Market", "cfo"]
 sell_inputs = ["STA", "SNOA", "Altman_Z"]
 
 def rank_score(frame, cols, directions):
@@ -933,6 +932,13 @@ def company_calculation_rows(row):
     gp0 = rev0 - cogs0 if rev0 is not None and cogs0 is not None else None
     assets0 = value(row, "total_assets_y0")
     ni0, cfo0 = value(row, "net_income_y0"), value(row, "operating_cash_flow_y0")
+    opening_assets = value(row, "total_assets_y1")
+    latest_end = pd.to_datetime(row.get("y0_period_end"), errors="coerce")
+    prior_end = pd.to_datetime(row.get("y1_period_end"), errors="coerce")
+    cfo_ratio = None
+    if pd.notna(latest_end) and pd.notna(prior_end) and 350 <= (latest_end - prior_end).days <= 380:
+        if opening_assets is not None and opening_assets > 0:
+            cfo_ratio = safe_div(cfo0, opening_assets)
     gpa = safe_div(gp0, assets0)
     sta = safe_div(ni0 - cfo0, assets0) if ni0 is not None and cfo0 is not None else None
     cash = value(row, "cash_y0")
@@ -953,53 +959,24 @@ def company_calculation_rows(row):
     return [
         {"Measure":"GPA", "Course formula":"(Revenue − COGS) ÷ Total Assets", "Substitution / inputs":f"({fmt_input(rev0)} − {fmt_input(cogs0)}) ÷ {fmt_input(assets0)}", "Recalculated":"—" if gpa is None else f"{gpa:.6f}", "Exported value":"—" if saved("GPA") is None else f"{saved('GPA'):.6f}"},
         {"Measure":"Book-to-Market", "Course formula":"Book Value of Common Equity ÷ Market Capitalization", "Substitution / inputs":f"Book equity {fmt_input(equity)} ({currency}) ÷ market cap {fmt_input(market_cap)} ({currency})", "Recalculated":"—" if bm is None else f"{bm:.6f}", "Exported value":"—" if saved("Book_to_Market") is None else f"{saved('Book_to_Market'):.6f}"},
+        {"Measure": SIGNALS["cfo"].label, "Course formula": SIGNALS["cfo"].formula,
+         "Substitution / inputs": f"{fmt_input(cfo0)} ÷ {fmt_input(opening_assets)}",
+         "Recalculated": "—" if cfo_ratio is None else f"{cfo_ratio:.6f}",
+         "Exported value": "—" if saved("cfo") is None else f"{saved('cfo'):.6f}"},
         {"Measure":"STA", "Course formula":"(Net Income − Operating Cash Flow) ÷ Total Assets", "Substitution / inputs":f"({fmt_input(ni0)} − {fmt_input(cfo0)}) ÷ {fmt_input(assets0)}", "Recalculated":"—" if sta is None else f"{sta:.6f}", "Exported value":"—" if saved("STA") is None else f"{saved('STA'):.6f}"},
         {"Measure":"SNOA", "Course formula":"(Operating Assets − Operating Liabilities) ÷ Total Assets", "Substitution / inputs":f"Operating assets {fmt_input(op_assets)}; operating liabilities {fmt_input(op_liabs)}; assets {fmt_input(assets0)}; consolidated equity {fmt_input(consolidated)}", "Recalculated":"—" if snoa is None else f"{snoa:.6f}", "Exported value":"—" if saved("SNOA") is None else f"{saved('SNOA'):.6f}"},
         {"Measure":"Altman Z", "Course formula":"0.012X1 + 0.014X2 + 0.033X3 + 0.006X4 + 0.999X5", "Substitution / inputs":f"X1={fmt_input(x1)}, X2={fmt_input(x2)}, X3={fmt_input(x3)}, X4={fmt_input(x4)} (market equity uses {currency} conversion), X5={fmt_input(x5)}", "Recalculated":"—" if z is None else f"{z:.6f}", "Exported value":"—" if saved("Altman_Z") is None else f"{saved('Altman_Z'):.6f}"},
     ]
-
-def f_score_breakdown(row):
-    def v(k, y=0): return value(row, f"{k}_y{y}")
-    import operator
-    rows = []
-    def add(name, label, formula, left, right, op):
-        calc = None if left is None or right is None else int(bool(op(left, right)))
-        saved = value(row, name)
-        check = "Unavailable" if calc is None or saved is None else ("Matches" if calc == saved else "Mismatch")
-        rows.append({"Signal":label, "Course check":formula,
-                     "Compared values":"Missing required input" if left is None or right is None else f"{left:,.4f} vs {right:,.4f}",
-                     "Recalculated":"Unavailable" if calc is None else str(calc),
-                     "Exported flag":"Unavailable" if saved is None else str(int(saved)), "Check":check})
-    ta1, ta2 = v("total_assets", 1), v("total_assets", 2)
-    ni0, ni1, cfo0 = v("net_income"), v("net_income", 1), v("operating_cash_flow")
-    roa0, roa1 = safe_div(ni0, ta1), safe_div(ni1, ta2)
-    cfoa0 = safe_div(cfo0, ta1)
-    add("F_ROA_positive", "ROA Positive", "NI y0 ÷ total assets y1 > 0", roa0, 0.0, operator.gt)
-    add("F_CFO_positive", "CFO Positive", "Operating cash flow y0 ÷ total assets y1 > 0", cfoa0, 0.0, operator.gt)
-    add("F_delta_ROA_positive", "ROA Improved", "ROA y0 > ROA y1", roa0, roa1, operator.gt)
-    add("F_CFO_exceeds_ROA", "CFO Exceeds ROA", "CFO / assets y1 > ROA y0", cfoa0, roa0, operator.gt)
-    lev0, lev1 = safe_div(v("long_term_debt"), v("total_assets")), safe_div(v("long_term_debt",1), v("total_assets",1))
-    add("F_leverage_decreased", "Leverage Decreased", "LT debt y0 / assets y0 < LT debt y1 / assets y1", lev0, lev1, operator.lt)
-    cr0, cr1 = safe_div(v("current_assets"), v("current_liabilities")), safe_div(v("current_assets",1), v("current_liabilities",1))
-    add("F_current_ratio_increased", "Current Ratio Increased", "Current ratio y0 > current ratio y1", cr0, cr1, operator.gt)
-    issue = value(row, "F_issuance_used")
-    issue_calc, issue_saved = (None if issue is None else int(issue <= 0)), value(row,"F_no_net_equity_issue")
-    issue_check = "Unavailable" if issue_calc is None or issue_saved is None else ("Matches" if issue_calc == issue_saved else "Mismatch")
-    rows.append({"Signal":"No Net Equity Issue", "Course check":"Net common stock issuance y0 ≤ 0", "Compared values":"Missing required input" if issue is None else fmt_input(issue), "Recalculated":"Unavailable" if issue_calc is None else str(issue_calc), "Exported flag":"Unavailable" if issue_saved is None else str(int(issue_saved)), "Check":issue_check})
-    def gross_margin(y):
-        rev, cogs = v("revenue",y), v("cogs",y)
-        gp = rev-cogs if rev is not None and cogs is not None else None
-        return safe_div(gp,rev)
-    add("F_gross_margin_increased", "Gross Margin Increased", "Gross margin y0 > gross margin y1", gross_margin(0), gross_margin(1), operator.gt)
-    add("F_asset_turnover_increased", "Asset Turnover Increased", "Revenue y0 / assets y1 > revenue y1 / assets y2", safe_div(v("revenue"),ta1), safe_div(v("revenue",1),ta2), operator.gt)
-    return rows
 
 base["BUY_score_live"] = rank_score(base, buy_inputs, [True, True, True])
 base["SELL_score_live"] = rank_score(base, sell_inputs, [True, True, False])
 
 # Adjustable BUY thresholds.
 score_buy = st.sidebar.slider("Minimum BUY composite score", 0.0, 1.0, 0.70, 0.01, key="score_buy")
-min_fscore = st.sidebar.slider("Minimum F_SCORE", 0, 9, 6, 1, key="min_fscore")
+min_cfo_pct = st.sidebar.slider(
+    "Minimum CFO / opening assets (%)", -100, 200, 0, key="min_cfo_to_opening_assets_pct",
+    help=ratio_help("cfo"),
+)
 gpa_min = st.sidebar.slider("Minimum GPA", -1.0, 2.0, 0.0, 0.01, key="gpa_min")
 bm_min = st.sidebar.slider("Minimum Book-to-Market", -1.0, 3.0, 0.0, 0.01, key="bm_min")
 
@@ -1012,7 +989,7 @@ flags_required = st.sidebar.slider("Required SELL red flags", 1, 3, 2, 1, key="f
 
 buy = base[
     base["BUY_score_live"].ge(score_buy)
-    & base["F_SCORE"].ge(min_fscore)
+    & base["cfo"].ge(min_cfo_pct / 100)
     & base["GPA"].ge(gpa_min)
     & base["Book_to_Market"].ge(bm_min)
 ].copy()
@@ -1051,10 +1028,10 @@ sell_ranked = sell.copy()
 sell_ranked.insert(0, "Rank", range(1, len(sell_ranked) + 1))
 
 def buy_table(frame):
-    view = frame[["Rank", "ticker", "company_name", "sector", "GPA", "Book_to_Market", "F_SCORE", "BUY_score_live"]].copy()
+    view = frame[["Rank", "ticker", "company_name", "sector", "GPA", "Book_to_Market", "cfo", "BUY_score_live"]].copy()
     view["Rating"] = "BUY"
     view["Composite (%)"] = view["BUY_score_live"].map(lambda x: f"{x:.1%}")
-    view = view[["Rating", "Rank", "Composite (%)", "company_name", "ticker", "sector", "GPA", "Book_to_Market", "F_SCORE"]]
+    view = view[["Rating", "Rank", "Composite (%)", "company_name", "ticker", "sector", "GPA", "Book_to_Market", "cfo"]]
     return view.rename(columns={"company_name":"Company", "ticker":"Ticker", "sector":"Sector", "Book_to_Market":"Book-to-Market"})
 
 def sell_table(frame):
@@ -1068,7 +1045,7 @@ def sell_table(frame):
 SCREEN_RATIO_HELP = {
     "GPA": st.column_config.NumberColumn(format="percent", help=ratio_help("gpa")),
     "Book-to-Market": st.column_config.NumberColumn(format="percent", help=ratio_help("book_to_market")),
-    "F_SCORE": st.column_config.NumberColumn("F-score", help=ratio_help("F_SCORE")),
+    "cfo": st.column_config.NumberColumn(SIGNALS["cfo"].label, format="percent", help=ratio_help("cfo")),
     "STA": st.column_config.NumberColumn(format="percent", help=ratio_help("sta")),
     "SNOA": st.column_config.NumberColumn(format="percent", help=ratio_help("SNOA")),
     "Altman Z": st.column_config.NumberColumn(format="%.2f", help=ratio_help("Altman_Z")),
@@ -1410,7 +1387,7 @@ with top_tab:
     buy_col, sell_col = st.columns(2)
     with buy_col:
         st.markdown('<h2 class="buy-title">Top 5 BUY candidates</h2>', unsafe_allow_html=True)
-        st.caption("BUY candidates meet your filters and rank well on GPA (profitability), B/M (relative value), and F_SCORE (financial strength).")
+        st.caption("BUY candidates meet your filters and rank well on gross profitability, book-to-market, and operating cash flow relative to opening assets.")
         if buy.empty:
             st.write("No companies meet the current BUY filters.")
         else:
@@ -1463,18 +1440,17 @@ with company_tab:
         st.markdown(f"### {row.get('company_name', selected)} ({selected})")
         profile_metrics = universe_signals.assign(
             book_to_market=recommendation_universe["Book_to_Market"],
-            F_SCORE=recommendation_universe["F_SCORE"], SNOA=recommendation_universe["SNOA"],
+            SNOA=recommendation_universe["SNOA"],
             Altman_Z=recommendation_universe["Altman_Z"],
         )
         peers = profile_metrics.loc[recommendation_universe["sector"].eq(row["sector"])]
         medians = peers.median().where(peers.count().ge(5))
         profile_value = profile_metrics.loc[row.name]
         k1, k2, k3, k4 = st.columns(4)
-        for panel, key in zip((k1, k2, k3, k4), ("gpa", "book_to_market", "F_SCORE", "Altman_Z")):
+        for panel, key in zip((k1, k2, k3, k4), ("gpa", "book_to_market", "cfo", "Altman_Z")):
             amount = profile_value[key]
             formatted = (
-                "—" if pd.isna(amount) else f"{amount:.0f}/9" if key == "F_SCORE"
-                else f"{amount:.2f}" if key == "Altman_Z" else f"{amount:.2%}"
+                "—" if pd.isna(amount) else f"{amount:.2f}" if key == "Altman_Z" else f"{amount:.2%}"
             )
             panel.metric(RATIO_DETAILS[key][0], formatted, help=ratio_help(key, medians[key]))
         k5, k6, k7, k8 = st.columns(4)
@@ -1537,7 +1513,7 @@ with company_tab:
         st.subheader("Strengths and weaknesses")
         st.caption(f"Compared with {row['sector']} peers in the dataset, using ratios with at least five reported values.")
         findings = []
-        for key in ("gpa", "sta", "roa", "cfo", "liabilities", "normalized_earnings_yield", "F_SCORE", "Altman_Z"):
+        for key in ("gpa", "sta", "roa", "cfo", "liabilities", "normalized_earnings_yield", "Altman_Z"):
             amount = profile_value[key]
             sector_median = medians[key]
             if pd.isna(amount) or pd.isna(sector_median):
@@ -1546,7 +1522,7 @@ with company_tab:
             peer_values = peers[key].dropna()
             better = peer_values.lt(amount) if high else peer_values.gt(amount)
             percentile = (better.sum() + 0.5 * peer_values.eq(amount).sum()) / len(peer_values)
-            format_string = ".2f" if key in {"F_SCORE", "Altman_Z"} else ".2%"
+            format_string = ".2f" if key == "Altman_Z" else ".2%"
             findings.append((percentile, RATIO_DETAILS[key][0], format(amount, format_string), format(sector_median, format_string)))
         strength_col, weakness_col = st.columns(2)
         for panel, label, color, entries in [
@@ -1567,7 +1543,7 @@ with company_tab:
         period_dates["Fiscal period end"] = period_dates["Fiscal period end"].fillna("Not reported by Yahoo")
         st.dataframe(period_dates, width="stretch", hide_index=True)
         with st.expander("Calculation breakdown for this company", expanded=True):
-            ratios_view, score_view, ranking_view = st.tabs(["Ratios", "F-score checks", "BUY / SELL scores"])
+            ratios_view, ranking_view = st.tabs(["Ratios", "BUY / SELL scores"])
 
             with ratios_view:
                 measures = {item["Measure"]: item for item in company_calculation_rows(row)}
@@ -1598,29 +1574,6 @@ with company_tab:
                 elif not can_recalculate and exported != "—":
                     st.caption("Saved value shown. The source does not include every input needed to verify it.")
 
-            with score_view:
-                flags = pd.DataFrame(f_score_breakdown(row))
-                f_total = value(row, "F_SCORE")
-                if f_total is not None:
-                    st.metric("Piotroski F-score", f"{int(f_total)}/9")
-                flags["Result"] = flags["Recalculated"].map({"1": "Pass", "0": "Fail"}).fillna("Unavailable")
-                flags.loc[flags["Check"].eq("Mismatch"), "Result"] = "Check discrepancy"
-                result_colors = {"Pass": "#17603e", "Fail": "#a52d35", "Check discrepancy": "#a9472b"}
-                display_flags = flags[["Signal", "Result", "Course check"]]
-                st.dataframe(
-                    display_flags.style.map(
-                        lambda result: f"color: {result_colors[result]}; font-weight: 700;"
-                        if result in result_colors else "", subset=["Result"],
-                    ),
-                    width="stretch", hide_index=True,
-                )
-                if flags["Check"].eq("Mismatch").any():
-                    st.warning("A recalculated signal differs from its saved flag.")
-                with st.expander("Show F-score inputs and saved flags"):
-                    st.dataframe(
-                        flags[["Signal", "Compared values", "Exported flag"]], width="stretch", hide_index=True,
-                    )
-
             with ranking_view:
                 if not in_screen:
                     st.caption("This company is outside the current screener filters.")
@@ -1628,7 +1581,7 @@ with company_tab:
                     st.caption("Each score averages three percentile ranks among companies in the current filter.")
                     buy_panel, sell_panel = st.columns(2)
                     composites = [
-                        (buy_panel, "BUY", "buy-title", "BUY_score_live", buy_inputs, ["GPA", "Book-to-Market", "F-score"]),
+                        (buy_panel, "BUY", "buy-title", "BUY_score_live", buy_inputs, ["GPA", "Book-to-Market", SIGNALS["cfo"].label]),
                         (sell_panel, "SELL risk", "sell-title", "SELL_score_live", sell_inputs, ["STA", "SNOA", "Altman Z risk"]),
                     ]
                     for panel, name, color, score_key, inputs, labels in composites:
@@ -1651,34 +1604,21 @@ with company_tab:
                                 )},
                             )
 
-        with st.expander("Raw financial inputs and saved F-score flags"):
-            raw_inputs, raw_flags = st.tabs(["Latest annual inputs", "Saved F-score flags"])
-            with raw_inputs:
-                st.caption(f"Statement currency · {row.get('financial_currency') if pd.notna(row.get('financial_currency')) else 'Unknown'}")
-                friendly = {
-                    "cogs": "Cost of goods sold",
-                    "ebit": "EBIT",
-                }
-                exported_inputs = []
-                for column in row.index:
-                    if column.endswith("_y0"):
-                        name = column.removesuffix("_y0")
-                        exported_inputs.append({
-                            "Financial input": friendly.get(name, name.replace("_", " ").capitalize()),
-                            "Reported value": fmt_input(value(row, column)),
-                        })
-                st.dataframe(pd.DataFrame(exported_inputs), width="stretch", hide_index=True)
-            with raw_flags:
-                saved_flags = []
-                for column in row.index:
-                    if column.startswith("F_") and column != "F_SCORE":
-                        flag = value(row, column)
-                        saved_flags.append({
-                            "Signal": column.removeprefix("F_").replace("_", " ").capitalize()
-                            .replace("roa", "ROA").replace("cfo", "CFO"),
-                            "Flag": str(int(flag)) if flag in (0, 1) else "—",
-                        })
-                st.dataframe(pd.DataFrame(saved_flags), width="stretch", hide_index=True)
+        with st.expander("Raw financial inputs"):
+            st.caption(f"Statement currency · {row.get('financial_currency') if pd.notna(row.get('financial_currency')) else 'Unknown'}")
+            friendly = {
+                "cogs": "Cost of goods sold",
+                "ebit": "EBIT",
+            }
+            exported_inputs = []
+            for column in row.index:
+                if column.endswith("_y0"):
+                    name = column.removesuffix("_y0")
+                    exported_inputs.append({
+                        "Financial input": friendly.get(name, name.replace("_", " ").capitalize()),
+                        "Reported value": fmt_input(value(row, column)),
+                    })
+            st.dataframe(pd.DataFrame(exported_inputs), width="stretch", hide_index=True)
 
 with research_tab:
     st.subheader("Research workspace")
@@ -1707,16 +1647,16 @@ with conclusion_tab:
             buy_percentiles = {
                 "GPA": peer_buy["GPA"].rank(pct=True, method="average").get(top_buy.name, np.nan),
                 "Book-to-Market": peer_buy["Book_to_Market"].rank(pct=True, method="average").get(top_buy.name, np.nan),
-                "F_SCORE": peer_buy["F_SCORE"].rank(pct=True, method="average").get(top_buy.name, np.nan),
+                "cfo": peer_buy["cfo"].rank(pct=True, method="average").get(top_buy.name, np.nan),
             }
             st.markdown(f"**{top_buy['company_name']} ({top_buy['ticker']}) — highest BUY composite under the current filters ({top_buy['BUY_score_live']:.0%}).**")
             st.write(
                 f"GPA is {top_buy['GPA']:.3f} ({buy_percentiles['GPA']:.0%} percentile), "
                 f"Book-to-Market is {top_buy['Book_to_Market']:.3f} ({buy_percentiles['Book-to-Market']:.0%} percentile), "
-                f"and F_SCORE is {top_buy['F_SCORE']:.0f}/9 ({buy_percentiles['F_SCORE']:.0%} percentile) among companies with complete BUY inputs in the filtered peer set."
+                f"and CFO / opening assets is {top_buy['cfo']:.2%} ({buy_percentiles['cfo']:.0%} percentile) among companies with complete BUY inputs in the filtered peer set."
             )
             st.write(
-                "**Conclusion:** Together, these results suggest strong gross profitability, relatively high book value compared with market value, and positive financial signals. "
+                "**Conclusion:** Together, these results suggest strong gross profitability, relatively high book value compared with market value, and strong operating cash flow relative to opening assets. "
                 f"Based on this screen, I would consider {top_buy['ticker']} a candidate for further research as a potential investment. "
                 "This ranking does not prove that its shares are undervalued or account for factors outside the measures used."
             )
@@ -1767,7 +1707,7 @@ with method_tab:
     buy_method, sell_method = st.columns(2)
     with buy_method:
         st.markdown('<h4 class="buy-title">BUY</h4>', unsafe_allow_html=True)
-        st.markdown("**Gross profitability · Book-to-market · Piotroski F-score**")
+        st.markdown("**Gross profitability · Book-to-market · CFO / opening assets**")
         st.caption("The three percentile ranks carry equal weight. A company also needs to pass your minimum score and ratio thresholds.")
     with sell_method:
         st.markdown('<h4 class="sell-title">SELL risk</h4>', unsafe_allow_html=True)
@@ -1779,10 +1719,8 @@ with method_tab:
     st.info(ratio_help(ratio))
     with st.expander("Course calculation details and exclusions"):
         st.markdown(
-            "**Piotroski F-score** checks positive ROA, positive operating cash flow scaled by assets, improving ROA, "
-            "cash flow above ROA, declining long-term debt relative to assets, improving current ratio, no net equity issuance, "
-            "improving gross margin, and improving asset turnover. The app uses a positive change for the ROA test. "
-            "The Class 5 slide prints a different threshold without specifying its units."
+            "**CFO / opening assets** divides annual operating cash flow by total assets at the previous fiscal year-end. "
+            "The ratio requires consecutive annual periods and a positive opening asset balance."
         )
         st.markdown(
             "**SNOA** uses operating assets equal to assets less cash. Operating liabilities subtract short- and long-term debt, "
@@ -1808,7 +1746,7 @@ with coverage_tab:
     coverage_measures = {
         "Gross profitability": recommendation_universe["GPA"],
         "Book-to-market": recommendation_universe["Book_to_Market"],
-        "Piotroski F-score": recommendation_universe["F_SCORE"],
+        SIGNALS["cfo"].label: recommendation_universe["cfo"],
         "Scaled total accruals": recommendation_universe["STA"],
         "Scaled net operating assets": recommendation_universe["SNOA"],
         "Altman Z": recommendation_universe["Altman_Z"],
