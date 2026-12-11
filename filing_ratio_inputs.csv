@@ -354,6 +354,15 @@ ATXG,retained_earnings_y1,2025-03-31,USD,-13663790.0,,,https://finance.yahoo.com
 ATXG,retained_earnings_y2,2024-03-31,USD,-8569190.0,,,https://finance.yahoo.com/quote/ATXG/balance-sheet/ [RetainedEarnings],total_assets_y2,52338748.0
 ATXG,short_term_debt_y1,2025-03-31,USD,1708430.0,,,https://finance.yahoo.com/quote/ATXG/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,49167337.0
 ATXG,short_term_debt_y2,2024-03-31,USD,2646913.0,,,https://finance.yahoo.com/quote/ATXG/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,52338748.0
+AUPH,cash_y1,2024-12-31,USD,83433000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,550645000.0
+AUPH,cash_y2,2023-12-31,USD,48875000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,548062000.0
+AUPH,ebit_y0,2025-12-31,USD,118487000.0,,,https://finance.yahoo.com/quote/AUPH/financials/ [EBIT],net_income_y0,287202000.0
+AUPH,ebit_y1,2024-12-31,USD,12283000.0,,,https://finance.yahoo.com/quote/AUPH/financials/ [EBIT],net_income_y1,5752000.0
+AUPH,long_term_debt_y2,2023-12-31,USD,82009000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [LongTermDebtAndCapitalLeaseObligation],total_assets_y2,548062000.0
+AUPH,retained_earnings_y1,2024-12-31,USD,-936570000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [RetainedEarnings],total_assets_y1,550645000.0
+AUPH,retained_earnings_y2,2023-12-31,USD,-942322000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [RetainedEarnings],total_assets_y2,548062000.0
+AUPH,short_term_debt_y1,2024-12-31,USD,15072000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,550645000.0
+AUPH,short_term_debt_y2,2023-12-31,USD,15598000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,548062000.0
 AVTX,cash_y1,2024-12-31,USD,134546000.0,,,https://finance.yahoo.com/quote/AVTX/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,150732000.0
 AVTX,cash_y2,2023-12-31,USD,7415000.0,,,https://finance.yahoo.com/quote/AVTX/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,20993000.0
 AVTX,common_stock_issuance_y0,2025-12-31,USD,14762000.0,,,https://finance.yahoo.com/quote/AVTX/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-51458000.0
@@ -1506,6 +1515,17 @@ SLAB,total_assets_y0,2026-01-03,USD,1269317000.0,0001038074,0001038074-26-000005
 SLAB,total_assets_y1,2024-12-28,USD,1222674000.0,0001038074,0001038074-25-000003,Assets,total_liabilities_y1,142653000.0
 SLAB,total_assets_y2,2023-12-30,USD,1443056000.0,0001038074,0001104659-24-025535,Assets,total_liabilities_y2,234374000.0
 SOLV,short_term_debt_y0,2025-12-31,USD,0.0,0001964738,0001964738-26-000007,DebtCurrent,total_assets_y0,14294000000.0
+TBL.TO,cash_y1,2024-12-31,CAD,192445000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,690037000.0
+TBL.TO,cash_y2,2023-12-31,CAD,152760000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,620790000.0
+TBL.TO,current_assets_y0,2025-12-31,CAD,388951000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentAssets],total_assets_y0,520507000.0
+TBL.TO,current_assets_y1,2024-12-31,CAD,530463000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentAssets],total_assets_y1,690037000.0
+TBL.TO,current_assets_y2,2023-12-31,CAD,466630000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentAssets],total_assets_y2,620790000.0
+TBL.TO,long_term_debt_y2,2023-12-31,CAD,89848000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [LongTermDebtAndCapitalLeaseObligation],total_assets_y2,620790000.0
+TBL.TO,retained_earnings_y1,2024-12-31,CAD,322935000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [RetainedEarnings],total_assets_y1,690037000.0
+TBL.TO,retained_earnings_y2,2023-12-31,CAD,275322000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [RetainedEarnings],total_assets_y2,620790000.0
+TBL.TO,short_term_debt_y1,2024-12-31,CAD,6015000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,690037000.0
+TBL.TO,short_term_debt_y2,2023-12-31,CAD,5527000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,620790000.0
+TBL.TO,stock_repurchase_y0,2025-12-31,CAD,0.0,,,https://finance.yahoo.com/quote/TBL.TO/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,60585000.0
 TFII,retained_earnings_y0,2025-12-31,USD,1777983000.0,0001588823,0001193125-26-054689,RetainedEarnings,total_assets_y0,7509235000.0
 TIMB,retained_earnings_y0,2025-12-31,BRL,10192763000.0,0001826168,0001292814-26-001915,RetainedEarnings,total_assets_y0,56939179000.0
 TM,net_income_y1,2025-03-31,JPY,4765086000000.0,0001094517,0001193125-25-142326,ProfitLossAttributableToOwnersOfParent,operating_cash_flow_y1,3696934000000.0
