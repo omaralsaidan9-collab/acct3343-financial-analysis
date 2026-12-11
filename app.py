@@ -688,10 +688,11 @@ def explorer_groups(labels, counts):
     sell_mask = u["SELL_score"].ge(s.get("score_sell", .70)) & flags.ge(s.get("flags_required", 2))
     buys = buy_mask.groupby(labels).sum().reindex(counts.index, fill_value=0)
     sells = sell_mask.groupby(labels).sum().reindex(counts.index, fill_value=0)
+    neither = (~(buy_mask | sell_mask)).groupby(labels).sum().reindex(counts.index, fill_value=0)
     ranks = buys.rank(method="min", ascending=False).astype(int)
     return [
         {"label": label, "count": int(count), "buys": int(buys[label]),
-         "sells": int(sells[label]), "buyRank": int(ranks[label]), "rankTotal": len(counts)}
+         "sells": int(sells[label]), "neither": int(neither[label]), "buyRank": int(ranks[label]), "rankTotal": len(counts)}
         for label, count in counts.items()
     ]
 country_path = ROOT / "issuer_countries.csv"
