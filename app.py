@@ -240,6 +240,47 @@ df["earnings_yield_currency"] = df["ticker"].map(earnings_snapshot["currency"])
 recommendation_universe = df
 universe_signals = calculate_signals(recommendation_universe)
 recommendation_universe["liabilities_to_assets"] = universe_signals["liabilities"]
+
+# Additional measures reuse the verified annual statement inputs.
+def positive_denominator_ratio(numerator, denominator):
+    n = pd.to_numeric(numerator, errors="coerce")
+    d = pd.to_numeric(denominator, errors="coerce")
+    return n.div(d.where(d.gt(0))).replace([np.inf, -np.inf], np.nan)
+
+u = recommendation_universe
+universe_signals["net_margin"] = positive_denominator_ratio(u["net_income_y0"], u["revenue_y0"])
+universe_signals["asset_turnover"] = positive_denominator_ratio(u["revenue_y0"], u["total_assets_y0"])
+universe_signals["current_ratio"] = positive_denominator_ratio(u["current_assets_y0"], u["current_liabilities_y0"])
+for key in ("roa", "net_margin", "asset_turnover", "current_ratio"):
+    u[key] = universe_signals[key]
+
+BUY_CORE = ["GPA", "Book_to_Market", "cfo"]
+SELL_CORE = ["STA", "SNOA", "Altman_Z"]
+BUY_EXTRA = {"roa": .05, "net_margin": .05, "asset_turnover": .05}
+SELL_EXTRA = {"current_ratio": .15}
+
+def composite_components(frame, core, directions, extras, extra_high):
+    available = frame[core].notna().all(axis=1)
+    peers = frame.loc[available]
+    ranks = peers[core].rank(pct=True, method="average")
+    for key, high in zip(core, directions):
+        if not high:
+            ranks[key] = 1 - ranks[key]
+    baseline = ranks.mean(axis=1)
+    for key in extras:
+        rank = peers[key].rank(pct=True, method="average")
+        if not extra_high:
+            rank = 1 - rank
+        ranks[key] = rank.fillna(baseline)
+    return ranks
+
+def model_score(frame, core, directions, extras, extra_high):
+    components = composite_components(frame, core, directions, extras, extra_high)
+    weights = pd.Series({**{key: (1-sum(extras.values()))/len(core) for key in core}, **extras})
+    return components.mul(weights).sum(axis=1).reindex(frame.index)
+
+u["BUY_score"] = model_score(u, BUY_CORE, [True, True, True], BUY_EXTRA, True)
+u["SELL_score"] = model_score(u, SELL_CORE, [True, True, False], SELL_EXTRA, False)
 sector_yields = universe_signals["normalized_earnings_yield"].groupby(recommendation_universe["sector"])
 sector_ney_medians = sector_yields.median().where(sector_yields.count().ge(5))
 
@@ -279,6 +320,11 @@ RATIO_DETAILS = {
 }
 RATIO_DETAILS.update(EXTRA_METRICS)
 RATIO_DETAILS.update({
+    "net_margin": ("Net profit margin", "Net income ÷ revenue. Compare within industries.", True),
+    "asset_turnover": ("Asset turnover", "Revenue ÷ closing assets. Compare within industries.", True),
+    "current_ratio": ("Current ratio", "Current assets ÷ current liabilities. Low values may indicate liquidity risk.", True),
+})
+RATIO_DETAILS.update({
     "SNOA": ("Scaled net operating assets", "(Operating assets − operating liabilities) ÷ assets. Higher means more capital is tied up in net operating assets.", False),
     "Altman_Z": ("Altman Z", "Weighted combination of five profitability, liquidity, solvency and turnover inputs. Higher indicates lower modeled distress risk.", True),
 })
@@ -287,7 +333,7 @@ RATIO_DETAILS.update({
 def ratio_help(key, median=None):
     label, description, _ = RATIO_DETAILS[key]
     if median is not None and pd.notna(median):
-        benchmark = f"{median:.2f}" if key == "Altman_Z" else f"{median:.2%}"
+        benchmark = f"{median:.2f}" if key in ("Altman_Z", "current_ratio", "asset_turnover") else f"{median:.2%}"
         return f"{label}. {description} Sector median: {benchmark}."
     return f"{label}. {description}"
 
@@ -377,7 +423,7 @@ def comparison_rows(metrics):
             winner = comparable.max() if direction else comparable.min()
         for ticker, number in values.items():
             row[ticker] = (
-                "—" if pd.isna(number) else f"{number:.2f}" if metric == "Altman_Z" else f"{number:.2%}"
+                "—" if pd.isna(number) else f"{number:.2f}" if metric in ("Altman_Z", "current_ratio", "asset_turnover") else f"{number:.2%}"
             )
             style[ticker] = "background-color: #e0f0e6; color: #17603e; font-weight: 700;" if winner is not None and number == winner else ""
         display[label] = row
@@ -385,10 +431,10 @@ def comparison_rows(metrics):
     return display, shades
 
 
-def render_comparison(key):
+def render_comparison(key, eligible_tickers=None):
     st.subheader("Compare companies")
     tickers = st.multiselect(
-        "Choose two or three companies", sorted(company_names), max_selections=3,
+        "Choose two or three companies", sorted(company_names if eligible_tickers is None else eligible_tickers), max_selections=3,
         key=f"{key}_tickers", format_func=company_option,
     )
     if len(tickers) < 2:
@@ -1032,8 +1078,8 @@ def company_calculation_rows(row):
         {"Measure":"Altman Z", "Course formula":"0.012X1 + 0.014X2 + 0.033X3 + 0.006X4 + 0.999X5", "Substitution / inputs":f"X1={fmt_input(x1)}, X2={fmt_input(x2)}, X3={fmt_input(x3)}, X4={fmt_input(x4)} (market equity uses {currency} conversion), X5={fmt_input(x5)}", "Recalculated":"—" if z is None else f"{z:.6f}", "Exported value":"—" if saved("Altman_Z") is None else f"{saved('Altman_Z'):.6f}"},
     ]
 
-base["BUY_score_live"] = rank_score(base, buy_inputs, [True, True, True])
-base["SELL_score_live"] = rank_score(base, sell_inputs, [True, True, False])
+base["BUY_score_live"] = model_score(base, BUY_CORE, [True, True, True], BUY_EXTRA, True)
+base["SELL_score_live"] = model_score(base, SELL_CORE, [True, True, False], SELL_EXTRA, False)
 
 # Adjustable BUY thresholds.
 score_buy = st.sidebar.slider("Minimum BUY composite score", 0.0, 1.0, 0.70, 0.01, key="score_buy")
@@ -1263,6 +1309,8 @@ if sector_screen_tab.open and screener_tab.open:
                 "Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield", sector_ney_medians.get(sector)),
             ),
         })
+        with st.expander("Compare companies in this sector"):
+            render_comparison(f"sector_screen_compare_{sector}", sector_rows["ticker"].tolist())
         with st.expander("Compare sector valuations"):
             valuation = recommendation_universe[["sector", "Book_to_Market"]].join(
                 universe_signals["normalized_earnings_yield"]
@@ -1396,8 +1444,8 @@ def render_sector_distribution(distribution):
 
 
 with compare_tab:
-    compare_companies_tab, compare_sectors_tab = st.tabs(
-        ["Compare Companies", "Compare Sectors"], key="compare_mode", on_change="rerun",
+    compare_sectors_tab, compare_companies_tab = st.tabs(
+        ["Compare Sectors", "Compare Companies"], key="compare_mode", on_change="rerun",
     )
     with compare_companies_tab:
         render_comparison("screener_comparison")
@@ -1412,6 +1460,9 @@ with compare_tab:
                     distribution[side] = counts.reindex(distribution.index, fill_value=0)
                 render_sector_comparison(distribution)
                 render_sector_distribution(distribution)
+                with st.expander("Compare companies within a sector", expanded=True):
+                    peer_sector = st.selectbox("Choose sector for company comparison", distribution.index.tolist(), key="compare_peer_sector")
+                    render_comparison(f"sector_compare_{peer_sector}", base.loc[sector_labels.loc[base.index].eq(peer_sector), "ticker"].tolist())
 
 with strategy_tab:
     st.subheader("Accounting signal ranker")
@@ -1606,7 +1657,7 @@ with ney_tab:
         })
 
 with top_tab:
-    st.caption("Composite (%) is the average of three peer-relative ranks, not a return forecast. Rankings update with your filters.")
+    st.caption("Composite: 85% original course signals and 15% supplemental signals. Missing supplemental inputs use the core score; rankings are not return forecasts.")
     top_count = st.radio(
         "Candidates per list", [5, 10, 25], format_func=lambda count: f"Top {count}",
         horizontal=True, key="top_candidate_count",
@@ -1614,14 +1665,14 @@ with top_tab:
     buy_col, sell_col = st.columns(2)
     with buy_col:
         st.markdown(f'<h2 class="buy-title">Top {top_count} BUY candidates</h2>', unsafe_allow_html=True)
-        st.caption("BUY candidates meet your filters and rank well on gross profitability, book-to-market, and operating cash flow relative to opening assets.")
+        st.caption("BUY: 85% gross profitability, book-to-market and CFO; 5% each ROA, net margin and asset turnover. Existing cutoffs still apply.")
         if buy.empty:
             st.write("No companies meet the current BUY filters.")
         else:
             render_candidate_table(buy_ranked.head(top_count), "BUY")
     with sell_col:
         st.markdown(f'<h2 class="sell-title">Top {top_count} SELL risk candidates</h2>', unsafe_allow_html=True)
-        st.caption("SELL risk candidates meet your chosen number of risk criteria: high STA, high SNOA, and/or low Altman Z. This is not a valuation judgment.")
+        st.caption("SELL risk: 85% STA, SNOA and Altman Z risk; 15% low current ratio. Existing red-flag requirements still apply.")
         if sell.empty:
             st.write("No companies meet the current SELL filters.")
         else:
@@ -1690,6 +1741,11 @@ with company_tab:
         k8.metric("Trading currency", str(row["currency"]) if pd.notna(row["currency"]) else "Unknown",
                   help="Currency of the listed shares; financial statement currency may differ.")
         st.caption(f"Statement currency: {row['financial_currency'] if pd.notna(row['financial_currency']) else 'Unknown'}")
+        with st.expander("Additional profitability and liquidity ratios"):
+            for panel, key in zip(st.columns(4), ("roa", "net_margin", "asset_turnover", "current_ratio")):
+                amount = profile_value[key]
+                shown = "—" if pd.isna(amount) else f"{amount:.2f}x" if key in ("asset_turnover", "current_ratio") else f"{amount:.2%}"
+                panel.metric(RATIO_DETAILS[key][0], shown, help=ratio_help(key, medians[key]))
         neyield = profile_value["normalized_earnings_yield"]
         ne_sector = medians["normalized_earnings_yield"]
         ny, avg, median = st.columns(3)
@@ -1808,7 +1864,7 @@ with company_tab:
                 if not in_screen:
                     st.caption("This company is outside the current screener filters.")
                 else:
-                    st.caption("Each score averages three percentile ranks among companies in the current filter.")
+                    st.caption("Each score uses 85% core ranks and 15% supplemental ranks; missing supplemental inputs use the core average.")
                     buy_panel, sell_panel = st.columns(2)
                     composites = [
                         (buy_panel, "BUY", "buy-title", "BUY_score_live", buy_inputs, ["GPA", "Book-to-Market", SIGNALS["cfo"].label]),
@@ -1822,11 +1878,11 @@ with company_tab:
                             if pd.isna(score):
                                 st.caption("At least one input is missing.")
                                 continue
-                            peers = base.loc[base[inputs].notna().all(axis=1), inputs]
-                            ranks = peers.rank(pct=True, method="average").loc[row.name]
-                            if name == "SELL risk":
-                                ranks.loc["Altman_Z"] = 1 - ranks["Altman_Z"]
-                            contributions = pd.DataFrame({"Measure": labels, "Peer percentile": ranks.to_numpy()})
+                            is_buy = name == "BUY"
+                            extras = BUY_EXTRA if is_buy else SELL_EXTRA
+                            ranks = composite_components(base, inputs, [True, True, is_buy], extras, is_buy).loc[row.name]
+                            weights = [(1-sum(extras.values()))/len(inputs)]*len(inputs) + list(extras.values())
+                            contributions = pd.DataFrame({"Measure": labels + [RATIO_DETAILS[k][0] for k in extras], "Peer percentile": ranks.to_numpy(), "Weight": [f"{w:.1%}" for w in weights]})
                             st.dataframe(
                                 contributions, hide_index=True, width="stretch",
                                 column_config={"Peer percentile": st.column_config.ProgressColumn(
@@ -1938,11 +1994,11 @@ with method_tab:
     with buy_method:
         st.markdown('<h4 class="buy-title">BUY</h4>', unsafe_allow_html=True)
         st.markdown("**Gross profitability · Book-to-market · CFO / opening assets**")
-        st.caption("The three percentile ranks carry equal weight. A company also needs to pass your minimum score and ratio thresholds.")
+        st.caption("85% equally split among core ranks; 5% each for ROA, net margin and asset turnover. Original thresholds remain.")
     with sell_method:
         st.markdown('<h4 class="sell-title">SELL risk</h4>', unsafe_allow_html=True)
         st.markdown("**High accruals · High net operating assets · Low Altman Z**")
-        st.caption("The three risk percentiles carry equal weight. A company also needs to meet your minimum score and required number of red flags.")
+        st.caption("85% equally split among core risk ranks; 15% for low current ratio. Original red-flag requirements remain. Missing supplemental values use the core average.")
 
     st.subheader("Ratio reference")
     ratio = st.selectbox("Choose a ratio", list(RATIO_DETAILS), format_func=lambda key: RATIO_DETAILS[key][0], key="method_ratio")
@@ -1981,6 +2037,7 @@ with coverage_tab:
         "Scaled net operating assets": recommendation_universe["SNOA"],
         "Altman Z": recommendation_universe["Altman_Z"],
         "Liabilities / assets": universe_signals["liabilities"],
+        **{RATIO_DETAILS[k][0]: universe_signals[k] for k in ("roa", "net_margin", "asset_turnover", "current_ratio")},
         "Reported annual or trailing EPS": recommendation_universe["ticker"].where(
             recommendation_universe["ticker"].isin(latest_reported_eps.index.union(trailing_eps_snapshot.index))
         ),
