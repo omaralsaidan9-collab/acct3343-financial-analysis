@@ -9,6 +9,7 @@ ABAT,retained_earnings_y1,2025-06-30,USD,-260090957.0,,,https://finance.yahoo.co
 ABAT,retained_earnings_y2,2024-06-30,USD,-213328332.0,,,https://finance.yahoo.com/quote/ABAT/balance-sheet/ [RetainedEarnings],total_assets_y2,77675132.0
 ABAT,short_term_debt_y1,2025-06-30,USD,7845618.0,,,https://finance.yahoo.com/quote/ABAT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,84457791.0
 ABAT,short_term_debt_y2,2024-06-30,USD,6501664.0,,,https://finance.yahoo.com/quote/ABAT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,77675132.0
+ABEV,retained_earnings_y0,2025-12-31,BRL,54222078000.0,,,https://stockanalysis.com/stocks/abev/financials/balance-sheet/ [Retained Earnings],total_assets_y0,145087200000.0
 ABLV,cash_y1,2024-12-31,USD,15191995.0,,,https://finance.yahoo.com/quote/ABLV/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,47630015.0
 ABLV,cash_y2,2023-12-31,USD,13328156.0,,,https://finance.yahoo.com/quote/ABLV/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,54906695.0
 ABLV,long_term_debt_y1,2024-12-31,USD,2180694.0,,,https://finance.yahoo.com/quote/ABLV/balance-sheet/ [LongTermDebtAndCapitalLeaseObligation],total_assets_y1,47630015.0
@@ -41,6 +42,8 @@ ADSE,retained_earnings_y1,2024-12-31,EUR,-289156000.0,,,https://finance.yahoo.co
 ADSE,retained_earnings_y2,2023-12-31,EUR,-191198000.0,,,https://finance.yahoo.com/quote/ADSE/balance-sheet/ [RetainedEarnings],total_assets_y2,124408000.0
 ADSE,short_term_debt_y1,2024-12-31,EUR,14477000.0,,,https://finance.yahoo.com/quote/ADSE/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,145230000.0
 ADSE,short_term_debt_y2,2023-12-31,EUR,14761000.0,,,https://finance.yahoo.com/quote/ADSE/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,124408000.0
+ADTN,common_stock_issuance_y0,2025-12-31,USD,1829000.0,,,https://stockanalysis.com/stocks/adtn/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,129767000.0
+ADTN,stock_repurchase_y0,2025-12-31,USD,1478000.0,,,https://stockanalysis.com/stocks/adtn/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,129767000.0
 AEHL,cash_y1,2023-12-31,USD,538000.0,,,https://finance.yahoo.com/quote/AEHL/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,17114000.0
 AEHL,cash_y2,2022-12-31,USD,570492.658676,,,https://finance.yahoo.com/quote/AEHL/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,15944516.11033
 AEHL,common_stock_issuance_y0,2024-12-31,USD,12986000.0,,,https://finance.yahoo.com/quote/AEHL/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-15483000.0
@@ -72,6 +75,7 @@ AERT,retained_earnings_y2,2024-03-31,USD,-11668000.0,,,https://finance.yahoo.com
 AERT,short_term_debt_y1,2025-03-31,USD,9203000.0,,,https://finance.yahoo.com/quote/AERT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,39833000.0
 AERT,short_term_debt_y2,2024-03-31,USD,9152000.0,,,https://finance.yahoo.com/quote/AERT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,49407000.0
 AERT,stock_repurchase_y0,2026-03-31,USD,580000.0,,,https://finance.yahoo.com/quote/AERT/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,6772000.0
+AETR,ebit_y0,2025-12-31,USD,-19056000.0,,,https://stockanalysis.com/stocks/aetr/financials/income-statement/ [EBIT],revenue_y0,23318000.0
 AEYE,cash_y1,2024-12-31,USD,5651000.0,,,https://finance.yahoo.com/quote/AEYE/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,29766000.0
 AEYE,cash_y2,2023-12-31,USD,9236000.0,,,https://finance.yahoo.com/quote/AEYE/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,25495000.0
 AEYE,common_stock_issuance_y0,2025-12-31,USD,0.0,,,https://finance.yahoo.com/quote/AEYE/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,4753000.0
@@ -179,6 +183,8 @@ ALAB,long_term_debt_y0,2025-12-31,USD,0.0,,,https://finance.yahoo.com/quote/ALAB
 ALAB,long_term_debt_y1,2024-12-31,USD,0.0,,,https://finance.yahoo.com/quote/ALAB/balance-sheet/ [TotalDebt - CurrentDebtAndCapitalLeaseObligation],total_assets_y1,1054508000.0
 ALAB,long_term_debt_y2,2023-12-31,USD,0.0,,,https://finance.yahoo.com/quote/ALAB/balance-sheet/ [TotalDebt - CurrentDebtAndCapitalLeaseObligation],total_assets_y2,196292000.0
 ALAB,stock_repurchase_y0,2025-12-31,USD,0.0,,,https://finance.yahoo.com/quote/ALAB/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,319306000.0
+ALB,common_stock_issuance_y0,2025-12-31,USD,3240000.0,,,https://stockanalysis.com/stocks/alb/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,1282267000.0
+ALB,stock_repurchase_y0,2025-12-31,USD,7258000.0,,,https://stockanalysis.com/stocks/alb/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,1282267000.0
 ALC,cash_y0,2025-12-31,USD,1527000000.0,0001167379,0001167379-26-000014,CashAndCashEquivalents,total_assets_y0,31555000000.0
 ALC,reported_total_debt_y0,2025-12-31,USD,4737000000.0,0001167379,0001167379-26-000014,Borrowings,total_assets_y0,31555000000.0
 ALM,cash_y1,2024-12-31,CAD,5660000.0,,,https://finance.yahoo.com/quote/ALM/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,256349000.0
@@ -235,7 +241,12 @@ AMPL,retained_earnings_y2,2023-12-31,USD,-363530000.0,,,https://finance.yahoo.co
 AMPL,short_term_debt_y1,2024-12-31,USD,3812000.0,,,https://finance.yahoo.com/quote/AMPL/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,445911000.0
 AMPL,short_term_debt_y2,2023-12-31,USD,4571000.0,,,https://finance.yahoo.com/quote/AMPL/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,433684000.0
 AMPL,stock_repurchase_y0,2025-12-31,USD,30739000.0,,,https://finance.yahoo.com/quote/AMPL/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,29824000.0
+AMRX,common_stock_issuance_y0,2025-12-31,USD,1960000.0,,,https://stockanalysis.com/stocks/amrx/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,339992000.0
+AMRX,stock_repurchase_y0,2025-12-31,USD,22278000.0,,,https://stockanalysis.com/stocks/amrx/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,339992000.0
 AMZN,net_common_stock_issuance_y0,2025-12-31,USD,0.0,0001018724,0001018724-26-000004,Statement of cash flows and Note 8: no cash proceeds from common issuance or cash repurchases during fiscal 2025,operating_cash_flow_y0,139514000000.0
+ANGO,long_term_debt_y0,2026-05-31,USD,9260000.0,,,https://stockanalysis.com/stocks/ango/financials/balance-sheet/ [Long-Term Debt + Long-Term Leases],total_assets_y0,267163000.0
+ANGO,long_term_debt_y1,2025-05-31,USD,7906000.0,,,https://stockanalysis.com/stocks/ango/financials/balance-sheet/ [Long-Term Debt + Long-Term Leases],total_assets_y1,280144000.0
+ANGO,reported_total_debt_y0,2026-05-31,USD,10956000.0,,,https://stockanalysis.com/stocks/ango/financials/balance-sheet/ [Total Debt reconciled to reported debt and lease lines],total_assets_y0,267163000.0
 APPS,cash_y1,2025-03-31,USD,40084000.0,,,https://finance.yahoo.com/quote/APPS/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,812854000.0
 APPS,cash_y2,2024-03-31,USD,33605000.0,,,https://finance.yahoo.com/quote/APPS/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,865540000.0
 APPS,common_stock_issuance_y0,2026-03-31,USD,56809000.0,,,https://finance.yahoo.com/quote/APPS/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,41805000.0
@@ -246,7 +257,9 @@ APPS,retained_earnings_y1,2025-03-31,USD,-687442000.0,,,https://finance.yahoo.co
 APPS,retained_earnings_y2,2024-03-31,USD,-595343000.0,,,https://finance.yahoo.com/quote/APPS/balance-sheet/ [RetainedEarnings],total_assets_y2,865540000.0
 APPS,short_term_debt_y1,2025-03-31,USD,3390000.0,,,https://finance.yahoo.com/quote/APPS/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,812854000.0
 APPS,short_term_debt_y2,2024-03-31,USD,3038000.0,,,https://finance.yahoo.com/quote/APPS/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,865540000.0
+APWC,current_liabilities_y0,2025-12-31,USD,131822000.0,,,https://stockanalysis.com/stocks/apwc/financials/balance-sheet/ [Total Current Liabilities],total_assets_y0,381695000.0
 APWC,current_liabilities_y1,2024-12-31,USD,108022000.0,0001026980,0001026980-25-000002,CurrentLiabilities,total_assets_y1,339860000.0
+APWC,long_term_debt_y1,2024-12-31,USD,6297000.0,,,https://stockanalysis.com/stocks/apwc/financials/balance-sheet/ [Long-Term Debt + Long-Term Leases],total_assets_y1,339860000.0
 APYX,common_equity_y0,2025-12-31,USD,14540000.0,0000719135,0001437749-26-007471,"Total parent stockholders equity, no outstanding preferred shares",total_assets_y0,66840000.0
 ARAY,cash_y1,2025-06-30,USD,57416000.0,,,https://finance.yahoo.com/quote/ARAY/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,470239000.0
 ARAY,cash_y2,2024-06-30,USD,68570000.0,,,https://finance.yahoo.com/quote/ARAY/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,468627000.0
@@ -260,6 +273,8 @@ ARAY,short_term_debt_y1,2025-06-30,USD,20109000.0,,,https://finance.yahoo.com/qu
 ARAY,short_term_debt_y2,2024-06-30,USD,13974000.0,,,https://finance.yahoo.com/quote/ARAY/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,468627000.0
 ARCB,current_liabilities_y0,2025-12-31,USD,656888000.0,0000894405,0001104659-26-019699,LiabilitiesCurrent,total_assets_y0,2452662000.0
 ARCB,current_liabilities_y1,2024-12-31,USD,665985000.0,0000894405,0001558370-25-002037,LiabilitiesCurrent,total_assets_y1,2429731000.0
+ARM,common_stock_issuance_y0,2026-03-31,USD,74000000.0,,,https://stockanalysis.com/stocks/arm/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,1524000000.0
+ARM,stock_repurchase_y0,2026-03-31,USD,529000000.0,,,https://stockanalysis.com/stocks/arm/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,1524000000.0
 ARTW,cash_y1,2024-11-30,USD,1860.0,,,https://finance.yahoo.com/quote/ARTW/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,21240684.0
 ARTW,cash_y2,2023-11-30,USD,4014.0,,,https://finance.yahoo.com/quote/ARTW/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,24402114.0
 ARTW,long_term_debt_y1,2024-11-30,USD,2514368.0,0000007623,0001437749-26-003904,LongTermDebtNoncurrent + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,21240684.0
@@ -284,6 +299,7 @@ ASLE,retained_earnings_y2,2023-12-31,USD,133271000.0,,,https://finance.yahoo.com
 ASLE,short_term_debt_y1,2024-12-31,USD,4961000.0,,,https://finance.yahoo.com/quote/ASLE/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,604723000.0
 ASLE,short_term_debt_y2,2023-12-31,USD,5871000.0,,,https://finance.yahoo.com/quote/ASLE/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,553938000.0
 ASLE,stock_repurchase_y0,2025-12-31,USD,45000000.0,,,https://finance.yahoo.com/quote/ASLE/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,-22969000.0
+ASND,retained_earnings_y0,2025-12-31,EUR,-2700388000.0,,,https://stockanalysis.com/stocks/asnd/financials/balance-sheet/ [Retained Earnings],total_assets_y0,1302570000.0
 ASPI,cash_y1,2024-12-31,USD,61890000.0,,,https://finance.yahoo.com/quote/ASPI/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,94348000.0
 ASPI,cash_y2,2023-12-31,USD,7908181.0,,,https://finance.yahoo.com/quote/ASPI/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,27541913.0
 ASPI,common_stock_issuance_y0,2025-12-31,USD,320304000.0,,,https://finance.yahoo.com/quote/ASPI/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-37780000.0
@@ -304,6 +320,8 @@ ASTC,retained_earnings_y1,2025-06-30,USD,-250870000.0,,,https://finance.yahoo.co
 ASTC,retained_earnings_y2,2024-06-30,USD,-237020000.0,,,https://finance.yahoo.com/quote/ASTC/balance-sheet/ [RetainedEarnings],total_assets_y2,37640000.0
 ASTC,short_term_debt_y1,2025-06-30,USD,405000.0,,,https://finance.yahoo.com/quote/ASTC/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,26989000.0
 ASTC,short_term_debt_y2,2024-06-30,USD,227000.0,,,https://finance.yahoo.com/quote/ASTC/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,37640000.0
+ASTE,common_stock_issuance_y0,2025-12-31,USD,100000.0,,,https://stockanalysis.com/stocks/aste/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,61400000.0
+ASTE,stock_repurchase_y0,2025-12-31,USD,700000.0,,,https://stockanalysis.com/stocks/aste/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,61400000.0
 ASUR,cash_y1,2024-12-31,USD,21425000.0,,,https://finance.yahoo.com/quote/ASUR/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,436638000.0
 ASUR,cash_y2,2023-12-31,USD,30317000.0,,,https://finance.yahoo.com/quote/ASUR/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,443868000.0
 ASUR,common_stock_issuance_y0,2025-12-31,USD,1336000.0,,,https://finance.yahoo.com/quote/ASUR/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,22218000.0
@@ -363,6 +381,9 @@ AUPH,retained_earnings_y1,2024-12-31,USD,-936570000.0,,,https://finance.yahoo.co
 AUPH,retained_earnings_y2,2023-12-31,USD,-942322000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [RetainedEarnings],total_assets_y2,548062000.0
 AUPH,short_term_debt_y1,2024-12-31,USD,15072000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,550645000.0
 AUPH,short_term_debt_y2,2023-12-31,USD,15598000.0,,,https://finance.yahoo.com/quote/AUPH/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,548062000.0
+AVAH,common_stock_issuance_y0,2026-01-03,USD,6522000.0,,,https://stockanalysis.com/stocks/avah/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,125857000.0
+AVAH,stock_repurchase_y0,2026-01-03,USD,6292000.0,,,https://stockanalysis.com/stocks/avah/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,125857000.0
+AVR,cash_y0,2025-12-31,USD,12076000.0,,,https://stockanalysis.com/stocks/avr/financials/balance-sheet/ [Cash & Equivalents],total_assets_y0,22997000.0
 AVTX,cash_y1,2024-12-31,USD,134546000.0,,,https://finance.yahoo.com/quote/AVTX/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,150732000.0
 AVTX,cash_y2,2023-12-31,USD,7415000.0,,,https://finance.yahoo.com/quote/AVTX/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,20993000.0
 AVTX,common_stock_issuance_y0,2025-12-31,USD,14762000.0,,,https://finance.yahoo.com/quote/AVTX/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-51458000.0
@@ -428,6 +449,9 @@ AZIO,retained_earnings_y1,2024-12-31,USD,-73461474.0,,,https://finance.yahoo.com
 AZIO,retained_earnings_y2,2023-12-31,USD,-64612499.0,,,https://finance.yahoo.com/quote/AZIO/balance-sheet/ [RetainedEarnings],total_assets_y2,22653169.0
 AZIO,short_term_debt_y1,2024-12-31,USD,3832430.0,,,https://finance.yahoo.com/quote/AZIO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,32671302.0
 AZIO,short_term_debt_y2,2023-12-31,USD,560508.0,,,https://finance.yahoo.com/quote/AZIO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,22653169.0
+BAMI.TO,retained_earnings_y0,2025-08-31,CAD,-894000.0,,,https://stockanalysis.com/quote/tsx/BAMI/financials/balance-sheet/ [Retained Earnings],total_assets_y0,471406000.0
+BAND,common_stock_issuance_y0,2025-12-31,USD,109000.0,,,https://stockanalysis.com/stocks/band/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,89491000.0
+BAND,stock_repurchase_y0,2025-12-31,USD,2942000.0,,,https://stockanalysis.com/stocks/band/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,89491000.0
 BANL,cash_y1,2024-12-31,USD,8020871.0,,,https://finance.yahoo.com/quote/BANL/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,69291809.0
 BANL,cash_y2,2023-12-31,USD,7402890.0,,,https://finance.yahoo.com/quote/BANL/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,53461908.0
 BANL,long_term_debt_y1,2024-12-31,USD,35360.0,,,https://finance.yahoo.com/quote/BANL/balance-sheet/ [LongTermDebtAndCapitalLeaseObligation],total_assets_y1,69291809.0
@@ -481,6 +505,8 @@ BIAF,short_term_debt_y1,2024-12-31,USD,694468.0,,,https://finance.yahoo.com/quot
 BIAF,short_term_debt_y2,2023-12-31,USD,460171.0,,,https://finance.yahoo.com/quote/BIAF/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,8221552.0
 BIIB,short_term_debt_y0,2025-12-31,USD,0.0,0000875045,0000875045-26-000013,DebtCurrent,total_assets_y0,29439500000.0
 BIP,retained_earnings_y0,2025-12-31,USD,-6094000000.0,0001406234,0001406234-26-000002,RetainedEarnings,total_assets_y0,128150000000.0
+BKNG,cogs_y0,2025-12-31,USD,3403000000.0,,,https://stockanalysis.com/stocks/bkng/financials/income-statement/ [Cost of Revenue],revenue_y0,26917000000.0
+BKNG,cogs_y1,2024-12-31,USD,3354000000.0,,,https://stockanalysis.com/stocks/bkng/financials/income-statement/ [Cost of Revenue],revenue_y1,23739000000.0
 BLIV,cash_y1,2024-12-31,SGD,66184.0,,,https://finance.yahoo.com/quote/BLIV/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,834157.0
 BLIV,cash_y2,2023-12-31,SGD,197709.0,,,https://finance.yahoo.com/quote/BLIV/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,1624482.0
 BLIV,common_stock_issuance_y0,2025-12-31,SGD,12796056.0,,,https://finance.yahoo.com/quote/BLIV/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-3629648.0
@@ -511,6 +537,8 @@ BMRA,retained_earnings_y1,2025-05-31,USD,-53168000.0,,,https://finance.yahoo.com
 BMRA,retained_earnings_y2,2024-05-31,USD,-48195000.0,,,https://finance.yahoo.com/quote/BMRA/balance-sheet/ [RetainedEarnings],total_assets_y2,9254000.0
 BMRA,short_term_debt_y1,2025-05-31,USD,358000.0,,,https://finance.yahoo.com/quote/BMRA/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,5945000.0
 BMRA,short_term_debt_y2,2024-05-31,USD,326000.0,,,https://finance.yahoo.com/quote/BMRA/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,9254000.0
+BMRN,common_stock_issuance_y0,2025-12-31,USD,14460000.0,,,https://stockanalysis.com/stocks/bmrn/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,827994000.0
+BMRN,stock_repurchase_y0,2025-12-31,USD,55965000.0,,,https://stockanalysis.com/stocks/bmrn/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,827994000.0
 BNGO,cash_y1,2024-12-31,USD,9173000.0,,,https://finance.yahoo.com/quote/BNGO/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,76670000.0
 BNGO,cash_y2,2023-12-31,USD,17948000.0,,,https://finance.yahoo.com/quote/BNGO/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,214404000.0
 BNGO,common_stock_issuance_y0,2025-12-31,USD,31098000.0,,,https://finance.yahoo.com/quote/BNGO/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-16345000.0
@@ -531,6 +559,9 @@ BNKK,retained_earnings_y1,2024-12-31,USD,-115090347.0,,,https://finance.yahoo.co
 BNKK,retained_earnings_y2,2023-12-31,USD,-65680715.0,,,https://finance.yahoo.com/quote/BNKK/balance-sheet/ [RetainedEarnings],total_assets_y2,12709180.0
 BNKK,short_term_debt_y1,2024-12-31,USD,5510892.0,,,https://finance.yahoo.com/quote/BNKK/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,7338403.0
 BNKK,short_term_debt_y2,2023-12-31,USD,1763726.0,,,https://finance.yahoo.com/quote/BNKK/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,12709180.0
+BODI,common_stock_issuance_y0,2025-12-31,USD,667000.0,,,https://stockanalysis.com/stocks/bodi/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,21750000.0
+BODI,long_term_debt_y1,2024-12-31,USD,11641000.0,,,https://stockanalysis.com/stocks/bodi/financials/balance-sheet/ [Long-Term Debt + Long-Term Leases],total_assets_y1,174556000.0
+BODI,stock_repurchase_y0,2025-12-31,USD,274000.0,,,https://stockanalysis.com/stocks/bodi/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,21750000.0
 BON,cash_y1,2024-09-30,USD,80466.0,,,https://finance.yahoo.com/quote/BON/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,61765432.0
 BON,cash_y2,2023-09-30,USD,111299.0,,,https://finance.yahoo.com/quote/BON/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,46556136.0
 BON,common_stock_issuance_y0,2025-09-30,USD,10672912.0,,,https://finance.yahoo.com/quote/BON/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,141115.0
@@ -766,6 +797,8 @@ CLWT,retained_earnings_y1,2024-12-31,USD,5595000.0,,,https://finance.yahoo.com/q
 CLWT,retained_earnings_y2,2023-12-31,USD,5481000.0,,,https://finance.yahoo.com/quote/CLWT/balance-sheet/ [RetainedEarnings],total_assets_y2,22120000.0
 CLWT,short_term_debt_y1,2024-12-31,USD,83000.0,,,https://finance.yahoo.com/quote/CLWT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,20708000.0
 CLWT,short_term_debt_y2,2023-12-31,USD,324000.0,,,https://finance.yahoo.com/quote/CLWT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,22120000.0
+CMRC,common_stock_issuance_y0,2025-12-31,USD,3625000.0,,,https://stockanalysis.com/stocks/cmrc/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,25491000.0
+CMRC,stock_repurchase_y0,2025-12-31,USD,1956000.0,,,https://stockanalysis.com/stocks/cmrc/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,25491000.0
 CNET,cash_y1,2024-12-31,USD,812000.0,,,https://finance.yahoo.com/quote/CNET/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,9686000.0
 CNET,cash_y2,2023-12-31,USD,817000.0,,,https://finance.yahoo.com/quote/CNET/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,11233000.0
 CNET,common_stock_issuance_y0,2025-12-31,USD,1233000.0,,,https://finance.yahoo.com/quote/CNET/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-929000.0
@@ -857,6 +890,10 @@ CRMN,retained_earnings_y2,2024-03-31,USD,2094337.0,,,https://finance.yahoo.com/q
 CRMN,short_term_debt_y1,2025-03-31,USD,12216602.0,,,https://finance.yahoo.com/quote/CRMN/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,28493592.0
 CRMN,short_term_debt_y2,2024-03-31,USD,11353220.0,,,https://finance.yahoo.com/quote/CRMN/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,20512202.0
 CRMN,stock_repurchase_y0,2026-03-31,USD,7000000.0,,,https://finance.yahoo.com/quote/CRMN/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,-2845066.0
+CRSR,common_stock_issuance_y0,2025-12-31,USD,5643000.0,,,https://stockanalysis.com/stocks/crsr/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,50121000.0
+CRSR,stock_repurchase_y0,2025-12-31,USD,1208000.0,,,https://stockanalysis.com/stocks/crsr/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,50121000.0
+CSTL,common_stock_issuance_y0,2025-12-31,USD,4622000.0,,,https://stockanalysis.com/stocks/cstl/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,64347000.0
+CSTL,stock_repurchase_y0,2025-12-31,USD,11657000.0,,,https://stockanalysis.com/stocks/cstl/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,64347000.0
 CTNT,cash_y1,2024-12-31,USD,1650962.0,,,https://finance.yahoo.com/quote/CTNT/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,15379454.0
 CTNT,cash_y2,2023-12-31,USD,432998.0,,,https://finance.yahoo.com/quote/CTNT/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,10059265.0
 CTNT,common_stock_issuance_y0,2025-12-31,USD,0.0,,,https://finance.yahoo.com/quote/CTNT/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-2075.0
@@ -917,7 +954,9 @@ CXAI,retained_earnings_y1,2024-12-31,USD,-77209000.0,,,https://finance.yahoo.com
 CXAI,retained_earnings_y2,2023-12-31,USD,-57801000.0,,,https://finance.yahoo.com/quote/CXAI/balance-sheet/ [RetainedEarnings],total_assets_y2,36581000.0
 CXAI,short_term_debt_y1,2024-12-31,USD,953000.0,,,https://finance.yahoo.com/quote/CXAI/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,31803000.0
 CXAI,short_term_debt_y2,2023-12-31,USD,3328000.0,,,https://finance.yahoo.com/quote/CXAI/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,36581000.0
+CXDO,common_stock_issuance_y0,2025-12-31,USD,4870000.0,,,https://stockanalysis.com/stocks/cxdo/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,9297000.0
 CXDO,long_term_debt_y1,2024-12-31,USD,1616000.0,0001075736,0001654954-25-002287,LongTermDebt + FinanceLeaseLiabilityNoncurrent + OperatingLeaseLiabilityNoncurrent,total_assets_y1,64938000.0
+CXDO,stock_repurchase_y0,2025-12-31,USD,489000.0,,,https://stockanalysis.com/stocks/cxdo/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,9297000.0
 CYRX,cash_y1,2024-12-31,USD,34137000.0,,,https://finance.yahoo.com/quote/CYRX/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,703492000.0
 CYRX,cash_y2,2023-12-31,USD,46346000.0,,,https://finance.yahoo.com/quote/CYRX/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,957744000.0
 CYRX,long_term_debt_y1,2024-12-31,USD,224384000.0,,,https://finance.yahoo.com/quote/CYRX/balance-sheet/ [LongTermDebtAndCapitalLeaseObligation],total_assets_y1,703492000.0
@@ -978,6 +1017,8 @@ DFSC,retained_earnings_y1,2024-09-30,CAD,-42653358.0,,,https://finance.yahoo.com
 DFSC,retained_earnings_y2,2023-09-30,CAD,-35215599.0,,,https://finance.yahoo.com/quote/DFSC/balance-sheet/ [RetainedEarnings],total_assets_y2,11758832.0
 DFSC,short_term_debt_y1,2024-09-30,CAD,147078.0,,,https://finance.yahoo.com/quote/DFSC/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,5617148.0
 DFSC,short_term_debt_y2,2023-09-30,CAD,127116.0,,,https://finance.yahoo.com/quote/DFSC/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,11758832.0
+DGII,common_stock_issuance_y0,2026-09-30,USD,10231000.0,,,https://stockanalysis.com/stocks/dgii/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,152904000.0
+DGII,stock_repurchase_y0,2026-09-30,USD,11733000.0,,,https://stockanalysis.com/stocks/dgii/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,152904000.0
 DGXX,cash_y1,2024-12-31,USD,1703896.0,,,https://finance.yahoo.com/quote/DGXX/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,34318088.0
 DGXX,cash_y2,2023-12-31,USD,341273.0,,,https://finance.yahoo.com/quote/DGXX/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,42147347.0
 DGXX,common_stock_issuance_y0,2025-12-31,USD,104679906.0,,,https://finance.yahoo.com/quote/DGXX/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-25535126.0
@@ -1031,6 +1072,8 @@ DRIO,retained_earnings_y1,2024-12-31,USD,-390343000.0,,,https://finance.yahoo.co
 DRIO,retained_earnings_y2,2023-12-31,USD,-349361000.0,,,https://finance.yahoo.com/quote/DRIO/balance-sheet/ [RetainedEarnings],total_assets_y2,96389000.0
 DRIO,short_term_debt_y1,2024-12-31,USD,5955000.0,,,https://finance.yahoo.com/quote/DRIO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,118884000.0
 DRIO,short_term_debt_y2,2023-12-31,USD,4065000.0,,,https://finance.yahoo.com/quote/DRIO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,96389000.0
+DSP,common_stock_issuance_y0,2025-12-31,USD,3766000.0,,,https://stockanalysis.com/stocks/dsp/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,52607000.0
+DSP,stock_repurchase_y0,2025-12-31,USD,41322000.0,,,https://stockanalysis.com/stocks/dsp/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,52607000.0
 DTI,cash_y1,2024-12-31,USD,6185000.0,,,https://finance.yahoo.com/quote/DTI/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,222431000.0
 DTI,cash_y2,2023-12-31,USD,6003000.0,,,https://finance.yahoo.com/quote/DTI/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,132498000.0
 DTI,long_term_debt_y1,2024-12-31,USD,65583000.0,,,https://finance.yahoo.com/quote/DTI/balance-sheet/ [LongTermDebtAndCapitalLeaseObligation],total_assets_y1,222431000.0
@@ -1051,6 +1094,8 @@ DUKR,retained_earnings_y1,2024-12-31,USD,-11162000.0,,,https://finance.yahoo.com
 DUKR,retained_earnings_y2,2023-12-31,USD,-9947000.0,,,https://finance.yahoo.com/quote/DUKR/balance-sheet/ [RetainedEarnings],total_assets_y2,2479000.0
 DUKR,short_term_debt_y1,2024-12-31,USD,60000.0,,,https://finance.yahoo.com/quote/DUKR/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,1627000.0
 DUKR,short_term_debt_y2,2023-12-31,USD,52000.0,,,https://finance.yahoo.com/quote/DUKR/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,2479000.0
+DUOL,common_stock_issuance_y0,2025-12-31,USD,12570000.0,,,https://stockanalysis.com/stocks/duol/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,387823000.0
+DUOL,stock_repurchase_y0,2025-12-31,USD,41617000.0,,,https://stockanalysis.com/stocks/duol/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,387823000.0
 DUOT,cash_y1,2024-12-31,USD,6266296.0,,,https://finance.yahoo.com/quote/DUOT/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,34958677.0
 DUOT,cash_y2,2023-12-31,USD,2441842.0,,,https://finance.yahoo.com/quote/DUOT/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,12842285.0
 DUOT,common_stock_issuance_y0,2025-12-31,USD,53960455.0,,,https://finance.yahoo.com/quote/DUOT/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-13748223.0
@@ -1162,6 +1207,8 @@ ELWT,retained_earnings_y1,2024-12-31,USD,-10365000.0,,,https://finance.yahoo.com
 ELWT,retained_earnings_y2,2023-12-31,USD,-6891000.0,,,https://finance.yahoo.com/quote/ELWT/balance-sheet/ [RetainedEarnings],total_assets_y2,1408000.0
 ELWT,short_term_debt_y1,2024-12-31,USD,731000.0,,,https://finance.yahoo.com/quote/ELWT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,7726000.0
 ELWT,short_term_debt_y2,2023-12-31,USD,546000.0,,,https://finance.yahoo.com/quote/ELWT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,1408000.0
+ENTG,common_stock_issuance_y0,2025-12-31,USD,6700000.0,,,https://stockanalysis.com/stocks/entg/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,695400000.0
+ENTG,stock_repurchase_y0,2025-12-31,USD,10800000.0,,,https://stockanalysis.com/stocks/entg/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,695400000.0
 ENTX,cash_y1,2024-12-31,USD,8660000.0,,,https://finance.yahoo.com/quote/ENTX/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,9390000.0
 ENTX,cash_y2,2023-12-31,USD,11019000.0,,,https://finance.yahoo.com/quote/ENTX/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,11765000.0
 ENTX,common_stock_issuance_y0,2025-12-31,USD,13444000.0,,,https://finance.yahoo.com/quote/ENTX/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-7370000.0
@@ -1256,6 +1303,7 @@ EZGO,retained_earnings_y1,2024-09-30,USD,-22087948.0,,,https://finance.yahoo.com
 EZGO,retained_earnings_y2,2023-09-30,USD,-14772562.0,,,https://finance.yahoo.com/quote/EZGO/balance-sheet/ [RetainedEarnings],total_assets_y2,81907519.0
 EZGO,short_term_debt_y1,2024-09-30,USD,7246067.0,,,https://finance.yahoo.com/quote/EZGO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,85359663.0
 EZGO,short_term_debt_y2,2023-09-30,USD,1711603.0,,,https://finance.yahoo.com/quote/EZGO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,81907519.0
+FAR.TO,retained_earnings_y0,2025-12-31,USD,83073000.0,,,https://stockanalysis.com/quote/tsx/FAR/financials/balance-sheet/ [Retained Earnings],total_assets_y0,252919000.0
 FATN,cash_y1,2025-03-31,USD,2920550.0,,,https://finance.yahoo.com/quote/FATN/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,28287769.0
 FATN,cash_y2,2024-03-31,USD,1112519.0,,,https://finance.yahoo.com/quote/FATN/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,21436878.0
 FATN,common_stock_issuance_y0,2026-03-31,USD,3742162.0,,,https://finance.yahoo.com/quote/FATN/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-780393.0
@@ -1330,6 +1378,8 @@ FGL,retained_earnings_y1,2024-12-31,MYR,7859024.0,,,https://finance.yahoo.com/qu
 FGL,retained_earnings_y2,2023-12-31,MYR,13009029.0,,,https://finance.yahoo.com/quote/FGL/balance-sheet/ [RetainedEarnings],total_assets_y2,83873519.0
 FGL,short_term_debt_y1,2024-12-31,MYR,33216905.0,,,https://finance.yahoo.com/quote/FGL/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,114292130.0
 FGL,short_term_debt_y2,2023-12-31,MYR,24039696.0,,,https://finance.yahoo.com/quote/FGL/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,83873519.0
+FIVN,common_stock_issuance_y0,2025-12-31,USD,15609000.0,,,https://stockanalysis.com/stocks/fivn/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,226207000.0
+FIVN,stock_repurchase_y0,2025-12-31,USD,50000000.0,,,https://stockanalysis.com/stocks/fivn/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,226207000.0
 FKWL,cash_y1,2025-06-30,USD,14741173.0,,,https://finance.yahoo.com/quote/FKWL/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,51330030.0
 FKWL,cash_y2,2024-06-30,USD,12266556.0,,,https://finance.yahoo.com/quote/FKWL/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,46719829.0
 FKWL,long_term_debt_y1,2025-06-30,USD,1018985.0,,,https://finance.yahoo.com/quote/FKWL/balance-sheet/ [LongTermDebtAndCapitalLeaseObligation],total_assets_y1,51330030.0
@@ -1389,6 +1439,8 @@ FOFO,net_common_stock_issuance_y0,2025-12-31,USD,9325000.0,,,https://finance.yah
 FOFO,retained_earnings_y1,2024-12-31,USD,-1931686.0,,,https://finance.yahoo.com/quote/FOFO/balance-sheet/ [RetainedEarnings],total_assets_y1,6189085.0
 FOFO,retained_earnings_y2,2023-12-31,USD,-2798455.0,,,https://finance.yahoo.com/quote/FOFO/balance-sheet/ [RetainedEarnings],total_assets_y2,426953.0
 FOFO,short_term_debt_y1,2024-12-31,USD,0.0,,,https://finance.yahoo.com/quote/FOFO/balance-sheet/ [TotalDebt - LongTermDebtAndCapitalLeaseObligation],total_assets_y1,6189085.0
+FOXA,cogs_y0,2026-06-30,USD,10853000000.0,,,https://stockanalysis.com/stocks/foxa/financials/income-statement/ [Cost of Revenue],revenue_y0,17126000000.0
+FOXA,cogs_y1,2025-06-30,USD,10518000000.0,,,https://stockanalysis.com/stocks/foxa/financials/income-statement/ [Cost of Revenue],revenue_y1,16300000000.0
 FRGT,cash_y1,2024-12-31,USD,204032.0,,,https://finance.yahoo.com/quote/FRGT/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,5690245.0
 FRGT,cash_y2,2023-12-31,USD,1560105.0,,,https://finance.yahoo.com/quote/FRGT/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,10037312.0
 FRGT,common_stock_issuance_y0,2025-12-31,USD,0.0,,,https://finance.yahoo.com/quote/FRGT/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-4531361.0
@@ -1399,6 +1451,8 @@ FRGT,retained_earnings_y1,2024-12-31,USD,-44916779.0,,,https://finance.yahoo.com
 FRGT,retained_earnings_y2,2023-12-31,USD,-39315551.0,,,https://finance.yahoo.com/quote/FRGT/balance-sheet/ [RetainedEarnings],total_assets_y2,10037312.0
 FRGT,short_term_debt_y1,2024-12-31,USD,3343710.0,,,https://finance.yahoo.com/quote/FRGT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,5690245.0
 FRGT,short_term_debt_y2,2023-12-31,USD,2819620.0,,,https://finance.yahoo.com/quote/FRGT/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,10037312.0
+FRPT,common_stock_issuance_y0,2025-12-31,USD,2106000.0,,,https://stockanalysis.com/stocks/frpt/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,160561000.0
+FRPT,stock_repurchase_y0,2025-12-31,USD,3021000.0,,,https://stockanalysis.com/stocks/frpt/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,160561000.0
 FTFT,cash_y1,2024-12-31,USD,4765111.0,,,https://finance.yahoo.com/quote/FTFT/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,35481676.0
 FTFT,cash_y2,2023-12-31,USD,17412865.0,,,https://finance.yahoo.com/quote/FTFT/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,60940750.0
 FTFT,common_stock_issuance_y0,2025-12-31,USD,30000000.0,,,https://finance.yahoo.com/quote/FTFT/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-2546323.0
@@ -1439,6 +1493,18 @@ GDYN,retained_earnings_y1,2024-12-31,USD,-11845000.0,,,https://finance.yahoo.com
 GDYN,retained_earnings_y2,2023-12-31,USD,-15886000.0,,,https://finance.yahoo.com/quote/GDYN/balance-sheet/ [RetainedEarnings],total_assets_y2,435165000.0
 GDYN,short_term_debt_y1,2024-12-31,USD,5420000.0,,,https://finance.yahoo.com/quote/GDYN/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,592192000.0
 GDYN,short_term_debt_y2,2023-12-31,USD,4235000.0,,,https://finance.yahoo.com/quote/GDYN/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,435165000.0
+GKOS,common_stock_issuance_y0,2025-12-31,USD,21139000.0,,,https://stockanalysis.com/stocks/gkos/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,-14789000.0
+GKOS,stock_repurchase_y0,2025-12-31,USD,8132000.0,,,https://stockanalysis.com/stocks/gkos/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,-14789000.0
+GRGD.TO,common_stock_issuance_y0,2026-01-31,CAD,9492000.0,,,https://stockanalysis.com/quote/tsx/GRGD/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,420737000.0
+GRGD.TO,stock_repurchase_y0,2026-01-31,CAD,34689000.0,,,https://stockanalysis.com/quote/tsx/GRGD/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,420737000.0
+GSAT,cogs_y0,2025-12-31,USD,98786000.0,,,https://stockanalysis.com/stocks/gsat/financials/income-statement/ [Cost of Revenue],revenue_y0,272986000.0
+GSAT,cogs_y1,2024-12-31,USD,82774000.0,,,https://stockanalysis.com/stocks/gsat/financials/income-statement/ [Cost of Revenue],revenue_y1,250349000.0
+HAS,common_stock_issuance_y0,2025-12-28,USD,9600000.0,,,https://stockanalysis.com/stocks/has/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,893200000.0
+HAS,stock_repurchase_y0,2025-12-28,USD,23700000.0,,,https://stockanalysis.com/stocks/has/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,893200000.0
+HEI,common_stock_issuance_y0,2025-10-31,USD,13212000.0,,,https://stockanalysis.com/stocks/hei/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,934266000.0
+HEI,stock_repurchase_y0,2025-10-31,USD,22386000.0,,,https://stockanalysis.com/stocks/hei/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,934266000.0
+HLF.TO,common_stock_issuance_y0,2026-01-03,USD,34000.0,,,https://stockanalysis.com/quote/tsx/HLF/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,9856000.0
+HLF.TO,stock_repurchase_y0,2026-01-03,USD,13206000.0,,,https://stockanalysis.com/quote/tsx/HLF/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,9856000.0
 HMC,long_term_debt_y0,2026-03-31,JPY,0.0,,,https://finance.yahoo.com/quote/HMC/balance-sheet/ [TotalDebt - CurrentDebtAndCapitalLeaseObligation],total_assets_y0,33509285000000.0
 HMC,long_term_debt_y1,2025-03-31,JPY,0.0,,,https://finance.yahoo.com/quote/HMC/balance-sheet/ [TotalDebt - CurrentDebtAndCapitalLeaseObligation],total_assets_y1,30775867000000.0
 HMY,cogs_y0,2024-06-30,ZAR,47233000000.0,0001023514,0001628280-24-044479,CostOfSales,operating_cash_flow_y0,15650000000.0
@@ -1452,6 +1518,14 @@ HUM,current_assets_y0,2025-12-31,USD,32733000000.0,0000049071,0000049071-26-0000
 HUM,current_assets_y1,2024-12-31,USD,29815000000.0,0000049071,0000049071-25-000007,AssetsCurrent,total_assets_y1,46479000000.0
 HUM,current_liabilities_y0,2025-12-31,USD,16346000000.0,0000049071,0000049071-26-000009,LiabilitiesCurrent,total_assets_y0,48909000000.0
 HUM,current_liabilities_y1,2024-12-31,USD,16939000000.0,0000049071,0000049071-25-000007,LiabilitiesCurrent,total_assets_y1,46479000000.0
+ICUI,common_stock_issuance_y0,2025-12-31,USD,6106000.0,,,https://stockanalysis.com/stocks/icui/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,179847000.0
+ICUI,stock_repurchase_y0,2025-12-31,USD,8766000.0,,,https://stockanalysis.com/stocks/icui/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,179847000.0
+INOD,common_stock_issuance_y0,2025-12-31,USD,3331000.0,,,https://stockanalysis.com/stocks/inod/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,46752000.0
+INOD,stock_repurchase_y0,2025-12-31,USD,3337000.0,,,https://stockanalysis.com/stocks/inod/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,46752000.0
+INTC,common_stock_issuance_y0,2025-12-27,USD,13477000000.0,,,https://stockanalysis.com/stocks/intc/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,9697000000.0
+INTC,stock_repurchase_y0,2025-12-27,USD,423000000.0,,,https://stockanalysis.com/stocks/intc/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,9697000000.0
+JLL,cogs_y0,2025-12-31,USD,12765200000.0,,,https://stockanalysis.com/stocks/jll/financials/income-statement/ [Cost of Revenue],revenue_y0,26115600000.0
+JLL,cogs_y1,2024-12-31,USD,11291200000.0,,,https://stockanalysis.com/stocks/jll/financials/income-statement/ [Cost of Revenue],revenue_y1,23432900000.0
 JNJ,retained_earnings_y0,2025-12-28,USD,168978000000.0,0000200406,0000200406-26-000016,RetainedEarningsAccumulatedDeficit,total_assets_y0,199210000000.0
 KNDI,cash_y1,2024-12-31,USD,37307867.0,,,https://finance.yahoo.com/quote/KNDI/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,473896621.0
 KNDI,cash_y2,2023-12-31,USD,33756941.0,,,https://finance.yahoo.com/quote/KNDI/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,495456599.0
@@ -1462,6 +1536,14 @@ KNDI,retained_earnings_y2,2023-12-31,USD,-16332633.0,,,https://finance.yahoo.com
 KNDI,short_term_debt_y1,2024-12-31,USD,79149533.0,,,https://finance.yahoo.com/quote/KNDI/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,473896621.0
 KNDI,short_term_debt_y2,2023-12-31,USD,33143797.0,,,https://finance.yahoo.com/quote/KNDI/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,495456599.0
 KNDI,stock_repurchase_y0,2025-12-31,USD,0.0,,,https://finance.yahoo.com/quote/KNDI/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,96807342.0
+KRT,common_stock_issuance_y0,2025-12-31,USD,300000.0,,,https://stockanalysis.com/stocks/krt/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,33815000.0
+KRT,stock_repurchase_y0,2025-12-31,USD,2998000.0,,,https://stockanalysis.com/stocks/krt/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,33815000.0
+LASR,common_stock_issuance_y0,2025-12-31,USD,3176000.0,,,https://stockanalysis.com/stocks/lasr/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,21330000.0
+LASR,stock_repurchase_y0,2025-12-31,USD,3066000.0,,,https://stockanalysis.com/stocks/lasr/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,21330000.0
+LIVN,common_stock_issuance_y0,2025-12-31,USD,35000.0,,,https://stockanalysis.com/stocks/livn/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,254340000.0
+LIVN,stock_repurchase_y0,2025-12-31,USD,4430000.0,,,https://stockanalysis.com/stocks/livn/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,254340000.0
+LMAT,common_stock_issuance_y0,2025-12-31,USD,6823000.0,,,https://stockanalysis.com/stocks/lmat/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,81251000.0
+LMAT,stock_repurchase_y0,2025-12-31,USD,1821000.0,,,https://stockanalysis.com/stocks/lmat/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,81251000.0
 LTM,operating_cash_flow_y0,2025-12-31,USD,3737096000.0,0001047716,0001047716-26-000046,CashFlowsFromUsedInOperatingActivities,revenue_y0,14265056000.0
 MELI,cogs_y0,2025-12-31,USD,16035000000.0,0001099590,0001099590-26-000006,CostOfGoodsAndServicesSold,net_income_y0,1997000000.0
 MELI,cogs_y1,2024-12-31,USD,11200000000.0,0001099590,0001099590-25-000007,CostOfGoodsAndServicesSold,net_income_y1,1911000000.0
@@ -1474,7 +1556,16 @@ MMED,long_term_debt_y2,2024-04-30,USD,0.0,,,https://finance.yahoo.com/quote/MMED
 MMED,retained_earnings_y1,2025-04-30,USD,0.0,,,https://finance.yahoo.com/quote/MMED/balance-sheet/ [RetainedEarnings],total_assets_y1,4201000000.0
 MMED,short_term_debt_y1,2025-04-30,USD,11000000.0,,,https://finance.yahoo.com/quote/MMED/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,4201000000.0
 MMED,short_term_debt_y2,2024-04-30,USD,8000000.0,,,https://finance.yahoo.com/quote/MMED/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,4094000000.0
+MRTN,common_stock_issuance_y0,2025-12-31,USD,246000.0,,,https://stockanalysis.com/stocks/mrtn/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,93488000.0
+MRTN,stock_repurchase_y0,2025-12-31,USD,284000.0,,,https://stockanalysis.com/stocks/mrtn/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,93488000.0
+MTRX,common_stock_issuance_y0,2026-06-30,USD,202000.0,,,https://stockanalysis.com/stocks/mtrx/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,6907000.0
+MTRX,stock_repurchase_y0,2026-06-30,USD,4223000.0,,,https://stockanalysis.com/stocks/mtrx/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,6907000.0
 NCLH,retained_earnings_y0,2025-12-31,USD,-5566634000.0,0001513761,0001104659-26-022067,RetainedEarningsAccumulatedDeficit,total_assets_y0,22541401000.0
+NEOG,common_stock_issuance_y0,2026-05-31,USD,1600000.0,,,https://stockanalysis.com/stocks/neog/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,83200000.0
+NEOG,stock_repurchase_y0,2026-05-31,USD,900000.0,,,https://stockanalysis.com/stocks/neog/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,83200000.0
+NVS,retained_earnings_y0,2025-12-31,USD,44720000000.0,,,https://stockanalysis.com/stocks/nvs/financials/balance-sheet/ [Retained Earnings],total_assets_y0,110949000000.0
+NWS,cogs_y0,2026-06-30,USD,3867000000.0,,,https://stockanalysis.com/stocks/nws/financials/income-statement/ [Cost of Revenue],revenue_y0,9028000000.0
+NWS,cogs_y1,2025-06-30,USD,3726000000.0,,,https://stockanalysis.com/stocks/nws/financials/income-statement/ [Cost of Revenue],revenue_y1,8452000000.0
 OCC,cash_y1,2024-10-31,USD,244247.0,,,https://finance.yahoo.com/quote/OCC/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,40358011.0
 OCC,cash_y2,2023-10-31,USD,1468709.0,,,https://finance.yahoo.com/quote/OCC/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,43878901.0
 OCC,common_stock_issuance_y0,2025-10-31,USD,1907517.0,,,https://finance.yahoo.com/quote/OCC/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,1414075.0
@@ -1488,6 +1579,10 @@ OSCR,current_assets_y0,2025-12-31,USD,4613404000.0,0001568651,0001568651-26-0000
 OSCR,current_assets_y1,2024-12-31,USD,2845174000.0,0001568651,0001568651-25-000008,AssetsCurrent,total_assets_y1,4840496000.0
 OSCR,current_liabilities_y0,2025-12-31,USD,4862587000.0,0001568651,0001568651-26-000011,LiabilitiesCurrent,total_assets_y0,6325411000.0
 OSCR,current_liabilities_y1,2024-12-31,USD,3463234000.0,0001568651,0001568651-25-000008,LiabilitiesCurrent,total_assets_y1,4840496000.0
+PHX.TO,common_stock_issuance_y0,2025-12-31,CAD,863000.0,,,https://stockanalysis.com/quote/tsx/PHX/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,73156000.0
+PHX.TO,stock_repurchase_y0,2025-12-31,CAD,3250000.0,,,https://stockanalysis.com/quote/tsx/PHX/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,73156000.0
+PI,common_stock_issuance_y0,2025-12-31,USD,11795000.0,,,https://stockanalysis.com/stocks/pi/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,58746000.0
+PI,stock_repurchase_y0,2025-12-31,USD,3171000.0,,,https://stockanalysis.com/stocks/pi/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,58746000.0
 PLUS,cash_y1,2025-03-31,USD,389375000.0,,,https://finance.yahoo.com/quote/PLUS/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,1879089000.0
 PLUS,cash_y2,2024-03-31,USD,253021000.0,,,https://finance.yahoo.com/quote/PLUS/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,1653469000.0
 PLUS,common_stock_issuance_y0,2026-03-31,USD,3606000.0,,,https://finance.yahoo.com/quote/PLUS/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-116231000.0
@@ -1498,6 +1593,30 @@ PLUS,retained_earnings_y2,2024-03-31,USD,742978000.0,,,https://finance.yahoo.com
 PLUS,short_term_debt_y1,2025-03-31,USD,89527000.0,,,https://finance.yahoo.com/quote/PLUS/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,1879089000.0
 PLUS,short_term_debt_y2,2024-03-31,USD,128392000.0,,,https://finance.yahoo.com/quote/PLUS/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,1653469000.0
 PLUS,stock_repurchase_y0,2026-03-31,USD,30629000.0,,,https://finance.yahoo.com/quote/PLUS/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,-116231000.0
+PRAX,cogs_y0,2025-12-31,USD,267115000.0,,,https://stockanalysis.com/stocks/prax/financials/income-statement/ [Cost of Revenue],net_income_y0,-303268000.0
+PRAX,cogs_y1,2024-12-31,USD,152413000.0,,,https://stockanalysis.com/stocks/prax/financials/income-statement/ [Cost of Revenue],revenue_y1,8553000.0
+PTON,common_stock_issuance_y0,2026-06-30,USD,4099999.999999999,,,https://stockanalysis.com/stocks/pton/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,387600000.0
+PTON,stock_repurchase_y0,2026-06-30,USD,2200000.0,,,https://stockanalysis.com/stocks/pton/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,387600000.0
+QEC.TO,ebit_y0,2025-12-31,CAD,-19128000.0,,,https://stockanalysis.com/quote/tsx/QEC/financials/income-statement/ [EBIT],net_income_y0,-78935000.0
+QTRX,common_stock_issuance_y0,2025-12-31,USD,738000.0,,,https://stockanalysis.com/stocks/qtrx/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,-77236000.0
+QTRX,stock_repurchase_y0,2025-12-31,USD,1446000.0,,,https://stockanalysis.com/stocks/qtrx/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,-77236000.0
+RBA,common_stock_issuance_y0,2025-12-31,USD,50500000.0,,,https://stockanalysis.com/stocks/rba/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,978200000.0
+RBA,stock_repurchase_y0,2025-12-31,USD,20800000.0,,,https://stockanalysis.com/stocks/rba/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,978200000.0
+REAL,common_stock_issuance_y0,2025-12-31,USD,2682000.0,,,https://stockanalysis.com/stocks/real/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,37010000.0
+REAL,stock_repurchase_y0,2025-12-31,USD,160000.0,,,https://stockanalysis.com/stocks/real/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,37010000.0
+RGS,common_stock_issuance_y0,2026-06-30,USD,906000.0,,,https://stockanalysis.com/stocks/rgs/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,13103000.0
+RGS,stock_repurchase_y0,2026-06-30,USD,161000.0,,,https://stockanalysis.com/stocks/rgs/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,13103000.0
+RHP,common_stock_issuance_y0,2025-12-31,USD,275532000.0,,,https://stockanalysis.com/stocks/rhp/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,590629000.0
+RHP,stock_repurchase_y0,2025-12-31,USD,5537000.0,,,https://stockanalysis.com/stocks/rhp/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,590629000.0
+RPD,common_stock_issuance_y0,2025-12-31,USD,9292000.0,,,https://stockanalysis.com/stocks/rpd/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,153827000.0
+RPD,stock_repurchase_y0,2025-12-31,USD,3020000.0,,,https://stockanalysis.com/stocks/rpd/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,153827000.0
+RVMD,cogs_y0,2025-12-31,USD,987332000.0,,,https://stockanalysis.com/stocks/rvmd/financials/income-statement/ [Cost of Revenue],net_income_y0,-1131301000.0
+RVMD,cogs_y1,2024-12-31,USD,592225000.0,,,https://stockanalysis.com/stocks/rvmd/financials/income-statement/ [Cost of Revenue],net_income_y1,-600093000.0
+SAIA,common_stock_issuance_y0,2025-12-31,USD,2776000.0,,,https://stockanalysis.com/stocks/saia/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,594973000.0
+SAIA,stock_repurchase_y0,2025-12-31,USD,8666000.0,,,https://stockanalysis.com/stocks/saia/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,594973000.0
+SBS,retained_earnings_y0,2025-12-31,BRL,21548431000.0,,,https://stockanalysis.com/stocks/sbs/financials/balance-sheet/ [Retained Earnings],total_assets_y0,104202767000.0
+SGHT,common_stock_issuance_y0,2025-12-31,USD,1849000.0,,,https://stockanalysis.com/stocks/sght/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,-29694000.0
+SGHT,stock_repurchase_y0,2025-12-31,USD,58000.0,,,https://stockanalysis.com/stocks/sght/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,-29694000.0
 SIGA,cash_y1,2024-12-31,USD,155400262.0,,,https://finance.yahoo.com/quote/SIGA/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,244337026.0
 SIGA,cash_y2,2023-12-31,USD,150145844.0,,,https://finance.yahoo.com/quote/SIGA/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,254352855.0
 SIGA,long_term_debt_y0,2025-12-31,USD,0.0,,,https://finance.yahoo.com/quote/SIGA/balance-sheet/ [TotalDebt - CurrentDebtAndCapitalLeaseObligation],total_assets_y0,219467434.0
@@ -1514,7 +1633,12 @@ SIMO,stock_repurchase_y0,2025-12-31,USD,24312000.0,,,https://finance.yahoo.com/q
 SLAB,total_assets_y0,2026-01-03,USD,1269317000.0,0001038074,0001038074-26-000005,Assets,total_liabilities_y0,174899000.0
 SLAB,total_assets_y1,2024-12-28,USD,1222674000.0,0001038074,0001038074-25-000003,Assets,total_liabilities_y1,142653000.0
 SLAB,total_assets_y2,2023-12-30,USD,1443056000.0,0001038074,0001104659-24-025535,Assets,total_liabilities_y2,234374000.0
+SN,common_stock_issuance_y0,2025-12-31,USD,14824000.0,,,https://stockanalysis.com/stocks/sn/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,634132000.0
+SN,stock_repurchase_y0,2025-12-31,USD,51405000.0,,,https://stockanalysis.com/stocks/sn/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,634132000.0
 SOLV,short_term_debt_y0,2025-12-31,USD,0.0,0001964738,0001964738-26-000007,DebtCurrent,total_assets_y0,14294000000.0
+SUZ,retained_earnings_y0,2025-12-31,BRL,20118234000.0,,,https://stockanalysis.com/stocks/suz/financials/balance-sheet/ [Retained Earnings],total_assets_y0,167935519000.0
+SYRE,cogs_y0,2025-12-31,USD,171653000.0,,,https://stockanalysis.com/stocks/syre/financials/income-statement/ [Cost of Revenue],net_income_y0,-155203000.0
+SYRE,cogs_y1,2024-12-31,USD,162790000.0,,,https://stockanalysis.com/stocks/syre/financials/income-statement/ [Cost of Revenue],net_income_y1,-208018000.0
 TBL.TO,cash_y1,2024-12-31,CAD,192445000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,690037000.0
 TBL.TO,cash_y2,2023-12-31,CAD,152760000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,620790000.0
 TBL.TO,current_assets_y0,2025-12-31,CAD,388951000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentAssets],total_assets_y0,520507000.0
@@ -1526,12 +1650,33 @@ TBL.TO,retained_earnings_y2,2023-12-31,CAD,275322000.0,,,https://finance.yahoo.c
 TBL.TO,short_term_debt_y1,2024-12-31,CAD,6015000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y1,690037000.0
 TBL.TO,short_term_debt_y2,2023-12-31,CAD,5527000.0,,,https://finance.yahoo.com/quote/TBL.TO/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,620790000.0
 TBL.TO,stock_repurchase_y0,2025-12-31,CAD,0.0,,,https://finance.yahoo.com/quote/TBL.TO/cash-flow/ [CommonStockPayments],operating_cash_flow_y0,60585000.0
+TDUP,common_stock_issuance_y0,2025-12-31,USD,27931000.0,,,https://stockanalysis.com/stocks/tdup/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,10652000.0
+TDUP,stock_repurchase_y0,2025-12-31,USD,24328000.0,,,https://stockanalysis.com/stocks/tdup/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,10652000.0
 TFII,retained_earnings_y0,2025-12-31,USD,1777983000.0,0001588823,0001193125-26-054689,RetainedEarnings,total_assets_y0,7509235000.0
 TIMB,retained_earnings_y0,2025-12-31,BRL,10192763000.0,0001826168,0001292814-26-001915,RetainedEarnings,total_assets_y0,56939179000.0
 TM,net_income_y1,2025-03-31,JPY,4765086000000.0,0001094517,0001193125-25-142326,ProfitLossAttributableToOwnersOfParent,operating_cash_flow_y1,3696934000000.0
 TM,revenue_y1,2025-03-31,JPY,48036704000000.0,0001094517,0001193125-25-142326,Revenue,operating_cash_flow_y1,3696934000000.0
+TMDX,common_stock_issuance_y0,2025-12-31,USD,16995000.0,,,https://stockanalysis.com/stocks/tmdx/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,192840000.0
+TMDX,stock_repurchase_y0,2025-12-31,USD,138000.0,,,https://stockanalysis.com/stocks/tmdx/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,192840000.0
+TNZ.TO,common_stock_issuance_y0,2025-12-31,CAD,6722000.0,,,https://stockanalysis.com/quote/tsx/TNZ/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,110855000.0
+TNZ.TO,stock_repurchase_y0,2025-12-31,CAD,6132000.0,,,https://stockanalysis.com/quote/tsx/TNZ/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,110855000.0
+TSAT,common_stock_issuance_y0,2025-12-31,CAD,550000.0,,,https://stockanalysis.com/stocks/tsat/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,66704000.0
+TSAT,stock_repurchase_y0,2025-12-31,CAD,8734000.0,,,https://stockanalysis.com/stocks/tsat/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,66704000.0
 TSLA,net_common_stock_issuance_y0,2025-12-31,USD,1186000000.0,0001318605,0001628280-26-003952,"Statement of cash flows: proceeds from option exercises and other stock issuances, net, with no common repurchase",operating_cash_flow_y0,14747000000.0
+TTE,retained_earnings_y0,2025-12-31,USD,113607000000.0,,,https://stockanalysis.com/stocks/tte/financials/balance-sheet/ [Retained Earnings],total_assets_y0,291055000000.0
+UGP,retained_earnings_y0,2025-12-31,BRL,7662403000.0,,,https://stockanalysis.com/stocks/ugp/financials/balance-sheet/ [Retained Earnings],total_assets_y0,49348994000.0
+VCYT,common_stock_issuance_y0,2025-12-31,USD,14082000.0,,,https://stockanalysis.com/stocks/vcyt/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,136307000.0
+VCYT,stock_repurchase_y0,2025-12-31,USD,18304000.0,,,https://stockanalysis.com/stocks/vcyt/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,136307000.0
+VECO,common_stock_issuance_y0,2025-12-31,USD,4719000.0,,,https://stockanalysis.com/stocks/veco/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,69493000.0
+VECO,stock_repurchase_y0,2025-12-31,USD,9074000.0,,,https://stockanalysis.com/stocks/veco/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,69493000.0
+VITL,common_stock_issuance_y0,2025-12-28,USD,6412000.0,,,https://stockanalysis.com/stocks/vitl/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,33715000.0
+VITL,stock_repurchase_y0,2025-12-28,USD,3163000.0,,,https://stockanalysis.com/stocks/vitl/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,33715000.0
+VIV,retained_earnings_y0,2025-12-31,BRL,8735352000.0,,,https://stockanalysis.com/stocks/viv/financials/balance-sheet/ [Retained Earnings],total_assets_y0,128071708000.0
+VREX,common_stock_issuance_y0,2025-10-03,USD,3300000.0,,,https://stockanalysis.com/stocks/vrex/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,41700000.0
+VREX,stock_repurchase_y0,2025-10-03,USD,1900000.0,,,https://stockanalysis.com/stocks/vrex/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,41700000.0
 VTR,retained_earnings_y0,2025-12-31,USD,-7527777000.0,0000740260,0000740260-26-000006,RetainedEarningsAccumulatedDeficit,total_assets_y0,27591945000.0
+WLDN,common_stock_issuance_y0,2026-01-02,USD,6008000.0,,,https://stockanalysis.com/stocks/wldn/financials/cash-flow-statement/ [Issuance of Common Stock],operating_cash_flow_y0,80084000.0
+WLDN,stock_repurchase_y0,2026-01-02,USD,5483000.0,,,https://stockanalysis.com/stocks/wldn/financials/cash-flow-statement/ [Repurchase of Common Stock],operating_cash_flow_y0,80084000.0
 WQEY,cash_y1,2024-12-31,USD,90600000.0,,,https://finance.yahoo.com/quote/WQEY/balance-sheet/ [CashAndCashEquivalents],total_assets_y1,114688000.0
 WQEY,cash_y2,2023-12-31,USD,15311000.0,,,https://finance.yahoo.com/quote/WQEY/balance-sheet/ [CashAndCashEquivalents],total_assets_y2,47801000.0
 WQEY,common_stock_issuance_y0,2025-12-31,USD,429266000.0,,,https://finance.yahoo.com/quote/WQEY/cash-flow/ [CommonStockIssuance],operating_cash_flow_y0,-32362000.0
@@ -1573,3 +1718,4 @@ YDES,short_term_debt_y1,2024-12-31,USD,16581.0,,,https://finance.yahoo.com/quote
 YDES,short_term_debt_y2,2023-12-31,USD,47576.0,,,https://finance.yahoo.com/quote/YDES/balance-sheet/ [CurrentDebtAndCapitalLeaseObligation],total_assets_y2,321212.0
 YORW,current_assets_y0,2025-12-31,USD,18442000.0,0000108985,0000108985-26-000015,AssetsCurrent,total_assets_y0,680888000.0
 YORW,current_assets_y1,2024-12-31,USD,16451000.0,0000108985,0000108985-25-000015,AssetsCurrent,total_assets_y1,633473000.0
+YORW,ebit_y0,2025-12-31,USD,28235000.0,,,https://stockanalysis.com/stocks/yorw/financials/income-statement/ [EBIT],net_income_y0,20058000.0
