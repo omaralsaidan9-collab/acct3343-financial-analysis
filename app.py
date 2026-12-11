@@ -239,6 +239,7 @@ for column, field in [("five_year_average_eps", "average_eps"), ("earnings_yield
 df["earnings_yield_currency"] = df["ticker"].map(earnings_snapshot["currency"])
 recommendation_universe = df
 universe_signals = calculate_signals(recommendation_universe)
+recommendation_universe["liabilities_to_assets"] = universe_signals["liabilities"]
 sector_yields = universe_signals["normalized_earnings_yield"].groupby(recommendation_universe["sector"])
 sector_ney_medians = sector_yields.median().where(sector_yields.count().ge(5))
 
@@ -1091,21 +1092,22 @@ sell_ranked = sell.copy()
 sell_ranked.insert(0, "Rank", range(1, len(sell_ranked) + 1))
 
 def buy_table(frame):
-    view = frame[["Rank", "ticker", "company_name", "sector", "GPA", "Book_to_Market", "cfo", "BUY_score_live"]].copy()
+    view = frame[["Rank", "ticker", "company_name", "sector", "GPA", "Book_to_Market", "cfo", "liabilities_to_assets", "BUY_score_live"]].copy()
     view["Rating"] = "BUY"
     view["Composite (%)"] = view["BUY_score_live"].map(lambda x: f"{x:.1%}")
-    view = view[["Rating", "Rank", "Composite (%)", "company_name", "ticker", "sector", "GPA", "Book_to_Market", "cfo"]]
+    view = view[["Rating", "Rank", "Composite (%)", "company_name", "ticker", "sector", "GPA", "Book_to_Market", "cfo", "liabilities_to_assets"]]
     return view.rename(columns={"company_name":"Company", "ticker":"Ticker", "sector":"Sector", "Book_to_Market":"Book-to-Market"})
 
 def sell_table(frame):
-    view = frame[["Rank", "ticker", "company_name", "sector", "STA", "SNOA", "Altman_Z", "SELL_score_live"]].copy()
+    view = frame[["Rank", "ticker", "company_name", "sector", "STA", "SNOA", "Altman_Z", "liabilities_to_assets", "SELL_score_live"]].copy()
     view["Rating"] = "SELL risk"
     view["Composite (%)"] = view["SELL_score_live"].map(lambda x: f"{x:.1%}")
-    view = view[["Rating", "Rank", "Composite (%)", "company_name", "ticker", "sector", "STA", "SNOA", "Altman_Z"]]
+    view = view[["Rating", "Rank", "Composite (%)", "company_name", "ticker", "sector", "STA", "SNOA", "Altman_Z", "liabilities_to_assets"]]
     return view.rename(columns={"company_name":"Company", "ticker":"Ticker", "sector":"Sector", "Altman_Z":"Altman Z"})
 
 
 SCREEN_RATIO_HELP = {
+    "liabilities_to_assets": st.column_config.NumberColumn("Liabilities / assets", format="percent", help=ratio_help("liabilities")),
     "GPA": st.column_config.NumberColumn(format="percent", help=ratio_help("gpa")),
     "Book-to-Market": st.column_config.NumberColumn(format="percent", help=ratio_help("book_to_market")),
     "cfo": st.column_config.NumberColumn(SIGNALS["cfo"].label, format="percent", help=ratio_help("cfo")),
@@ -1247,7 +1249,7 @@ if sector_screen_tab.open and screener_tab.open:
                 st.info("This sector has no mapped U.S. sector ETFs.")
 
         st.markdown("#### All companies in this sector")
-        stocks = sector_rows[["ticker", "company_name", "exchange_name", "market_cap_usd", "GPA", "STA"]].join(
+        stocks = sector_rows[["ticker", "company_name", "exchange_name", "market_cap_usd", "GPA", "STA", "liabilities_to_assets"]].join(
             universe_signals["normalized_earnings_yield"]
         ).sort_values("market_cap_usd", ascending=False, na_position="last")
         stocks.insert(3, "country", stocks["ticker"].map(issuer_countries).fillna("Unknown"))
@@ -1255,6 +1257,7 @@ if sector_screen_tab.open and screener_tab.open:
             "ticker": "Ticker", "company_name": "Company", "exchange_name": "Exchange", "country": "Reported country",
             "market_cap_usd": st.column_config.NumberColumn("Market cap (USD)", format="dollar"),
             "GPA": st.column_config.NumberColumn("Gross profit / assets", format="percent", help=ratio_help("gpa")),
+            "liabilities_to_assets": st.column_config.NumberColumn("Liabilities / assets", format="percent", help=ratio_help("liabilities")),
             "STA": st.column_config.NumberColumn("Scaled total accruals", format="percent", help=ratio_help("sta")),
             "normalized_earnings_yield": st.column_config.NumberColumn(
                 "Five-year NEY", format="percent", help=ratio_help("normalized_earnings_yield", sector_ney_medians.get(sector)),
@@ -1417,15 +1420,15 @@ with strategy_tab:
     directions = {key: details[2] for key, details in RATIO_DETAILS.items()}
     directions["liabilities"] = False
     if preset == "Custom":
-        controls = st.columns(5)
+        controls = st.columns(6)
         weights = {
             key: column.number_input(
                 signal.label, min_value=0, max_value=100,
-                value=0 if key == "normalized_earnings_yield" else 25, step=5, key=f"weight_{key}",
+                value=0 if key in ("normalized_earnings_yield", "liabilities") else 25, step=5, key=f"weight_{key}",
                 help=ratio_help(key),
             )
             for (key, signal), column in zip(
-                ((key, signal) for key, signal in SIGNALS.items() if signal.higher_is_better is not None),
+                ((key, signal) for key, signal in SIGNALS.items() if signal.higher_is_better is not None or key == "liabilities"),
                 controls,
             )
         }
@@ -1675,11 +1678,14 @@ with company_tab:
                 "—" if pd.isna(amount) else f"{amount:.2f}" if key == "Altman_Z" else f"{amount:.2%}"
             )
             panel.metric(RATIO_DETAILS[key][0], formatted, help=ratio_help(key, medians[key]))
-        k5, k6, k7, k8 = st.columns(4)
+        k5, k6, k7, k8, k9 = st.columns(5)
         for panel, key in zip((k5, k6), ("sta", "SNOA")):
             amount = profile_value[key]
             panel.metric(RATIO_DETAILS[key][0], f"{amount:.2%}" if pd.notna(amount) else "—",
                          help=ratio_help(key, medians[key]))
+        liability_ratio = profile_value["liabilities"]
+        k9.metric("Liabilities / assets", f"{liability_ratio:.2%}" if pd.notna(liability_ratio) else "—",
+                  help=ratio_help("liabilities", medians["liabilities"]))
         k7.metric("Market cap", "—" if pd.isna(row.market_cap_usd) else f"${row.market_cap_usd/1e9:,.1f}B")
         k8.metric("Trading currency", str(row["currency"]) if pd.notna(row["currency"]) else "Unknown",
                   help="Currency of the listed shares; financial statement currency may differ.")
@@ -1974,6 +1980,7 @@ with coverage_tab:
         "Scaled total accruals": recommendation_universe["STA"],
         "Scaled net operating assets": recommendation_universe["SNOA"],
         "Altman Z": recommendation_universe["Altman_Z"],
+        "Liabilities / assets": universe_signals["liabilities"],
         "Reported annual or trailing EPS": recommendation_universe["ticker"].where(
             recommendation_universe["ticker"].isin(latest_reported_eps.index.union(trailing_eps_snapshot.index))
         ),
