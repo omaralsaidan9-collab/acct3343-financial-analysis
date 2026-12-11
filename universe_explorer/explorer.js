@@ -17,6 +17,7 @@ const SHELL = `
             <strong class="arc-name" style="display:block;margin-bottom:7px;"></strong>
             <div style="display:flex;justify-content:space-between;color:#17603e;">BUY candidates <strong class="arc-buys"></strong></div>
             <div style="display:flex;justify-content:space-between;color:#a52d35;">SELL candidates <strong class="arc-sells"></strong></div>
+            <div class="arc-neither-row" style="display:flex;justify-content:space-between;color:#615b52;gap:8px;">Neither criteria <strong class="arc-neither"></strong></div>
             <div style="border-top:1px solid #ded8ce;margin-top:7px;padding-top:7px;"><strong class="arc-rank"></strong><div style="font-size:.72rem;color:#615b52;">By BUY count · full universe</div></div>
         </aside>
         <div class="visual">
@@ -45,11 +46,11 @@ const SHELL = `
 
 function ringSegments(groups, palette, kind, total, radius, thickness) {
     let start = 0;
-    return groups.map(({ label, count, buys, sells, buyRank, rankTotal }, index) => {
+    return groups.map(({ label, count, buys, sells, neither, buyRank, rankTotal }, index) => {
         const end = start + SWEEP * count / total;
         const gap = groups.length > 1 ? Math.min(.024, (end - start) * .22) : 0;
         const segment = {
-            label, count, buys, sells, buyRank, rankTotal, kind, radius, thickness,
+            label, count, buys, sells, neither, buyRank, rankTotal, kind, radius, thickness,
             start: start + gap, end: end - gap, color: palette[index % palette.length],
         };
         start = end;
@@ -257,6 +258,8 @@ export default function mount({ data, parentElement, setTriggerValue }) {
         panel.querySelector(".arc-name").textContent = segment.label;
         panel.querySelector(".arc-buys").textContent = number.format(segment.buys);
         panel.querySelector(".arc-sells").textContent = number.format(segment.sells);
+        panel.querySelector(".arc-neither-row").style.display = Number.isInteger(segment.neither) ? "flex" : "none";
+        panel.querySelector(".arc-neither").textContent = Number.isInteger(segment.neither) ? number.format(segment.neither) : "";
         panel.querySelector(".arc-rank").textContent =
             `#${segment.buyRank} of ${segment.rankTotal} ${segment.kind === "sector" ? "sectors" : "exchanges"}`;
         panel.hidden = connector.hidden = false;
