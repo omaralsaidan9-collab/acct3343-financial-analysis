@@ -298,8 +298,15 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-overview_tab, screener_tab, company_tab, research_tab, market_tab, sources_tab = st.tabs(
-    ["Overview", "Screener", "Company Analysis", "Research Workspace", "Market Update", "Methodology"],
+# Migrate previously selected tabs after moving Compare to main navigation.
+if st.session_state.get("main_view") == "Research Workspace":
+    st.session_state["main_view"] = "Compare"
+if st.session_state.get("screener_view") == "Compare":
+    if st.session_state.get("main_view") == "Screener":
+        st.session_state["main_view"] = "Compare"
+    st.session_state["screener_view"] = "Strategy Lab"
+overview_tab, screener_tab, company_tab, compare_tab, market_tab, sources_tab = st.tabs(
+    ["Overview", "Screener", "Company Analysis", "Compare", "Market Update", "Methodology"],
     key="main_view", on_change="rerun",
 )
 
@@ -1224,8 +1231,8 @@ with screener_tab:
     m2.metric("BUY candidates", f"{len(buy):,}", f"{rankable_buy:,} fully rankable before filters")
     m3.metric("SELL candidates", f"{len(sell):,}", f"{rankable_sell:,} fully rankable before filters")
     m4.metric("Full core statements", f"{int((df.get('data_pull_status', pd.Series(dtype=object)) == 'pulled').sum()):,}/{len(df):,}", f"{partial} partial")
-    strategy_tab, candidate_search_tab, sector_screen_tab, compare_tab, ney_tab, top_tab, remaining_tab, conclusion_tab = st.tabs(
-        ["Strategy Lab", "BUY / SELL", "Sector Screen", "Compare", "Earnings yield", "Top candidates", "Remaining candidates", "Investment conclusions"],
+    strategy_tab, candidate_search_tab, sector_screen_tab, ney_tab, top_tab, remaining_tab, conclusion_tab = st.tabs(
+        ["Strategy Lab", "BUY / SELL", "Sector Screen", "Earnings yield", "Top candidates", "Remaining candidates", "Investment conclusions"],
         key="screener_view", on_change="rerun",
     )
 
@@ -1546,7 +1553,7 @@ with compare_tab:
     )
     with compare_companies_tab:
         render_comparison("screener_comparison")
-    if screener_tab.open and compare_tab.open and compare_sectors_tab.open:
+    if compare_tab.open and compare_sectors_tab.open:
         with compare_sectors_tab:
             if base.empty:
                 st.info("No companies match the current screen filters.")
@@ -2002,17 +2009,11 @@ with company_tab:
                     })
             st.dataframe(pd.DataFrame(exported_inputs), width="stretch", hide_index=True)
 
-with research_tab:
-    st.subheader("Research workspace")
-    st.caption("Search by ticker or company name across the full screening universe.")
-    with st.expander("Watchlist"):
-        render_watchlist("research_watchlist")
-    render_comparison("research_comparison")
-
-    st.subheader("Export screening results")
-    buy_export, sell_export = st.columns(2)
-    buy_export.download_button("Download BUY screen", buy_ranked.to_csv(index=False), "alsaidan-buy.csv", "text/csv")
-    sell_export.download_button("Download SELL screen", sell_ranked.to_csv(index=False), "alsaidan-sell-risk.csv", "text/csv")
+with screener_tab:
+    with st.expander("Export screening results"):
+        buy_export, sell_export = st.columns(2)
+        buy_export.download_button("Download BUY screen", buy_ranked.to_csv(index=False), "alsaidan-buy.csv", "text/csv")
+        sell_export.download_button("Download SELL screen", sell_ranked.to_csv(index=False), "alsaidan-sell-risk.csv", "text/csv")
 
 with conclusion_tab:
     st.subheader("Written investment conclusions")
