@@ -877,44 +877,141 @@ with overview_tab:
             on_click=open_sector, args=(sector,), width="stretch",
         )
 
+def market_period_moves(prices, tickers, window):
+    moves = {}
+    for ticker in tickers:
+        if ticker not in prices:
+            continue
+        series = prices[ticker].dropna().sort_index()
+        if len(series) < 2:
+            continue
+        last = series.index[-1]
+        if window == "Daily":
+            prior = series.iloc[-2:-1]
+        elif window == "Weekly":
+            prior = series.loc[series.index <= last - pd.Timedelta(days=7)]
+        elif window == "Monthly":
+            prior = series.loc[series.index <= last - pd.DateOffset(months=1)]
+        else:
+            prior = series.loc[series.index.year < last.year]
+        if not prior.empty:
+            moves[ticker] = (float(series.iloc[-1] / prior.iloc[-1] - 1), last.date(), prior.index[-1].date())
+    return moves
+
+
+@st.cache_data(ttl=900, scope="session", show_spinner=False)
+def market_stock_moves(tickers, cutoff):
+    # Small batches bound concurrency; users choose when to run this scan.
+    import yfinance as yf
+    series = []
+    for offset in range(0, len(tickers), 100):
+        batch = tickers[offset:offset+100]
+        try:
+            history = yf.download(list(batch), period="5d", interval="1d", auto_adjust=False,
+                                  progress=False, timeout=8, threads=8)
+            if not history.empty and "Close" in history:
+                prices = history["Close"]
+                if isinstance(prices, pd.Series):
+                    prices = prices.to_frame(batch[0])
+                series.append(prices)
+        except Exception:
+            continue
+    if not series:
+        return pd.DataFrame(columns=["ticker", "return", "session"])
+    close = pd.concat(series, axis=1).sort_index()
+    close = close.loc[close.index.date <= cutoff]
+    close = close.where(close.gt(0) & np.isfinite(close))
+    # Use the same two trading sessions for every ranked stock.
+    if len(close) < 2:
+        return pd.DataFrame(columns=["ticker", "return", "session"])
+    changes = (close.iloc[-1] / close.iloc[-2] - 1).dropna()
+    return pd.DataFrame({"ticker": changes.index, "return": changes.to_numpy(), "session": close.index[-1].date().isoformat()})
+
+
 if market_tab.open:
     with market_tab:
-        st.subheader("Sector leaders and laggards")
-        periods = {"One month": "1mo", "Three months": "3mo"}
-        market_period = st.radio("Lookback", list(periods), index=1, horizontal=True)
-        market_closes = sector_etf_prices(tuple(SECTOR_ETFS.values()), periods[market_period])
-        sector_history = market_closes.dropna(axis=1, thresh=2).dropna()
-        if len(sector_history) >= 2 and len(sector_history.columns):
-            returns = sector_history.iloc[-1].div(sector_history.iloc[0]).sub(1).sort_values(ascending=False)
-            names = {ticker: sector for sector, ticker in SECTOR_ETFS.items()}
-            labels = [f"{names[ticker]} · {ticker}" for ticker in returns.index]
-            chart = go.Figure(go.Bar(
-                x=returns.to_list(), y=labels, orientation="h",
-                marker_color=["#17603e" if value > 0 else "#a52d35" if value < 0 else "#8b8176" for value in returns],
-                text=[f"{value:+.1%}" for value in returns], textposition="outside",
-                textfont=dict(color="#292622", size=14), cliponaxis=False,
-                hovertemplate="%{y}<br>%{x:+.2%}<extra></extra>",
-            ))
-            extent = max(0.02, float(returns.abs().max()))
-            chart.update_xaxes(
-                range=[min(0, returns.min()) - extent * .18, max(0, returns.max()) + extent * .18],
-                title="Adjusted return", tickformat=".0%", gridcolor="#ebe5da",
-                zeroline=True, zerolinecolor="#766c60", zerolinewidth=1.4,
-            )
-            chart.update_yaxes(autorange="reversed", categoryorder="array", categoryarray=labels, automargin=True)
-            chart.update_layout(
-                height=max(280, 45 * len(labels) + 55), bargap=.38,
-                margin=dict(l=12, r=20, t=16, b=45),
-                paper_bgcolor="#fffefa", plot_bgcolor="#fffefa", font_color="#292622",
-            )
-            with st.container(border=True):
-                st.plotly_chart(chart, width="stretch", config={"displayModeBar": False})
-                st.caption(
-                    f"U.S. sector ETF adjusted returns through the latest available session price · {sector_history.index[0]:%b %d, %Y} "
-                    f"to {sector_history.index[-1]:%b %d, %Y} · {len(labels)} sectors"
+        st.title("Market Overview")
+        st.caption("Track market indices, sector momentum and opportunities across the research universe.")
+        period = st.radio("Performance period", ["Daily", "Weekly", "Monthly", "YTD"], horizontal=True, key="market_overview_period")
+        cutoff = latest_market_close_date()
+        start = min(cutoff - timedelta(days=45), datetime(cutoff.year, 1, 1).date() - timedelta(days=18))
+        tickers = (*MARKET_INDEXES.keys(), *SECTOR_ETFS.values())
+        with st.spinner("Loading market performance…"):
+            history = sector_etf_prices(tickers, start=start.isoformat(), completed_only=True)
+        moves = market_period_moves(history, tickers, period)
+        for column, (ticker, label) in zip(st.columns(3), MARKET_INDEXES.items()):
+            move = moves.get(ticker)
+            column.metric(label, f"{move[0]:+.2%}" if move else "Unavailable",
+                          help=f"Adjusted close return from {move[2]} to {move[1]}" if move else "No verified price history returned.")
+            if move:
+                column.caption(f"Close {move[1]:%b %d}")
+        st.subheader("Sector heatmap")
+        st.caption("U.S. sector ETF adjusted returns through the latest available completed trading session. Select a sector to explore its companies.")
+        sectors_by_etf = {SECTOR_ETF_LABELS.get(s, s): s for s in sector_counts.index}
+        entries = sorted(SECTOR_ETFS.items(), key=lambda item: moves.get(item[1], (-float("inf"), None, None))[0], reverse=True)
+        for offset in range(0, len(entries), 4):
+            for column, (label, ticker) in zip(st.columns(4), entries[offset:offset+4]):
+                move = moves.get(ticker)
+                value = move[0] if move else None
+                color = "#6f6a62" if value is None or value == 0 else ("#17603e" if value > 0 else "#a52d35")
+                shown = f"{value:+.2%}" if value is not None else "Unavailable"
+                dated = f"{move[1]:%b %d}" if move else "No price"
+                column.markdown(
+                    f'<div style="background:{color};color:white;border-radius:10px;padding:14px 10px;min-height:116px;text-align:center;">'
+                    f'<div style="font-size:.85rem;min-height:2.5em">{escape(label)}</div>'
+                    f'<strong style="font-size:1.45rem">{shown}</strong><div style="font-size:.72rem">{ticker} · {dated}</div></div>',
+                    unsafe_allow_html=True,
                 )
+                actual = sectors_by_etf.get(label)
+                column.button("Explore sector", key=f"market_sector_{ticker}", disabled=actual is None,
+                              on_click=open_sector, args=(actual,), width="stretch")
+        with st.expander("Detailed sector performance"):
+            chart_rows = pd.DataFrame([{"Sector": label, "Return": moves[ticker][0], "As of": str(moves[ticker][1])}
+                                       for label, ticker in entries if ticker in moves])
+            if not chart_rows.empty:
+                fig = px.bar(chart_rows, x="Return", y="Sector", orientation="h", color="Return",
+                             color_continuous_scale=["#a52d35", "#efe8df", "#17603e"], color_continuous_midpoint=0,
+                             hover_data=["As of"])
+                fig.update_xaxes(tickformat=".0%")
+                fig.update_layout(coloraxis_showscale=False, height=420)
+                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+        st.subheader("Market opportunities")
+        st.caption("BUY and SELL candidates use the full research universe and current score thresholds, not daily price changes.")
+        opportunities = pd.DataFrame(explorer_groups(sector_labels, sector_counts)).sort_values("buys", ascending=False)
+        if not opportunities.empty:
+            leaders = opportunities.head(3)
+            for column, (_, entry) in zip(st.columns(3), leaders.iterrows()):
+                column.metric(entry["label"], f"{entry['buys']:,} BUY candidates")
+                column.caption(f"{entry['sells']:,} SELL risk · {entry['count']:,} companies")
+        st.subheader("Gainers, losers and market breadth")
+        st.caption("Daily close-to-close price changes. The scan is on demand, independent of the performance period above.")
+        size = st.selectbox("Stock scan coverage", [100, 250, len(recommendation_universe)],
+                            format_func=lambda n: "Entire research universe (slower)" if n == len(recommendation_universe) else f"Largest {n} companies by market cap",
+                            key="market_scan_size")
+        scan_tickers = tuple(recommendation_universe.sort_values("market_cap_usd", ascending=False).head(size)["ticker"])
+        if st.button("Run stock market scan", key="market_scan_run"):
+            with st.spinner(f"Fetching daily closes for {len(scan_tickers):,} stocks…"):
+                st.session_state["market_scan_result"] = market_stock_moves(scan_tickers, cutoff)
+                st.session_state["market_scan_tickers"] = scan_tickers
+        scan = st.session_state.get("market_scan_result")
+        if scan is not None and st.session_state.get("market_scan_tickers") == scan_tickers:
+            if scan.empty:
+                st.info("No comparable daily closes were returned. Try again later.")
+            else:
+                returns = scan["return"]
+                up, down, flat = int(returns.gt(0).sum()), int(returns.lt(0).sum()), int(returns.eq(0).sum())
+                st.caption(f"{len(scan):,}/{len(scan_tickers):,} requested stocks returned prices for the same two sessions · latest close {scan['session'].iloc[0]}.")
+                for column, name, count in zip(st.columns(3), ["Advancing", "Declining", "Unchanged"], [up, down, flat]):
+                    column.metric(name, f"{count/len(scan):.1%}", f"{count:,} stocks", delta_color="off")
+                gain_col, loss_col = st.columns(2)
+                for column, label, subset in [(gain_col, "Top gainers", scan.loc[returns.gt(0)].nlargest(5, "return")),
+                                              (loss_col, "Top losers", scan.loc[returns.lt(0)].nsmallest(5, "return"))]:
+                    column.markdown(f"**{label}**")
+                    display = subset.assign(Company=subset["ticker"].map(company_names))[["ticker", "Company", "return"]]
+                    column.dataframe(display, hide_index=True, width="stretch", column_config={
+                        "ticker": "Ticker", "return": st.column_config.NumberColumn("Daily change", format="percent")})
         else:
-            st.info("Sector ETF history is temporarily unavailable.")
+            st.info("Choose a scan size and run the scan to see gainers, losers and market breadth.")
         st.subheader("Market headlines and year-to-date context")
         try:
             market_update = fetch_market_update()
@@ -1662,17 +1759,16 @@ with top_tab:
         "Candidates per list", [5, 10, 25], format_func=lambda count: f"Top {count}",
         horizontal=True, key="top_candidate_count",
     )
-    buy_col, sell_col = st.columns(2)
+    st.caption("BUY: 85% core profitability, value and CFO; 5% each ROA, net margin and asset turnover. SELL risk: 85% STA, SNOA and Altman Z; 15% low current ratio. Existing cutoffs and red flags still apply.")
+    buy_col, sell_col = st.columns(2, vertical_alignment="top")
     with buy_col:
-        st.markdown(f'<h2 class="buy-title">Top {top_count} BUY candidates</h2>', unsafe_allow_html=True)
-        st.caption("BUY: 85% gross profitability, book-to-market and CFO; 5% each ROA, net margin and asset turnover. Existing cutoffs still apply.")
+        st.markdown(f'<h2 class="buy-title">Top {top_count} BUY</h2>', unsafe_allow_html=True)
         if buy.empty:
             st.write("No companies meet the current BUY filters.")
         else:
             render_candidate_table(buy_ranked.head(top_count), "BUY")
     with sell_col:
-        st.markdown(f'<h2 class="sell-title">Top {top_count} SELL risk candidates</h2>', unsafe_allow_html=True)
-        st.caption("SELL risk: 85% STA, SNOA and Altman Z risk; 15% low current ratio. Existing red-flag requirements still apply.")
+        st.markdown(f'<h2 class="sell-title">Top {top_count} SELL</h2>', unsafe_allow_html=True)
         if sell.empty:
             st.write("No companies meet the current SELL filters.")
         else:
