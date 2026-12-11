@@ -148,6 +148,17 @@ st.markdown("""
 def load_data(path, period_dates_file_stamp=None, corrections_file_stamps=None):
     d = pd.read_csv(path)
     d["ticker"] = d["ticker"].astype(str).str.upper().str.strip()
+    # Fill missing listing currencies from the actual exchange, not index membership.
+    exchange_currency = {"TOR": "CAD", "NYQ": "USD", "NMS": "USD", "NGM": "USD",
+                         "NCM": "USD", "ASE": "USD", "PCX": "USD", "BTS": "USD", "BZX": "USD"}
+    exchange_names = d["exchange_name"].fillna("").astype(str).str.strip().str.lower()
+    inferred = d["exchange_code"].fillna("").astype(str).str.strip().str.upper().map(exchange_currency)
+    inferred = inferred.fillna(exchange_names.map({"tsx": "CAD", "toronto stock exchange": "CAD",
+        "nyse": "USD", "new york stock exchange": "USD", "nyse american": "USD",
+        "nyse arca": "USD", "cboe bzx": "USD", "nasdaq": "USD", "nasdaqgs": "USD",
+        "nasdaqgm": "USD", "nasdaqcm": "USD"}))
+    d["currency"] = d["currency"].astype("string").str.strip().str.upper().replace({"": pd.NA, "UNKNOWN": pd.NA, "N/A": pd.NA, "NONE": pd.NA})
+    d["currency"] = d["currency"].fillna(inferred)
     dates_path = Path(path).with_name("period_dates.csv")
     if dates_path.exists():
         dates = pd.read_csv(dates_path, usecols=["ticker", "y0_period_end", "y1_period_end", "y2_period_end"])
@@ -1515,7 +1526,7 @@ with ney_tab:
     if window == "Three years":
         st.subheader("Three-year normalized earnings yield")
         st.caption("Average diluted EPS over three consecutive fiscal years divided by the latest verified share price in the same currency and on the same share basis.")
-        table = base[["ticker", "company_name", "sector"]].join(three_year_earnings, on="ticker")
+        table = base[["ticker", "company_name", "sector", "currency"]].rename(columns={"currency": "Trading currency"}).join(three_year_earnings, on="ticker")
         table["status"] = table["status"].fillna("Awaiting EPS and market data")
         yields = table["normalized_earnings_yield"]
         st.caption(f"{yields.notna().sum():,} of {len(table):,} filtered companies have a verified three-year yield.")
@@ -1530,7 +1541,7 @@ with ney_tab:
                 "price": st.column_config.NumberColumn("Share price", format="%.2f"),
                 "price_date": "Price date",
                 "price_symbol": "Price symbol",
-                "currency": "Currency",
+                "currency": "Verified price / EPS currency",
                 "fiscal_years": "Annual EPS observations",
                 "status": "Status",
                 "normalized_earnings_yield": st.column_config.NumberColumn("Three-year NEY", format="percent"),
@@ -1550,11 +1561,11 @@ with ney_tab:
         if st.button("Check five-year earnings", disabled=not selected_ney):
             with st.spinner("Checking reported EPS and share prices…"):
                 refresh_ney(selected_ney)
-        neq = base[["ticker", "company_name", "sector", "five_year_average_eps", "earnings_yield_close"]].join(
+        neq = base[["ticker", "company_name", "sector", "currency", "five_year_average_eps", "earnings_yield_close"]].rename(columns={"currency": "Trading currency"}).join(
             universe_signals["normalized_earnings_yield"],
         )
         neq["Price date"] = neq["ticker"].map(earnings_snapshot["price_date"])
-        neq["Price currency"] = neq["ticker"].map(earnings_snapshot["currency"])
+        neq["Verified price / EPS currency"] = neq["ticker"].map(earnings_snapshot["currency"])
         neq["Price symbol"] = neq["ticker"].map(earnings_snapshot["price_symbol"]).fillna(neq["ticker"])
         neq["Status"] = neq["ticker"].map(earnings_snapshot["status"]).fillna("Five-year history unchecked")
         neq["Annual EPS years"] = neq["ticker"].map(reported_eps_counts).fillna(0).astype(int)
@@ -1669,7 +1680,9 @@ with company_tab:
             panel.metric(RATIO_DETAILS[key][0], f"{amount:.2%}" if pd.notna(amount) else "—",
                          help=ratio_help(key, medians[key]))
         k7.metric("Market cap", "—" if pd.isna(row.market_cap_usd) else f"${row.market_cap_usd/1e9:,.1f}B")
-        k8.metric("Statement currency", str(row["financial_currency"]) if pd.notna(row["financial_currency"]) else "Unknown")
+        k8.metric("Trading currency", str(row["currency"]) if pd.notna(row["currency"]) else "Unknown",
+                  help="Currency of the listed shares; financial statement currency may differ.")
+        st.caption(f"Statement currency: {row['financial_currency'] if pd.notna(row['financial_currency']) else 'Unknown'}")
         neyield = profile_value["normalized_earnings_yield"]
         ne_sector = medians["normalized_earnings_yield"]
         ny, avg, median = st.columns(3)
