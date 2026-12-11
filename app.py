@@ -946,6 +946,51 @@ if market_tab.open:
         with st.spinner("Loading market performance…"):
             history = sector_etf_prices(tickers, start=start.isoformat(), completed_only=True)
         moves = market_period_moves(history, tickers, period)
+        try:
+            market_update = fetch_market_update()
+            st.session_state["last_market_update"] = market_update
+            update_is_fresh = True
+        except Exception:
+            market_update = st.session_state.get("last_market_update")
+            update_is_fresh = False
+        # The brief always uses the latest completed daily session, even if
+        # the dashboard is displaying a different performance window.
+        with st.expander("Daily Brief | Markets, sectors and headlines", expanded=False):
+            st.caption("Alsaidan Research summary · Yahoo Finance data and linked coverage")
+            daily = market_period_moves(history, tickers, "Daily")
+            st.markdown("**Market snapshot**")
+            index_moves = [(label, daily[ticker]) for ticker, label in MARKET_INDEXES.items() if ticker in daily]
+            if index_moves:
+                for label, (change, session, prior) in index_moves:
+                    direction = "rose" if change > 0 else "fell" if change < 0 else "was unchanged"
+                    st.markdown(f"- {label} {direction} **{abs(change):.2%}** at the {session:%b %d} close versus {prior:%b %d}.")
+            else:
+                st.info("Index returns are temporarily unavailable.")
+            st.markdown("**Sector pulse**")
+            sector_moves = [(label, daily[ticker]) for label, ticker in SECTOR_ETFS.items() if ticker in daily]
+            if sector_moves:
+                latest_session = max(move[1] for _, move in sector_moves)
+                comparable = [(label, move) for label, move in sector_moves if move[1] == latest_session]
+                leader, best = max(comparable, key=lambda pair: pair[1][0])
+                laggard, worst = min(comparable, key=lambda pair: pair[1][0])
+                advancing = sum(move[0] > 0 for _, move in comparable)
+                st.write(f"At the {latest_session:%b %d} close, {advancing} of {len(comparable)} covered U.S. sector ETFs advanced. "
+                         f"{leader} led at {best[0]:+.2%}; {laggard} had the lowest return at {worst[0]:+.2%}.")
+            else:
+                st.info("Sector returns are temporarily unavailable.")
+
+            st.markdown("**What to watch**")
+            if market_update and market_update.get("news"):
+                if not update_is_fresh:
+                    st.caption(f"Last successful headline refresh: {market_update['fetched_at']}.")
+                for article in market_update["news"]:
+                    st.text(article["title"])
+                    if article["url"].startswith("https://"):
+                        st.caption(f"[Read source]({article['url']}) · {article['publisher']} · {article['published']}")
+            else:
+                st.caption("Current headlines are temporarily unavailable.")
+            st.markdown("[Read Yahoo Finance’s original Morning Brief](https://finance.yahoo.com/topic/morning-brief/)")
+            st.caption("This brief is generated from the available data. It does not reproduce Yahoo Finance’s newsletter or infer causes of market moves.")
         for column, (ticker, label) in zip(st.columns(3), MARKET_INDEXES.items()):
             move = moves.get(ticker)
             column.metric(label, f"{move[0]:+.2%}" if move else "Unavailable",
@@ -1020,13 +1065,6 @@ if market_tab.open:
         else:
             st.info("Choose a scan size and run the scan to see gainers, losers and market breadth.")
         st.subheader("Market headlines and year-to-date context")
-        try:
-            market_update = fetch_market_update()
-            st.session_state["last_market_update"] = market_update
-            update_is_fresh = True
-        except Exception:
-            market_update = st.session_state.get("last_market_update")
-            update_is_fresh = False
 
         if not market_update:
             st.info("Live market data from Yahoo Finance is temporarily unavailable. Refresh the page to try again.")
