@@ -141,7 +141,7 @@ def apply_filing_ratio_inputs(frame, filings):
         date_field = f"y{fiscal_year}_period_end"
         if anchor not in source or date_field not in source:
             continue
-        if field not in source and field != "reported_total_debt_y0":
+        if field not in source and field not in ("reported_total_debt_y0", "reported_consolidated_equity_y0"):
             raise ValueError(f"Unknown filing input: {field}")
         records = records.set_index("ticker")
         actual = source.loc[records.index]
@@ -190,7 +190,11 @@ def recalculate_course_ratios(frame, fx_rates=None):
     # the complete reported components materially disagree, flag the input.
     tolerance = assets[0].abs() * 0.001
     conflicting_equity = direct_equity.notna() & asset_equity.notna() & direct_equity.sub(asset_equity).abs().gt(tolerance)
-    consolidated_equity = asset_equity.combine_first(direct_equity).mask(conflicting_equity)
+    reported_equity = number("reported_consolidated_equity_y0")
+    reconciled_equity = reported_equity.where(reported_equity.sub(asset_equity).abs().le(tolerance))
+    consolidated_equity = reconciled_equity.combine_first(
+        asset_equity.combine_first(direct_equity).mask(conflicting_equity)
+    )
     d["SNOA_equity"] = consolidated_equity
     d["SNOA_equity_conflict"] = conflicting_equity
     d["SNOA_debt"] = total_debt

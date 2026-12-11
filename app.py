@@ -209,8 +209,8 @@ EXCLUDED_PRESENT = sorted(set(df["ticker"]) & set(EXCLUSION_REASONS))
 FINANCIAL_EXCLUDED_PRESENT = [t for t in EXCLUDED_PRESENT if t != "WDC"]
 df = df[~df["ticker"].isin(EXCLUSION_REASONS)].copy()
 missing_ratio_count = df[list(SCREENING_RATIO_COLUMNS)].isna().sum(axis=1)
-RATIO_GAP_EXCLUSION_COUNT = int(missing_ratio_count.ge(2).sum())
-df = df.loc[missing_ratio_count.lt(2)].copy()
+RATIO_GAP_EXCLUSION_COUNT = int(missing_ratio_count.gt(0).sum())
+df = df.loc[missing_ratio_count.eq(0)].copy()
 earnings_snapshot = load_earnings_snapshot()
 three_year_stamp = THREE_YEAR_SNAPSHOT.stat().st_mtime_ns if THREE_YEAR_SNAPSHOT.is_file() else None
 three_year_earnings = st.cache_data(load_three_year_earnings_snapshot)(three_year_stamp)
@@ -1737,8 +1737,8 @@ with method_tab:
             f"outside Financial Services ({excluded or 'none in this snapshot'})."
         )
         st.caption(
-            f"{RATIO_GAP_EXCLUSION_COUNT:,} additional companies are excluded because two or more "
-            "of the six screening ratios lack verified inputs."
+            f"{RATIO_GAP_EXCLUSION_COUNT:,} additional companies are excluded because at least one "
+            "of the six screening ratios lacks verified inputs."
         )
 
 with coverage_tab:
