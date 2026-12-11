@@ -11,7 +11,14 @@ const SECTOR_COLORS = [
 const EXCHANGE_COLORS = ["#a94f37", "#ca866a", "#d8a68a", "#825a50"];
 
 const SHELL = `
-    <div class="explorer" aria-label="Universe Explorer">
+    <div class="explorer" aria-label="Universe Explorer" style="position:relative;">
+        <div class="arc-connector" hidden style="position:absolute;height:2px;background:#795345;transform-origin:0 50%;pointer-events:none;z-index:3;"></div>
+        <aside class="arc-detail" hidden style="position:absolute;box-sizing:border-box;width:min(210px, 68%);padding:12px 14px;background:#fffefa;border:1px solid #cdb39d;border-radius:10px;box-shadow:0 5px 20px #49332926;pointer-events:none;z-index:4;font-size:.85rem;">
+            <strong class="arc-name" style="display:block;margin-bottom:7px;"></strong>
+            <div style="display:flex;justify-content:space-between;color:#17603e;">BUY candidates <strong class="arc-buys"></strong></div>
+            <div style="display:flex;justify-content:space-between;color:#a52d35;">SELL candidates <strong class="arc-sells"></strong></div>
+            <div style="border-top:1px solid #ded8ce;margin-top:7px;padding-top:7px;"><strong class="arc-rank"></strong><div style="font-size:.72rem;color:#615b52;">By BUY count · full universe</div></div>
+        </aside>
         <div class="visual">
             <div class="radar">
                 <canvas aria-hidden="true"></canvas>
@@ -38,11 +45,11 @@ const SHELL = `
 
 function ringSegments(groups, palette, kind, total, radius, thickness) {
     let start = 0;
-    return groups.map(({ label, count }, index) => {
+    return groups.map(({ label, count, buys, sells, buyRank, rankTotal }, index) => {
         const end = start + SWEEP * count / total;
         const gap = groups.length > 1 ? Math.min(.024, (end - start) * .22) : 0;
         const segment = {
-            label, count, kind, radius, thickness,
+            label, count, buys, sells, buyRank, rankTotal, kind, radius, thickness,
             start: start + gap, end: end - gap, color: palette[index % palette.length],
         };
         start = end;
@@ -238,6 +245,43 @@ export default function mount({ data, parentElement, setTriggerValue }) {
         drawBrain(ctx, size);
     }
 
+    const panel = root.querySelector(".arc-detail");
+    const connector = root.querySelector(".arc-connector");
+    const explorer = root.querySelector(".explorer");
+
+    function positionDetail(segment) {
+        if (!segment || !Number.isInteger(segment.buyRank)) {
+            panel.hidden = connector.hidden = true;
+            return;
+        }
+        panel.querySelector(".arc-name").textContent = segment.label;
+        panel.querySelector(".arc-buys").textContent = number.format(segment.buys);
+        panel.querySelector(".arc-sells").textContent = number.format(segment.sells);
+        panel.querySelector(".arc-rank").textContent =
+            `#${segment.buyRank} of ${segment.rankTotal} ${segment.kind === "sector" ? "sectors" : "exchanges"}`;
+        panel.hidden = connector.hidden = false;
+        const bounds = explorer.getBoundingClientRect();
+        const circle = canvas.getBoundingClientRect();
+        const angle = START + (segment.start + segment.end) / 2;
+        const x = circle.left - bounds.left + circle.width / 2 + Math.cos(angle) * circle.width * segment.radius;
+        const y = circle.top - bounds.top + circle.height / 2 + Math.sin(angle) * circle.width * segment.radius;
+        const width = panel.offsetWidth, height = panel.offsetHeight;
+        const clamp = (v, lo, hi) => Math.max(lo, Math.min(v, hi));
+        const right = circle.right - bounds.left + 12;
+        let left = right + width <= bounds.width - 8 ? right :
+            (x < circle.left - bounds.left + circle.width / 2 ? circle.right - bounds.left - width : circle.left - bounds.left);
+        left = clamp(left, 8, bounds.width - width - 8);
+        const top = clamp(y - height / 2, 8, bounds.height - height - 8);
+        panel.style.left = `${left}px`;
+        panel.style.top = `${top}px`;
+        const tx = x < left + width / 2 ? left : left + width;
+        const ty = clamp(y, top + 10, top + height - 10);
+        connector.style.left = `${x}px`;
+        connector.style.top = `${y}px`;
+        connector.style.width = `${Math.hypot(tx - x, ty - y)}px`;
+        connector.style.transform = `rotate(${Math.atan2(ty-y, tx-x)}rad)`;
+    }
+
     function highlight(segment) {
         if (highlighted === segment) return;
         highlighted?.button.classList.remove("is-highlighted");
@@ -247,6 +291,7 @@ export default function mount({ data, parentElement, setTriggerValue }) {
             ? `${segment.label} · ${number.format(segment.count)} companies · ${formatShare(segment.count)}`
             : "Select a segment or label to open the screener.";
         draw();
+        positionDetail(segment);
     }
 
     function select(segment) {
@@ -315,6 +360,7 @@ export default function mount({ data, parentElement, setTriggerValue }) {
         size = nextSize;
         canvas.width = canvas.height = resolution;
         draw();
+        positionDetail(highlighted);
     });
     resize.observe(canvas);
 
