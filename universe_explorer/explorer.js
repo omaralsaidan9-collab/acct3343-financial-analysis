@@ -1,10 +1,14 @@
 const TAU = 2 * Math.PI;
-const START = -Math.PI / 2;
+const LABEL_GAP = Math.PI / 3;
+const START = Math.PI / 2 + LABEL_GAP / 2;
+const SWEEP = TAU - LABEL_GAP;
+const EXCHANGE_RADIUS = .3;
+const SECTOR_RADIUS = .419;
 const SECTOR_COLORS = [
-    "#65d4ea", "#72c8a8", "#ecc481", "#a6a9f1", "#e493a5",
-    "#60b4d6", "#b2d58a", "#d2a1df", "#f0a778", "#91b6e5",
+    "#7e8d73", "#bd965e", "#9b747e", "#8c91a1", "#b9927f",
+    "#9ca86c", "#bf7660", "#748e90", "#b3a28b", "#937d9a",
 ];
-const EXCHANGE_COLORS = ["#53d1e5", "#619bfb", "#93e6c6", "#a5afd7"];
+const EXCHANGE_COLORS = ["#a94f37", "#ca866a", "#d8a68a", "#825a50"];
 
 const SHELL = `
     <div class="explorer" aria-label="Universe Explorer">
@@ -15,6 +19,8 @@ const SHELL = `
                     <strong></strong>
                     <span>companies</span>
                 </div>
+                <span class="ring-label exchange-ring-label" aria-hidden="true">Exchanges</span>
+                <span class="ring-label sector-ring-label" aria-hidden="true">Sectors</span>
             </div>
             <p class="readout">Select a segment or label to open the screener.</p>
         </div>
@@ -33,8 +39,12 @@ const SHELL = `
 function ringSegments(groups, palette, kind, total, radius, thickness) {
     let start = 0;
     return groups.map(({ label, count }, index) => {
-        const end = start + TAU * count / total;
-        const segment = { label, count, kind, radius, thickness, start, end, color: palette[index % palette.length] };
+        const end = start + SWEEP * count / total;
+        const gap = groups.length > 1 ? Math.min(.024, (end - start) * .22) : 0;
+        const segment = {
+            label, count, kind, radius, thickness,
+            start: start + gap, end: end - gap, color: palette[index % palette.length],
+        };
         start = end;
         return segment;
     });
@@ -42,35 +52,33 @@ function ringSegments(groups, palette, kind, total, radius, thickness) {
 
 function drawBrain(ctx, size) {
     ctx.save();
-    ctx.translate(0, -size * .075);
-    ctx.scale(size / 560, size / 560);
-    ctx.lineWidth = 1.4;
-    ctx.strokeStyle = "#91e4ef";
+    ctx.translate(0, -size * .083);
+    ctx.scale(size / 430, size / 430);
     ctx.lineCap = "round";
-    ctx.shadowColor = "#55d1ec";
-    ctx.shadowBlur = 6;
+    ctx.lineJoin = "round";
 
-    const hemisphere = new Path2D(
-        "M-3-21 C-7-29-19-29-24-23 C-34-22-37-14-35-8 C-42-2-39 8-34 11 " +
-        "C-35 20-27 25-20 24 C-16 30-5 29-3 21 Z",
+    const outline = new Path2D(
+        "M0-22 C-5-30-17-33-24-24 C-34-25-42-16-39-7 C-46-1-43 11-35 14 " +
+        "C-34 24-24 26-18 23 C-14 30-4 29 0 22 C5 30 17 29 21 22 " +
+        "C31 26 39 17 37 10 C45 5 44-7 37-10 C37-20 28-24 21-23 C16-31 5-29 0-22 Z",
     );
     const folds = new Path2D(
-        "M-7-17 C-14-20-19-16-18-10 M-23-22 C-25-17-26-14-30-12 " +
-        "M-34-8 C-27-9-24-6-22-1 C-18 3-13 4-7 1 M-14-9 C-16-5-15-3-13-1 " +
-        "M-34 11 C-28 6-21 6-18 11 C-16 16-12 18-7 16 M-20 24 C-23 18-24 15-28 14 " +
-        "M-7 8 C-11 7-14 8-16 11",
+        "M0-22 C-4-14 3-8 0-1 C-3 7 3 12 0 22 " +
+        "M-22-23 C-20-17-24-14-30-13 M-39-7 C-30-9-25-6-24 0 C-21 6-13 6-10 2 " +
+        "M-17-16 C-10-19-7-14-9-9 M-35 14 C-31 8-22 8-18 13 C-15 17-10 18-6 15 " +
+        "M-18 23 C-19 19-22 17-25 17 M20-23 C19-17 23-13 29-12 " +
+        "M9-17 C8-9 16-6 21-9 M37-10 C29-9 26-2 20 1 C15 4 10 2 7-2 " +
+        "M36 10 C31 5 24 7 20 13 C17 17 11 19 7 16 M22 22 C22 18 27 16 30 16",
     );
-    for (const side of [1, -1]) {
-        ctx.save();
-        ctx.scale(side, 1);
-        ctx.fillStyle = "#123c53";
-        ctx.fill(hemisphere);
-        ctx.stroke(hemisphere);
-        ctx.lineWidth = .95;
-        ctx.strokeStyle = "#6ec8dd";
-        ctx.stroke(folds);
-        ctx.restore();
-    }
+    ctx.fillStyle = "#f2d8c8";
+    ctx.fill(outline);
+    ctx.lineWidth = 1.85;
+    ctx.strokeStyle = "#a44c36";
+    ctx.stroke(outline);
+    ctx.lineWidth = 1.25;
+    ctx.stroke(folds);
+    ctx.strokeStyle = "#c7836a";
+    ctx.stroke(new Path2D("M-34-29 l-5-4 M-46-18 l-5-1 M31-29 l5-4 M44-19 l5-1 M5-35 l1-5"));
     ctx.restore();
 }
 
@@ -86,10 +94,12 @@ export default function mount({ data, parentElement, setTriggerValue }) {
     const percentage = new Intl.NumberFormat(undefined, { style: "percent", maximumFractionDigits: 1 });
     const formatShare = count => percentage.format(count / data.total);
     root.querySelector(".universe-total strong").textContent = number.format(data.total);
+    root.querySelector(".exchange-ring-label").style.top = `${(0.5 + EXCHANGE_RADIUS) * 100}%`;
+    root.querySelector(".sector-ring-label").style.top = `${(0.5 + SECTOR_RADIUS) * 100}%`;
 
     const rings = [
-        ringSegments(data.exchanges, EXCHANGE_COLORS, "exchange", data.total, .305, .096),
-        ringSegments(data.sectors, SECTOR_COLORS, "sector", data.total, .414, .084),
+        ringSegments(data.exchanges, EXCHANGE_COLORS, "exchange", data.total, EXCHANGE_RADIUS, .094),
+        ringSegments(data.sectors, SECTOR_COLORS, "sector", data.total, SECTOR_RADIUS, .084),
     ];
     let highlighted = null;
     let size = 0;
@@ -102,53 +112,48 @@ export default function mount({ data, parentElement, setTriggerValue }) {
         ctx.translate(size / 2, size / 2);
 
         const core = ctx.createRadialGradient(0, -size * .03, 0, 0, 0, size * .238);
-        core.addColorStop(0, "#153e56");
-        core.addColorStop(.75, "#102537");
-        core.addColorStop(1, "#0a1a2a");
+        core.addColorStop(0, "#fffaf3");
+        core.addColorStop(1, "#f2e3d4");
         ctx.beginPath();
         ctx.arc(0, 0, size * .231, 0, TAU);
         ctx.fillStyle = core;
         ctx.fill();
-        ctx.strokeStyle = "#386a7b";
+        ctx.strokeStyle = "#dbc5b1";
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        ctx.strokeStyle = "#28475b";
-        for (const radius of [.244, .369, .477]) {
+        ctx.strokeStyle = "#dfcebc";
+        for (const radius of [.244, .36, .477]) {
             ctx.beginPath();
             ctx.arc(0, 0, size * radius, 0, TAU);
             ctx.stroke();
         }
-        for (let tick = 0; tick < 72; tick++) {
-            const angle = tick * TAU / 72 + START;
-            const start = size * (tick % 6 === 0 ? .464 : .471);
-            ctx.beginPath();
-            ctx.moveTo(start * Math.cos(angle), start * Math.sin(angle));
-            ctx.lineTo(size * .474 * Math.cos(angle), size * .474 * Math.sin(angle));
-            ctx.stroke();
-        }
-
         for (const ring of rings) {
+            const { radius } = ring[0];
+            ctx.beginPath();
+            ctx.arc(0, 0, size * radius, START + SWEEP, START + TAU);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = "#cbb4a0";
+            ctx.stroke();
             for (const segment of ring) {
-                const gap = ring.length > 1 ? Math.min(.025, (segment.end - segment.start) * .22) : 0;
                 ctx.beginPath();
-                ctx.arc(0, 0, size * segment.radius, START + segment.start + gap, START + segment.end - gap);
+                ctx.arc(0, 0, size * segment.radius, START + segment.start, START + segment.end);
                 ctx.lineWidth = size * segment.thickness;
                 ctx.strokeStyle = segment.color;
-                ctx.globalAlpha = highlighted === segment ? 1 : highlighted ? .58 : .87;
+                ctx.globalAlpha = highlighted && highlighted !== segment ? .6 : 1;
                 ctx.stroke();
                 if (highlighted === segment) {
                     for (const edge of [segment.radius - segment.thickness / 2, segment.radius + segment.thickness / 2]) {
                         ctx.beginPath();
-                        ctx.arc(0, 0, size * edge, START + segment.start + gap, START + segment.end - gap);
+                        ctx.arc(0, 0, size * edge, START + segment.start, START + segment.end);
                         ctx.lineWidth = 1.5;
-                        ctx.strokeStyle = "#eafcff";
+                        ctx.strokeStyle = "#57382e";
                         ctx.stroke();
                     }
                 }
             }
+            ctx.globalAlpha = 1;
         }
-        ctx.globalAlpha = 1;
         drawBrain(ctx, size);
     }
 

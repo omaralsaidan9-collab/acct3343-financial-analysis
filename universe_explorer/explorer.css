@@ -1,15 +1,15 @@
 .explorer {
-    --accent: #7de0ef;
-    --foreground: #eaf6f7;
-    --muted: #a4bdc8;
+    --accent: #a9472b;
+    --foreground: #292622;
+    --muted: #615b52;
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(18rem, .95fr);
     gap: clamp(1rem, 4vw, 3.5rem);
     align-items: center;
     padding: clamp(1rem, 3.5vw, 2.75rem);
     color: var(--foreground);
-    background: radial-gradient(ellipse at 22% 46%, #122c40 0%, #0a1a2a 47%, #091623 83%);
-    border: 1px solid #2a495b;
+    background: radial-gradient(ellipse at 24% 48%, #f7eadc, #fffefa 67%);
+    border: 1px solid #ded8ce;
     border-radius: 16px;
     box-sizing: border-box;
     font-family: system-ui, sans-serif;
@@ -33,7 +33,7 @@ canvas {
 }
 .universe-total {
     position: absolute;
-    top: 57.5%;
+    top: 58.5%;
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
@@ -42,7 +42,8 @@ canvas {
 }
 .universe-total strong {
     display: block;
-    color: #f5fcff;
+    color: #3c2b24;
+    font-family: Georgia, "Times New Roman", serif;
     font-size: clamp(1.1rem, 4vw, 2.5rem);
     font-weight: 650;
     line-height: 1.02;
@@ -52,6 +53,24 @@ canvas {
     color: var(--muted);
     font-size: clamp(.66rem, 1.4vw, .84rem);
 }
+.ring-label {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: block;
+    padding: .18rem .58rem;
+    border: 1px solid #dfcebc;
+    border-radius: 99px;
+    background: #fff9f0;
+    color: #493329;
+    font-size: clamp(.64rem, 1.25vw, .81rem);
+    font-weight: 650;
+    line-height: 1.25;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.exchange-ring-label { color: #964531; }
+.sector-ring-label { color: #556646; }
 .readout {
     min-height: 1.5em;
     margin: .45rem 0 0;
@@ -87,9 +106,9 @@ canvas {
     min-height: 2rem;
     margin: 0;
     padding: .29rem .55rem;
-    border: 1px solid transparent;
+    border: 1px solid #ede4d8;
     border-radius: 6px;
-    background: #152a3a98;
+    background: #fbf7f0;
     color: var(--foreground);
     text-align: left;
     font: inherit;
@@ -99,7 +118,7 @@ canvas {
     transition: background-color 160ms ease, border-color 160ms ease;
 }
 .legend-list button.is-highlighted,
-.legend-list button:hover { background: #24465a; border-color: #497587; }
+.legend-list button:hover { background: #f2e3d4; border-color: #cdb39d; }
 .legend-list button:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -128,6 +147,7 @@ canvas {
 @media (max-width: 520px) {
     .legend { grid-template-columns: minmax(0, 1fr); }
     .legend-list button { min-height: 2.65rem; }
+    .ring-label { padding: .12rem .36rem; }
 }
 @media (prefers-reduced-motion: reduce) {
     .legend-list button { transition: none; }
